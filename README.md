@@ -210,3 +210,10 @@ progress. best.pt holds inference weights. See python train_gpt.py --help
 for batch, learning rate, epoch, patience and interval options.
 
 [Pretraining results and model limitations](experiments/nuer-v1/README.md)
+
+## Held-out Nuer evaluation
+
+The [frozen test report](experiments/nuer-v1/test/README.md) covers 154
+passages, the bigram comparison and 42 distinct completion prompts. The
+selected checkpoint remains experimental. Keep predictions and reviewer
+sheets under the ignored runs directory. Use validation for tuning.
