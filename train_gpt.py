@@ -15,7 +15,7 @@ from train_state import rate, restore, save_state
 
 
 def run(out, epochs=12, batch=32, lr=0.0006, seed=42, device="cpu", resume=False,
-        patience=3, interval=100, threads=2):
+        patience=3, interval=100, threads=2, expansion=None):
     if min(epochs, batch, patience, interval, threads) < 1 or not math.isfinite(lr) or lr <= 0:
         raise ValueError("Use positive training settings")
     torch.set_num_threads(threads)
@@ -33,6 +33,15 @@ def run(out, epochs=12, batch=32, lr=0.0006, seed=42, device="cpu", resume=False
                   tokenizer=sha256(BPE.read_bytes()).hexdigest(),
                   manifest=sha256((DATA / "splits/manifest.json").read_bytes()).hexdigest(),
                   code={f: sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files})
+    if expansion is not None:
+        from expanded_data import load_extra
+        extra, fingerprint = load_extra(expansion, tokenizer, model.cfg.context)
+        train.extend(extra)
+        config["expansion"] = fingerprint
+        config["extra_rows"] = len(extra)
+        for name in ("expanded_data.py", "corpus_guard.py", "prepare_nuer.py",
+                     "prepare_expansion.py", "corpus_chunks.py", "corpus_source.py"):
+            config["code"][name] = sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
     steps = math.ceil(len(train) / batch)
     total = epochs * steps
     latest = out / "latest.pt"
@@ -96,6 +105,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
     cli.add_argument("--device", choices=["cpu", "cuda"], default="cuda" if torch.cuda.is_available() else "cpu")
+    cli.add_argument("--expansion", type=Path, help="Private prepared corpus directory")
     cli.add_argument("--resume", action="store_true")
     for name, default in dict(epochs=12, batch=32, lr=0.0006, seed=42, patience=3, interval=100, threads=2).items():
         cli.add_argument("--" + name, type=type(default), default=default)
