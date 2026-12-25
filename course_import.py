@@ -27,3 +27,13 @@ def read_course(path):
             yield row
         if not seen:
             raise ValueError("Empty course")
+
+
+def as_record(row):
+    return {
+        "id": f"elb-{row['topic_id']}-{row['item_number']}",
+        "text": row["nuer"],
+        "english_translation": row["english"],
+        "metadata": {"source": "Ethio Language Box",
+                     **{k: row[k] for k in FIELDS[:4]}},
+    }
