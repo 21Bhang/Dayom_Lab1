@@ -1,0 +1,153 @@
+{
+  "weights": "8d49baa594b9ac7dbd36abaa00ab22e5590e496d47daf58161c954a4fa3f4ddd",
+  "test_sha256": "8278041035277bbfb977c05aac76c52f5f6c3f0f67b7df45d4041685a6f9d52c",
+  "torch": "2.16.0+cpu",
+  "scores": {
+    "rows": 154,
+    "targets": 1171,
+    "loss": 6.7428100102698,
+    "perplexity": 847.9401116721034,
+    "correct": 178,
+    "accuracy": 0.1520068317677199,
+    "text_targets": 1017,
+    "text_correct": 53,
+    "text_accuracy": 0.05211406096361849,
+    "bigram_loss": 6.6310471510425595,
+    "bigram_perplexity": 758.2757843306999,
+    "loss_gap": 0.11176285922724016
+  },
+  "topics": {
+    "110": {
+      "rows": 16,
+      "targets": 124,
+      "loss": 4.592608571067573,
+      "perplexity": 98.75169528407793,
+      "correct": 33,
+      "accuracy": 0.2661290322580645,
+      "text_targets": 108,
+      "text_correct": 17,
+      "text_accuracy": 0.1574074074074074
+    },
+    "186": {
+      "rows": 6,
+      "targets": 29,
+      "loss": 2.50278289799161,
+      "perplexity": 12.216443816261492,
+      "correct": 13,
+      "accuracy": 0.4482758620689655,
+      "text_targets": 23,
+      "text_correct": 7,
+      "text_accuracy": 0.30434782608695654
+    },
+    "235": {
+      "rows": 4,
+      "targets": 24,
+      "loss": 3.9762260800537965,
+      "perplexity": 53.31544585301173,
+      "correct": 5,
+      "accuracy": 0.20833333333333334,
+      "text_targets": 20,
+      "text_correct": 1,
+      "text_accuracy": 0.05
+    },
+    "251": {
+      "rows": 47,
+      "targets": 559,
+      "loss": 7.921053378997714,
+      "perplexity": 2754.6712307849502,
+      "correct": 52,
+      "accuracy": 0.09302325581395349,
+      "text_targets": 512,
+      "text_correct": 7,
+      "text_accuracy": 0.013671875
+    },
+    "257": {
+      "rows": 16,
+      "targets": 177,
+      "loss": 6.6368386388235425,
+      "perplexity": 762.6800706449914,
+      "correct": 20,
+      "accuracy": 0.11299435028248588,
+      "text_targets": 161,
+      "text_correct": 6,
+      "text_accuracy": 0.037267080745341616
+    },
+    "275": {
+      "rows": 37,
+      "targets": 123,
+      "loss": 6.151289442236104,
+      "perplexity": 469.32216060439055,
+      "correct": 13,
+      "accuracy": 0.10569105691056911,
+      "text_targets": 86,
+      "text_correct": 0,
+      "text_accuracy": 0.0
+    },
+    "302": {
+      "rows": 5,
+      "targets": 15,
+      "loss": 4.5060144171118734,
+      "perplexity": 90.56016324876512,
+      "correct": 5,
+      "accuracy": 0.3333333333333333,
+      "text_targets": 10,
+      "text_correct": 0,
+      "text_accuracy": 0.0
+    },
+    "6": {
+      "rows": 6,
+      "targets": 18,
+      "loss": 4.17185091915437,
+      "perplexity": 64.83534610010736,
+      "correct": 6,
+      "accuracy": 0.3333333333333333,
+      "text_targets": 12,
+      "text_correct": 0,
+      "text_accuracy": 0.0
+    },
+    "7": {
+      "rows": 3,
+      "targets": 13,
+      "loss": 6.539721223167502,
+      "perplexity": 692.093611475639,
+      "correct": 3,
+      "accuracy": 0.23076923076923078,
+      "text_targets": 10,
+      "text_correct": 0,
+      "text_accuracy": 0.0
+    },
+    "72": {
+      "rows": 14,
+      "targets": 89,
+      "loss": 6.42066451398593,
+      "perplexity": 614.4112633777166,
+      "correct": 28,
+      "accuracy": 0.3146067415730337,
+      "text_targets": 75,
+      "text_correct": 15,
+      "text_accuracy": 0.2
+    }
+  },
+  "completions": {
+    "rows": 141,
+    "prompts": 42,
+    "mean_word_f1": 0.05045695045695046,
+    "empty": 20,
+    "exact": 0,
+    "first": 14,
+    "repeated_trigram": 9,
+    "replacement": 0,
+    "non_nfc": 0,
+    "train_match": 28,
+    "capped": 9
+  },
+  "distinct": {
+    "empty": 15,
+    "repeated_trigram": 1,
+    "replacement": 0,
+    "non_nfc": 0,
+    "train_match": 3,
+    "capped": 1,
+    "prompts": 42
+  }
+}
