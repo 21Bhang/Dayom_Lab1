@@ -131,9 +131,7 @@ and validation string. Independent speaker review remains outstanding.
 
 ## Nuer GPT architecture
 
-The optional decoder in model.py starts from random weights. Only the byte
-tokenizer is trained. The language model needs pretraining before its text
-can be evaluated. No model weights are downloaded or included.
+The optional decoder in model.py initializes from random weights. The repository includes a trained tokenizer and pretraining results. Model weights are stored separately.
 
 ### Verify on CPU
 
@@ -188,5 +186,27 @@ Use the Nuer text field only for pretraining. Supply a new path to
 gpt_io.save_weights(path, model) and restore trusted local files with
 gpt_io.load_weights(path). Both functions accept tokenizer_path for a
 non-default artifact. Inference checkpoints bind the configuration and
-weights to the tokenizer checksum. Optimizer state and training progress
-must be added separately for resumable pretraining.
+weights to the tokenizer checksum. The trainer also saves separate restart state.
+
+## Pretrain Nuer GPT
+
+Install requirements-gpt.txt as above. Use a new output path for each run.
+The default is CUDA when available, otherwise CPU. The reference runs used CPU.
+
+    python train_gpt.py runs/demo --device cpu
+    python train_gpt.py runs/demo --device cpu --resume
+    python complete_nuer.py runs/demo/best.pt "Ɣän"
+
+The second command is for an interrupted run. Repeat the same settings and
+use trusted local files. The trainer verifies code, tokenizer, split hashes
+and configuration. It restores latest.pt at the last validation boundary
+and reconstructs the epoch order. Completed and early-stopped runs do not
+restart. CUDA execution may vary numerically and was not tested here.
+
+AdamW uses gradient clipping at 1.0, 5% warmup and cosine decay to 10% of
+peak rate. Validation runs every 100 updates and at the final update.
+Three consecutive non-improvements stop a default run. metrics.json tracks
+progress. best.pt holds inference weights. See python train_gpt.py --help
+for batch, learning rate, epoch, patience and interval options.
+
+[Pretraining results and model limitations](experiments/nuer-v1/README.md)
