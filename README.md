@@ -217,3 +217,10 @@ The [frozen test report](experiments/nuer-v1/test/README.md) covers 154
 passages, the bigram comparison and 42 distinct completion prompts. The
 selected checkpoint remains experimental. Keep predictions and reviewer
 sheets under the ignored runs directory. Use validation for tuning.
+
+## Expand the training corpus privately
+
+Follow the [private corpus workflow](CORPUS_EXPANSION.md) to stage Nuer
+text, review retained word counts and initialize a fresh decoder. The
+optional --expansion argument adds verified training passages without
+changing the original course splits. No expanded checkpoint is included.
