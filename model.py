@@ -47,3 +47,17 @@ class CausalAttention(nn.Module):
         weights = self.dropout(scores.softmax(dim=-1))
         mixed = (weights @ v).transpose(1, 2).reshape(batch, length, width)
         return self.out(mixed)
+
+
+class DecoderBlock(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.attention = nn.Sequential(
+            nn.LayerNorm(cfg.width), CausalAttention(cfg), nn.Dropout(cfg.dropout))
+        self.ffn = nn.Sequential(
+            nn.LayerNorm(cfg.width), nn.Linear(cfg.width, 4 * cfg.width),
+            nn.GELU(), nn.Linear(4 * cfg.width, cfg.width), nn.Dropout(cfg.dropout))
+
+    def forward(self, x):
+        x = x + self.attention(x)
+        return x + self.ffn(x)
