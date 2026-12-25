@@ -62,3 +62,69 @@ Only feed pairs to the pipeline. Use a new output directory for each run.
 Counts describe the supplied file. Translation accuracy and redistribution
 rights have not been independently verified. Check permissions before sharing
 or training. Group related lessons before splitting data for evaluation.
+
+## Nuer splits and tokenizer
+
+Run from the repository root with Python 3.10+ and the standard library.
+The first two commands regenerate tracked artifacts in data/nus.
+
+    python prepare_nuer.py
+    python train_nuer_bpe.py
+    python -m unittest discover -s tests
+
+| File under data/nus/splits | Rows | Nuer words (whitespace) | Purpose |
+| --- | ---: | ---: | --- |
+| train.jsonl | 2,768 | 11,989 | Fit tokenizer and language model |
+| validation.jsonl | 154 | 831 | Choose hyperparameters |
+| test.jsonl | 154 | 692 | Final evaluation only |
+
+Use the NFC text field for Nuer pretraining. English is aligned reference
+material. Topic and ID trace each example to the original CSV. These are
+short course items from a single source, with no speaker identifiers.
+They cannot establish speaker-independent performance or chat ability.
+
+The script keeps the first normalized Nuer occurrence, ignoring case and
+punctuation for matching. It groups lesson titles with exercise and example
+variants, orders families by seeded hash and reserves whole families for
+validation and test. It drops later cross-split English matches and near
+duplicates (character trigram Jaccard >= 0.85 for normalized Nuer strings
+of at least 20 characters). Short paraphrases and shared fragments can remain.
+The manifest lists 1,121 duplicate rows by first occurrence ID, 47 blanks,
+one nonlexical item, six English overlaps and two near duplicates.
+The raw file remains unchanged. Review spelling and variants with fluent
+speakers before treating the data as a gold standard.
+
+### Use the trained byte BPE
+
+```python
+from nuer_bpe import Tokenizer, SPECIAL
+
+tokenizer = Tokenizer.load("data/nus/tokenizer.json")
+text = "Ɣän"
+ids = tokenizer.encode(text)
+assert tokenizer.decode(ids) == text
+sequence = [SPECIAL["user"], *ids, SPECIAL["end"]]
+```
+
+Bytes occupy IDs 0–255. User, assistant and end occupy 256–258.
+Merge number zero creates ID 259. Decoding skips control IDs.
+Encode preserves input without normalization. Normalize to NFC before
+encoding model inputs to match the corpus. Decode complete byte sequences.
+Use this implementation with its own JSON format and save both alongside
+future checkpoints.
+
+Training counts adjacent byte pairs within whitespace-delimited pieces
+with an optional leading space. Only training Nuer text contributes merges.
+The smaller vocabulary uses a prefix of the same deterministic merge list.
+Validation results follow.
+
+| Entries including controls | Nuer tokens | Median / p95 per isolated word | Pairs over 257 tokens |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 1,204 | 2 / 4 | 0 |
+| 4,096 | 1,073 | 2 / 4 | 0 |
+
+Pair lengths include English, Nuer and three control IDs. Select by fewest
+overflows, then fewest Nuer tokens, then smallest vocabulary. The 4,096
+entry model saved 10.9% of validation tokens. This measures compression,
+not downstream language quality. Automated round trips cover every training
+and validation string. Independent speaker review remains outstanding.
