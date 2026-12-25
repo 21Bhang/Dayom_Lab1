@@ -37,3 +37,24 @@ def as_record(row):
         "metadata": {"source": "Ethio Language Box",
                      **{k: row[k] for k in FIELDS[:4]}},
     }
+
+
+def export_course(path, destination):
+    rows = list(read_course(path))
+    destination.mkdir(parents=True, exist_ok=False)
+    with (destination / "pairs.jsonl").open("x", encoding="utf-8") as pairs, (
+        destination / "exercises.jsonl"
+    ).open("x", encoding="utf-8") as exercises:
+        for row in rows:
+            if row["nuer"].strip():
+                print(json.dumps(as_record(row), ensure_ascii=False), file=pairs)
+            else:
+                print(json.dumps(row, ensure_ascii=False), file=exercises)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("csv", type=Path)
+    parser.add_argument("destination", type=Path, help="New output directory")
+    args = parser.parse_args()
+    export_course(args.csv, args.destination)
