@@ -98,3 +98,30 @@ class NuerGPT(nn.Module):
 
     def parameter_count(self):
         return sum(p.numel() for p in self.parameters())
+
+    @torch.no_grad()
+    def generate(self, prompt, max_new_tokens=32, temperature=0.0):
+        """Return one prompt plus continuation, stopping at the end marker."""
+        if prompt.ndim != 2 or prompt.size(0) != 1 or not prompt.numel():
+            raise ValueError("Expected one nonempty prompt of shape [1, time]")
+        if max_new_tokens < 0 or temperature < 0 or not math.isfinite(temperature):
+            raise ValueError("Invalid sampling settings")
+        training = self.training
+        self.eval()
+        try:
+            ids = prompt
+            for _ in range(max_new_tokens):
+                logits, _ = self(ids[:, -self.cfg.context:])
+                scores = logits[:, -1, :]
+                scores[:, [SPECIAL["user"], SPECIAL["assistant"]]] = -torch.inf
+                if temperature == 0:
+                    token = scores.argmax(dim=-1, keepdim=True)
+                else:
+                    probs = ((scores - scores.max()) / temperature).softmax(-1)
+                    token = torch.multinomial(probs, 1)
+                ids = torch.cat((ids, token), dim=1)
+                if token.item() == SPECIAL["end"]:
+                    break
+            return ids
+        finally:
+            self.train(training)
