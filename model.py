@@ -61,3 +61,40 @@ class DecoderBlock(nn.Module):
     def forward(self, x):
         x = x + self.attention(x)
         return x + self.ffn(x)
+
+
+class NuerGPT(nn.Module):
+    def __init__(self, cfg=GPTConfig()):
+        super().__init__()
+        self.cfg = cfg
+        self.token = nn.Embedding(cfg.vocab_size, cfg.width)
+        self.position = nn.Embedding(cfg.context, cfg.width)
+        self.dropout = nn.Dropout(cfg.dropout)
+        self.blocks = nn.Sequential(*(DecoderBlock(cfg) for _ in range(cfg.layers)))
+        self.norm = nn.LayerNorm(cfg.width)
+        self.apply(self._init_weights)
+
+    @staticmethod
+    def _init_weights(module):
+        if isinstance(module, (nn.Embedding, nn.Linear)):
+            nn.init.normal_(module.weight, std=0.02)
+            if isinstance(module, nn.Linear):
+                nn.init.zeros_(module.bias)
+
+    def forward(self, ids, targets=None):
+        """Accept [batch, time] IDs and optionally already shifted target IDs."""
+        if ids.ndim != 2 or not ids.numel() or ids.size(1) > self.cfg.context:
+            raise ValueError("Expected a nonempty batch within the context limit")
+        pos = torch.arange(ids.size(1), device=ids.device)
+        x = self.dropout(self.token(ids) + self.position(pos))
+        hidden = self.norm(self.blocks(x))
+        logits = F.linear(hidden, self.token.weight)
+        loss = None
+        if targets is not None:
+            if targets.shape != ids.shape or not (targets != -100).any():
+                raise ValueError("Targets must match input shape and include a scored token")
+            loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=-100)
+        return logits, loss
+
+    def parameter_count(self):
+        return sum(p.numel() for p in self.parameters())
