@@ -32,3 +32,21 @@ class CourseTests(unittest.TestCase):
                 path.write_text(content, encoding="utf-8")
                 with self.assertRaises(ValueError):
                     list(read_course(path))
+
+    def test_export(self):
+        import json
+        with TemporaryDirectory() as folder:
+            dest = Path(folder) / "out"
+            export_course(CSV, dest)
+            with self.assertRaises(FileExistsError):
+                export_course(CSV, dest)
+            with (dest / "pairs.jsonl").open(encoding="utf-8") as f:
+                pairs = list(map(json.loads, f))
+            with (dest / "exercises.jsonl").open(encoding="utf-8") as f:
+                blanks = list(map(json.loads, f))
+            rows = list(read_course(CSV))
+            self.assertEqual(len(pairs), 4206)
+            self.assertEqual(len(blanks), 47)
+            self.assertEqual(blanks, [r for r in rows if not r["nuer"].strip()])
+            self.assertEqual([(p["text"], p["english_translation"]) for p in pairs],
+                             [(r["nuer"], r["english"]) for r in rows if r["nuer"].strip()])
