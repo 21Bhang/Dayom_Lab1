@@ -37,7 +37,7 @@ Every JSONL output row contains the common fields `id`, `language_code`, `raw_te
 
 ## Add a language
 
-Copy a file under `configs/languages/`, set its ISO 639-3 `language_code`, and add only language resources reviewed by qualified speakers. Then run the same command with `--lang <code>`. No language model weights or datasets are included.
+Copy a file under `configs/languages/`, set its ISO 639-3 `language_code`, and add only language resources reviewed by qualified speakers. Then run the same command with `--lang <code>`. No language model weights are included.
 
 ## Tests
 
@@ -48,3 +48,17 @@ python3 -m unittest discover -s tests -v
 ## Responsible data handling
 
 Use data only when collection and processing are authorized and consent requirements are met. This starter provides no social-media ingestion, translation model, hate-speech detection, or validated Nuer sentiment system. Human review by fluent speakers is needed before deploying language-specific lexicons or labels. Do not treat toxicity or hate-speech outputs as ground truth without a documented validation process.
+
+## English to Nuer course
+
+The supplied Ethio Language Box snapshot contains 4,253 items across 350 lessons.
+Keep the UTF-8 BOM, combining marks and slash-separated forms intact.
+The importer writes 4,206 pairs and 47 blank exercise items to separate files.
+Only feed pairs to the pipeline. Use a new output directory for each run.
+
+    python3 course_import.py data/nus/raw/english_to_nuer.csv data/nus/course-output
+    python3 run_pipeline.py --lang nus --input data/nus/course-output/pairs.jsonl --output data/nus/course-output/clean.jsonl
+
+Counts describe the supplied file. Translation accuracy and redistribution
+rights have not been independently verified. Check permissions before sharing
+or training. Group related lessons before splitting data for evaluation.
