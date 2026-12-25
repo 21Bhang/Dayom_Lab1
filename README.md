@@ -128,3 +128,65 @@ overflows, then fewest Nuer tokens, then smallest vocabulary. The 4,096
 entry model saved 10.9% of validation tokens. This measures compression,
 not downstream language quality. Automated round trips cover every training
 and validation string. Independent speaker review remains outstanding.
+
+## Nuer GPT architecture
+
+The optional decoder in model.py starts from random weights. Only the byte
+tokenizer is trained. The language model needs pretraining before its text
+can be evaluated. No model weights are downloaded or included.
+
+### Verify on CPU
+
+Run these commands from the repository root in a virtual environment.
+
+    python -m pip install -r requirements-gpt.txt
+    python -m unittest discover -s tests -v
+    python smoke_gpt.py
+
+The smoke check uses the first eight Nuer training rows for ten AdamW updates.
+It checks that fixed-batch loss falls and restored logits match exactly, then
+removes its temporary weights. This is a mechanical check with no estimate of
+generalization. Validation and test files are not read by the smoke script.
+Without PyTorch, the data tools still work and decoder tests are skipped.
+
+### Default decoder
+
+| Component | Configuration |
+| --- | --- |
+| Input | 4,096 BPE IDs, learned token and 256 learned position embeddings |
+| Decoder | 4 pre-normalized blocks, hidden width 192, dropout 0.1 |
+| Attention | 4 heads of width 48, scaled dot products, upper-triangle mask |
+| Feed-forward | 192 → 768 → 192 with GELU, residual after each sublayer |
+| Output | Final layer norm and projection tied to token weights |
+| Trainable parameters | 2,615,424 |
+
+### Exercise the interface
+
+```python
+from gpt_io import from_tokenizer, text_batch, decode_generated
+
+model, tokenizer = from_tokenizer()
+x, y = text_batch(tokenizer, ["Ɣän", "Baŋ"], model.cfg.context)
+logits, loss = model(x, y)
+loss.backward()
+
+import torch
+prompt = torch.tensor([tokenizer.encode("Ɣän")])
+ids = model.generate(prompt, max_new_tokens=8, temperature=0.0)
+print(decode_generated(tokenizer, ids[0].tolist()))
+```
+
+For real prompts encode the complete NFC string as a single row of long IDs.
+Generation crops the input window to the last 256 positions and stops on ID 258.
+Zero temperature is greedy. Positive temperatures sample. Invalid sampled UTF-8
+bytes display as replacement characters. The original BPE decoder stays strict.
+
+The batch helper adds an end marker to each passage and shifts targets once.
+Inputs and targets are [batch, time]. Targets use -100 for ignored padding.
+Right padding cannot affect earlier positions. Logits are [batch, time, vocabulary].
+Use the Nuer text field only for pretraining. Supply a new path to
+gpt_io.save_weights(path, model) and restore trusted local files with
+gpt_io.load_weights(path). Both functions accept tokenizer_path for a
+non-default artifact. Inference checkpoints bind the configuration and
+weights to the tokenizer checksum. Optimizer state and training progress
+must be added separately for resumable pretraining.
