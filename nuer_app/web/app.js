@@ -52,3 +52,22 @@ el("settings").onclick=()=>{
   el("options").showModal();
 };
 el("download").onclick=()=>download(active,el("format").value);
+async function send(text) {
+  controller=new AbortController();
+  lock();
+  status("Generating locally…");
+  try {
+    const result=await api.complete(active.model,state.messages(active,text),prefs,controller.signal);
+    if (controller.signal.aborted) return;
+    state.append(active,text,result);
+    chats=state.recent(chats,active);
+    field.value="";
+    status("");
+  } catch (err) {
+    status(controller.signal.aborted?"Stopped. Your draft is preserved.":err.message);
+  } finally {
+    controller=null;
+    render();
+    field.focus();
+  }
+}
