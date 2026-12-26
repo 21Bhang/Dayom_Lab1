@@ -4,3 +4,7 @@ import * as api from "./api.js";
 import * as view from "./render.js";
 import * as settings from "./preferences.js";
 import {download} from "./export.js";
+const el=id=>document.getElementById(id);
+const field=el("text"), picker=el("model");
+let prefs=settings.defaults, active=state.fresh(), chats=[], controller=null, ready=false;
+const status=text=>{ el("status").textContent=text; };
