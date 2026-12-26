@@ -26,3 +26,6 @@ class Tests(unittest.TestCase):
 
     def test_require_odd_input_message_count(self):
         self.assertEqual(MAX_MESSAGES%2,1)
+
+    def test_verify_both_model_names(self):
+        self.assertEqual(MODELS,("v4","v5"))
