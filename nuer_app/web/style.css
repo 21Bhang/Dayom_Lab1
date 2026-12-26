@@ -31,3 +31,9 @@ section,footer{width:min(780px,92%);margin:0 auto}
 .logo{width:74px;height:74px;color:var(--green)}
 h1{font:500 58px Georgia,serif;letter-spacing:-2px;margin:6px 0}
 p{color:var(--mute);font-size:16px;margin:6px 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:auto;max-width:670px}
+.cards button{padding:20px;text-align:left;border:1px solid var(--line);background:white;border-radius:16px;color:var(--mute)}
+.cards button:hover{background:var(--paper);border-color:#86ad9d}
+.cards b{display:block;color:var(--green);margin-bottom:6px}
+.cards button:nth-child(2) b{color:#96591a}
+.cards button:nth-child(3) b{color:#6b549b}
