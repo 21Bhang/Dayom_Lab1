@@ -1,4 +1,5 @@
 """Use a separate local database for pilot records."""
+
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -24,14 +25,19 @@ def records(db=DB):
     if not db.exists():
         return []
     with connect(db) as conn:
-        return [json.loads(row[0]) for row in conn.execute("SELECT body FROM pilot ORDER BY rowid")]
+        return [
+            json.loads(row[0])
+            for row in conn.execute("SELECT body FROM pilot ORDER BY rowid")
+        ]
 
 
 def save(row, db=DB):
     with connect(db) as conn:
         try:
-            conn.execute("INSERT INTO pilot VALUES(?,?,?)",
-                         (row["code"], row["task"], json.dumps(row)))
+            conn.execute(
+                "INSERT INTO pilot VALUES(?,?,?)",
+                (row["code"], row["task"], json.dumps(row)),
+            )
         except sqlite3.IntegrityError as exc:
             raise ValueError("Task already recorded. Resume with your code.") from exc
 
