@@ -23,3 +23,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_get_chat(self):
         self.assertEqual(get(Mock(),CHAT)[0],404)
+
+    def test_reject_post_health(self):
+        self.assertEqual(post(Mock(),HEALTH,{})[0],404)
