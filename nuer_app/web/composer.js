@@ -8,3 +8,10 @@ export function insert(field,key) {
   field.focus();
   field.dispatchEvent(new Event("input"));
 }
+export function keyButton(key,field) {
+  const button=document.createElement("button");
+  button.type="button";
+  button.textContent=key;
+  button.onclick=()=>insert(field,key);
+  return button;
+}
