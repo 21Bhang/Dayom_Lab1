@@ -14,3 +14,10 @@ def source(name):
     if path.resolve()!=path or not path.is_file():
         raise ValueError("Missing or unsafe input")
     return path
+def build(out):
+    sources=[(source(n),n) for n in files()]
+    with ZipFile(out,"x",8) as z:
+        for path,name in sources:
+            z.write(path,name)
+        if z.testzip() is not None:
+            raise ValueError("Archive failed verification")
