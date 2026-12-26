@@ -31,3 +31,6 @@ class Tests(unittest.TestCase):
 
     def test_decode_nuer_letter(self):
         self.assertEqual(text(Tok(),[20]),"ŋ")
+
+    def test_discard_trailing_partial_character(self):
+        self.assertEqual(result(Tok(),[20,21]),("ŋ",2,"length"))
