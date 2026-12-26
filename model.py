@@ -1,4 +1,5 @@
 """Dayom decoder-only GPT. All weights are initialized from scratch."""
+
 from dataclasses import dataclass
 import math
 
@@ -41,7 +42,9 @@ class CausalAttention(nn.Module):
     def forward(self, x):
         batch, length, width = x.shape
         depth = width // self.heads
-        q, k, v = self.qkv(x).view(batch, length, 3, self.heads, depth).permute(2, 0, 3, 1, 4)
+        q, k, v = (
+            self.qkv(x).view(batch, length, 3, self.heads, depth).permute(2, 0, 3, 1, 4)
+        )
         scores = (q @ k.transpose(-2, -1)) / math.sqrt(depth)
         scores = scores.masked_fill(self.future[:length, :length], float("-inf"))
         weights = self.dropout(scores.softmax(dim=-1))
@@ -53,10 +56,15 @@ class DecoderBlock(nn.Module):
     def __init__(self, cfg):
         super().__init__()
         self.attention = nn.Sequential(
-            nn.LayerNorm(cfg.width), CausalAttention(cfg), nn.Dropout(cfg.dropout))
+            nn.LayerNorm(cfg.width), CausalAttention(cfg), nn.Dropout(cfg.dropout)
+        )
         self.ffn = nn.Sequential(
-            nn.LayerNorm(cfg.width), nn.Linear(cfg.width, 4 * cfg.width),
-            nn.GELU(), nn.Linear(4 * cfg.width, cfg.width), nn.Dropout(cfg.dropout))
+            nn.LayerNorm(cfg.width),
+            nn.Linear(cfg.width, 4 * cfg.width),
+            nn.GELU(),
+            nn.Linear(4 * cfg.width, cfg.width),
+            nn.Dropout(cfg.dropout),
+        )
 
     def forward(self, x):
         x = x + self.attention(x)
@@ -92,8 +100,12 @@ class NuerGPT(nn.Module):
         loss = None
         if targets is not None:
             if targets.shape != ids.shape or not (targets != -100).any():
-                raise ValueError("Targets must match input shape and include a scored token")
-            loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=-100)
+                raise ValueError(
+                    "Targets must match input shape and include a scored token"
+                )
+            loss = F.cross_entropy(
+                logits.flatten(0, 1), targets.flatten(), ignore_index=-100
+            )
         return logits, loss
 
     def parameter_count(self):
@@ -111,7 +123,7 @@ class NuerGPT(nn.Module):
         try:
             ids = prompt
             for _ in range(max_new_tokens):
-                logits, _ = self(ids[:, -self.cfg.context:])
+                logits, _ = self(ids[:, -self.cfg.context :])
                 scores = logits[:, -1, :]
                 scores[:, [SPECIAL["user"], SPECIAL["assistant"]]] = -torch.inf
                 if temperature == 0:
