@@ -52,5 +52,11 @@
     "title": "Gratitude",
     "prompt": "Thank a neighbour for helping with a household task.",
     "follow": ""
+  },
+  {
+    "id": "free",
+    "title": "Your own topic",
+    "prompt": "Ask an everyday question of your choice. Avoid personal details.",
+    "follow": ""
   }
 ]
