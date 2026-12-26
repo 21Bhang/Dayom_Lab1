@@ -36,3 +36,6 @@ class Tests(unittest.TestCase):
         m=Mock()
         m.cfg.context=256
         self.assertEqual(describe("v4",m)["context"],256)
+
+    def test_expose_experimental_flag(self):
+        self.assertTrue(describe("v4",Mock())["experimental"])
