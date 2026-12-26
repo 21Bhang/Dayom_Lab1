@@ -55,3 +55,10 @@ textarea{border:none;outline:none;width:100%;resize:none;font-size:17px;padding:
 #keys button:hover{background:#dbeae1}
 #send{border-radius:50%;font-size:24px;width:43px;height:43px;padding:0;flex-shrink:0}
 #stop{color:#9d401e;background:#fff2e8}
+dialog{width:min(420px,94%);border:1px solid var(--line);border-radius:20px;padding:24px;color:inherit}
+dialog::backdrop{background:#12281e60}
+dialog h2{margin:0}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+dialog select,input{border:1px solid var(--line);border-radius:9px;padding:7px;width:110px}
+dialog small{text-align:left}
+dialog button{width:100%;margin-top:8px}
