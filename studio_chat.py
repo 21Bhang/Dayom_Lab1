@@ -42,11 +42,11 @@ class Chats:
             raise ValueError("Conversation expired. Start a new chat.")
         return self.items[uid]
 
-    def send(self, mode, text, parent=None):
+    def send(self, mode, text, parent=None, *, blind_order=None):
         if mode not in ("blind", "v4", "v5") or not isinstance(text, str) or not 1 <= len(text.strip()) <= 800:
             raise ValueError("Choose a model and enter 1–800 characters.")
         if parent is None:
-            order = [mode] if mode != "blind" else secrets.choice([["v4", "v5"], ["v5", "v4"]])
+            order = [mode] if mode != "blind" else blind_order or secrets.choice([["v4", "v5"], ["v5", "v4"]])
             histories = [[] for _ in order]
         else:
             old = self.get(parent)
