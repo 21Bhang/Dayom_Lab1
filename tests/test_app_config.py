@@ -23,3 +23,6 @@ class Tests(unittest.TestCase):
 
     def test_keep_application_separate_from_pilot(self):
         self.assertNotEqual(PORT,8765)
+
+    def test_require_odd_input_message_count(self):
+        self.assertEqual(MAX_MESSAGES%2,1)
