@@ -16,3 +16,6 @@ export function available(data) {
   if (!Array.isArray(data.models) || !data.models.length) throw Error("No local models.");
   return data.models;
 }
+export async function discover() {
+  return available(await read(await fetch(catalog())));
+}
