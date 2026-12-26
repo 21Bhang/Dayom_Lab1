@@ -25,3 +25,6 @@ class Tests(unittest.TestCase):
 
     def test_recognize_end_marker(self):
         self.assertEqual(finish([SPECIAL["end"]]),"stop")
+
+    def test_recognize_exhausted_limit(self):
+        self.assertEqual(finish([20]),"length")
