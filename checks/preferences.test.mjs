@@ -6,3 +6,4 @@ test("Allow exact token cap",async()=>{ assert.equal(m.tokens("96"),96); });
 test("Reject fractions",async()=>{ assert.throws(()=>m.tokens("3.5")); });
 test("Require positive tokens",async()=>{ assert.throws(()=>m.tokens("0")); });
 test("Reject blank fields",async()=>{ assert.throws(()=>m.number(" ")); });
+test("Reject high temperature",async()=>{ assert.throws(()=>m.temperature("1.1")); });
