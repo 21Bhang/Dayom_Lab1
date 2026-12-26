@@ -2,31 +2,48 @@ import json
 from http.server import BaseHTTPRequestHandler
 from . import routes
 from .config import MAX_BYTES
-HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-           "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}
+
+HEADERS = {
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+}
+
+
 def size(headers):
     length = int(headers.get("Content-Length", "0"))
     if not 0 < length <= MAX_BYTES or headers.get("Transfer-Encoding"):
         raise ValueError("Invalid request size")
     return length
+
+
 def allowed(host, headers):
-    return (headers.get("Host") == host and
-            headers.get("Origin", "http://"+host) == "http://"+host)
+    return (
+        headers.get("Host") == host
+        and headers.get("Origin", "http://" + host) == "http://" + host
+    )
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 30
 
     def log_message(self, *args):
         pass
+
     def send(self, code, body, mime):
         self.send_response(code)
-        self.send_header("Content-Type", mime+"; charset=utf-8")
+        self.send_header("Content-Type", mime + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         for key, value in HEADERS.items():
             self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
+
     def respond(self, code, data):
-        self.send(code, json.dumps(data, ensure_ascii=False).encode(), "application/json")
+        self.send(
+            code, json.dumps(data, ensure_ascii=False).encode(), "application/json"
+        )
+
     def do_GET(self):
         if not allowed(self.server.host, self.headers):
             return self.respond(403, routes.error("Local access only"))
@@ -34,12 +51,14 @@ class Handler(BaseHTTPRequestHandler):
         if asset:
             return self.send(200, *asset)
         self.respond(*routes.get(self.server.service, self.path))
+
     def do_POST(self):
         if not allowed(self.server.host, self.headers):
             return self.respond(403, routes.error("Local access only"))
         if self.headers.get_content_type() != "application/json":
             return self.respond(415, routes.error("Use JSON"))
         self.complete()
+
     def complete(self):
         try:
             data = json.loads(self.rfile.read(size(self.headers)).decode())
