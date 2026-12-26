@@ -16,3 +16,9 @@ export async function copy(text,status) {
   try { await navigator.clipboard.writeText(text); status("Copied."); }
   catch { status("Select the reply and copy it manually."); }
 }
+export function user(text) {
+  const card=node("article");
+  card.className="user";
+  card.append(node("div",text));
+  return card;
+}
