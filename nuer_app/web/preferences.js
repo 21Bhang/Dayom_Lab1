@@ -20,3 +20,4 @@ export function write(temp,limit,prefs) {
   temp.value=String(prefs.temperature);
   limit.value=String(prefs.max_tokens);
 }
+export const caption = id => "Nuer GPT "+id;
