@@ -1,4 +1,5 @@
 """Validate an authored benchmark and check it against private model inputs."""
+
 from collections import Counter
 from hashlib import sha256
 import json
@@ -20,11 +21,18 @@ def read_cases(path=CASES):
     groups = ("everyday", "passage", "spelling", "variation", "followup")
     if Counter(r["group"] for r in rows) != {k: 20 for k in groups}:
         raise ValueError("Expected five balanced categories")
-    if len({r["id"] for r in rows}) != 100 or len({key(r["prompt"]) for r in rows}) != 100:
+    if (
+        len({r["id"] for r in rows}) != 100
+        or len({key(r["prompt"]) for r in rows}) != 100
+    ):
         raise ValueError("Duplicate ID or normalized prompt")
-    if Counter(r["pair"] for r in rows if r["group"] == "variation") != {str(i): 2 for i in range(1, 11)}:
+    if Counter(r["pair"] for r in rows if r["group"] == "variation") != {
+        str(i): 2 for i in range(1, 11)
+    }:
         raise ValueError("Incomplete pairs")
-    if Counter(r["group"] for r in rows if r["target"]) != dict(passage=16, spelling=20, followup=20):
+    if Counter(r["group"] for r in rows if r["target"]) != dict(
+        passage=16, spelling=20, followup=20
+    ):
         raise ValueError("Unexpected target counts")
     return rows
 
@@ -33,7 +41,10 @@ def screen(rows, expansion, metrics):
     manifest = expansion / "expansion.json"
     extra = expansion / "extra.jsonl"
     config = json.loads(metrics.read_bytes())["config"]
-    if digest(manifest) != config["expansion"] or digest(extra) != json.loads(manifest.read_bytes())["extra_sha256"]:
+    if (
+        digest(manifest) != config["expansion"]
+        or digest(extra) != json.loads(manifest.read_bytes())["extra_sha256"]
+    ):
         raise ValueError("Wrong training expansion")
     if digest(ROOT / "data/nus/splits/manifest.json") != config["manifest"]:
         raise ValueError("Wrong course")
@@ -53,8 +64,11 @@ def screen(rows, expansion, metrics):
             for r in rows:
                 p = key(r["prompt"])
                 b = shingles(p)
-                if (p == k or set(guard.windows(p)).intersection(guard.windows(k))
-                        or (a and b and len(a & b) >= .85 * len(a | b))):
+                if (
+                    p == k
+                    or set(guard.windows(p)).intersection(guard.windows(k))
+                    or (a and b and len(a & b) >= 0.85 * len(a | b))
+                ):
                     matches.add(r["id"])
     if matches:
         raise ValueError(f"Overlap: {sorted(matches)}")
