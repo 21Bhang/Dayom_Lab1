@@ -8,3 +8,7 @@ def known(data):
     if set(request(data)) - FIELDS:
         raise ValueError("Unknown parameter")
     return data
+def model(name):
+    if name not in MODELS:
+        raise ValueError("Choose v4 or v5")
+    return name
