@@ -4,3 +4,8 @@ from . import routes
 from .config import MAX_BYTES
 HEADERS = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
            "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}
+def size(headers):
+    length = int(headers.get("Content-Length", "0"))
+    if not 0 < length <= MAX_BYTES or headers.get("Transfer-Encoding"):
+        raise ValueError("Invalid request size")
+    return length
