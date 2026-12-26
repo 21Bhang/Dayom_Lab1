@@ -17,3 +17,6 @@ class Tests(unittest.TestCase):
 
     def test_require_object_payload(self):
         self.assertRaises(ValueError,parse,[])
+
+    def test_reject_nonfinite_temperature(self):
+        self.assertRaises(ValueError,temperature,float("nan"))
