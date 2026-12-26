@@ -3,3 +3,8 @@ export function number(value) {
   if (typeof value!=="string" || !value.trim()) throw Error("Enter a number.");
   return Number(value);
 }
+export function temperature(value) {
+  const n=number(value);
+  if (!(n>=0 && n<=1)) throw Error("Choose a temperature from 0 to 1.");
+  return n;
+}
