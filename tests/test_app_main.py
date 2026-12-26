@@ -1,0 +1,20 @@
+from nuer_app.main import *
+from http.client import HTTPConnection
+from unittest.mock import Mock
+
+def fetch(path):
+    from threading import Thread
+    with server(Mock(),0,{"/":(b"ok","text/html")}) as app:
+        Thread(target=app.handle_request,daemon=True).start()
+        c=HTTPConnection(app.host,timeout=3)
+        c.request("GET",path)
+        r=c.getresponse()
+        r.read()
+        c.close()
+        return r
+import unittest
+
+
+class Tests(unittest.TestCase):
+    def test_select_default_port(self):
+        self.assertEqual(arguments([]).port,8787)
