@@ -27,3 +27,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_overlong_body(self):
         self.assertRaises(ValueError,size,{"Content-Length":"65537"})
+
+    def test_reject_ambiguous_transfer_coding(self):
+        self.assertRaises(ValueError,size,{"Content-Length":"10","Transfer-Encoding":"chunked"})
