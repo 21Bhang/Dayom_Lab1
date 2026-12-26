@@ -7,3 +7,5 @@ SUPPORT = ["requirements-gpt.txt","data/nus/tokenizer.json"]
 BACK = ["nuer_app/"+s+".py" for s in "config messages options context weights decode service routes http main".split()]
 WEB = ["nuer_app/web/"+s for s in "app.js api.js composer.js export.js preferences.js render.js state.js index.html style.css".split()]
 GUIDES = ["NUER_CHAT.md","nuer_app/API.md"]
+def files():
+    return CORE+SUPPORT+BACK+WEB+GUIDES+[str(verify(n).relative_to(ROOT).as_posix()) for n in ("v4","v5")]
