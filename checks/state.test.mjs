@@ -10,3 +10,4 @@ test("Cap browser history",async()=>{ assert.equal(m.messages({turns:Array(22).f
 test("Count dropped pairs",async()=>{ assert.equal(m.omitted({turns:Array(18)}),6); });
 test("Block empty replies",async()=>{ assert.throws(()=>m.append(m.fresh(),"x",{message:{content:" "}}),/Empty/); });
 test("Restore editable prompt",async()=>{ const c={turns:[{text:"x"}]};m.undo(c);assert.equal(c.draft,"x"); });
+test("Deduplicate recent chats",async()=>{ const c=m.fresh();assert.equal(m.recent([c],c).length,1); });
