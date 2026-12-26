@@ -39,3 +39,8 @@ class Tests(unittest.TestCase):
 
     def test_expose_experimental_flag(self):
         self.assertTrue(describe("v4",Mock())["experimental"])
+
+    def test_load_both_selected_versions(self):
+        with patch("nuer_app.weights.load") as fn:
+            load_all()
+            self.assertEqual(fn.call_count,2)
