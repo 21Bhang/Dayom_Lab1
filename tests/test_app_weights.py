@@ -24,3 +24,10 @@ class Tests(unittest.TestCase):
     def test_reject_absent_weights(self):
         with TemporaryDirectory() as d:
             self.assertRaises(FileNotFoundError,verify,"v5",Path(d))
+
+    def test_reject_substituted_weights(self):
+        with TemporaryDirectory() as d:
+            p=location("v4",Path(d))
+            p.parent.mkdir(parents=True)
+            p.write_bytes(b"bad")
+            self.assertRaises(ValueError,verify,"v4",Path(d))
