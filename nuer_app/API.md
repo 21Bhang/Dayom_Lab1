@@ -30,3 +30,7 @@ Use 1 to 31 messages ending in user. Each trimmed NFC turn permits
 Oldest pairs are removed when the available prompt budget is exceeded.
 Optional fields are model (default v4), temperature (0 to 1, default 0)
 and max_tokens (integer 1 to 96, default 48). Unknown fields are rejected.
+The response contains model, message, finish_reason and usage. A stop
+indicates the model ended its reply. A length result means the token cap
+was reached. Usage includes prompt_tokens, completion_tokens, total_tokens
+and omitted_messages. End markers count toward completion tokens.
