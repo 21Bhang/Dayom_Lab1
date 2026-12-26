@@ -11,3 +11,6 @@ class Tests(unittest.TestCase):
 
     def test_block_model_paths(self):
         self.assertRaises(ValueError,model,"../v4")
+
+    def test_reject_unknown_settings(self):
+        self.assertRaises(ValueError,parse,{"seed":1})
