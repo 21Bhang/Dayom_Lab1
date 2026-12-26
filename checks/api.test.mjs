@@ -9,3 +9,4 @@ test("Forward abort signal",async()=>{ const signal=new AbortController().signal
 test("Post JSON bodies",async()=>{ assert.equal(m.options("").headers["Content-Type"],"application/json"); });
 test("Read success responses",async()=>{ assert.equal(await m.read({ok:true,json:()=>42}),42); });
 test("Propagate server errors",async()=>{ await assert.rejects(m.read({ok:false,json:()=>({error:"retry"})}),/retry/); });
+test("Reject an empty catalog",async()=>{ assert.throws(()=>m.available({models:[]})); });
