@@ -1,4 +1,5 @@
 """Prepare reproducible private dialogue splits with bounded replay."""
+
 import json
 from collections import Counter
 from pathlib import Path
@@ -14,8 +15,10 @@ from core.v4_pairs import examples
 def prepare(source, run, scores, dest):
     config = json.loads((run / "metrics.json").read_bytes())["config"]
     base = json.loads(scores.read_bytes())["v3"]
-    if (digest(source / "manifest.json") != config["dataset"]
-            or digest(run / "best.pt") != base["sha256"]):
+    if (
+        digest(source / "manifest.json") != config["dataset"]
+        or digest(run / "best.pt") != base["sha256"]
+    ):
         raise ValueError("Unexpected v3 inputs")
     parts = {s: [] for s in ("train", "validation", "test")}
     counts = Counter()
@@ -31,7 +34,9 @@ def prepare(source, run, scores, dest):
     manifest = dict(base=base["sha256"], source=config["dataset"], splits={})
     for split, rows in parts.items():
         path = dest / (split + ".jsonl")
-        path.write_bytes("".join(json.dumps(r, ensure_ascii=False)+"\n" for r in rows).encode())
+        path.write_bytes(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode()
+        )
         manifest["splits"][split] = dict(rows=len(rows), sha256=digest(path))
     (dest / "manifest.json").write_text(json.dumps(manifest, indent=2))
     (dest / "base.json").write_text(json.dumps(base))
