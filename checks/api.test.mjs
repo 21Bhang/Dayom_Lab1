@@ -10,3 +10,4 @@ test("Post JSON bodies",async()=>{ assert.equal(m.options("").headers["Content-T
 test("Read success responses",async()=>{ assert.equal(await m.read({ok:true,json:()=>42}),42); });
 test("Propagate server errors",async()=>{ await assert.rejects(m.read({ok:false,json:()=>({error:"retry"})}),/retry/); });
 test("Reject an empty catalog",async()=>{ assert.throws(()=>m.available({models:[]})); });
+test("Reject the wrong model",async()=>{ assert.throws(()=>m.validate({model:"v5",message:{content:"x"},usage:{}},"v4")); });
