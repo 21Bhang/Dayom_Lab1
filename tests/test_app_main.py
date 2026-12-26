@@ -39,3 +39,6 @@ class Tests(unittest.TestCase):
 
     def test_keep_unknown_paths_json(self):
         self.assertEqual(fetch("/unknown").headers.get_content_type(),"application/json")
+
+    def test_block_framing(self):
+        self.assertIn("frame-ancestors",fetch("/").getheader("Content-Security-Policy"))
