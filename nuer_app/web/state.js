@@ -11,3 +11,8 @@ export function turn(chat,text,result) {
   return {text,reply:result.message.content,reason:result.finish_reason,
     tokens:result.usage.completion_tokens,dropped:omitted(chat)+result.usage.omitted_messages};
 }
+export function append(chat,text,result) {
+  if (!result.message.content.trim()) throw Error("Empty reply. Try a different prompt.");
+  chat.turns.push(turn(chat,text,result));
+  chat.draft="";
+}
