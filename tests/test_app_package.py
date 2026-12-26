@@ -25,3 +25,5 @@ class DistributionTests(unittest.TestCase):
         self.assertIn("data/nus/tokenizer.json",SUPPORT)
     def test_guides(self):
         self.assertIn("NUER_CHAT.md",GUIDES)
+    def test_escape(self):
+        self.assertRaises(ValueError,source,"nuer_app/../model.py")
