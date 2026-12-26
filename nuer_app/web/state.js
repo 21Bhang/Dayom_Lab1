@@ -6,3 +6,4 @@ export function history(chat) {
 export function messages(chat,text) {
   return [...history(chat).slice(-30),{role:"user",content:text}];
 }
+export const omitted = chat => Math.max(0,chat.turns.length*2-30);
