@@ -8,3 +8,6 @@ class Tests(unittest.TestCase):
 
     def test_select_alternative_model(self):
         self.assertEqual(parse(dict(model="v5"))[0],"v5")
+
+    def test_block_model_paths(self):
+        self.assertRaises(ValueError,model,"../v4")
