@@ -1,4 +1,5 @@
 """Verified, length-bucketed passage batches for next-token prediction."""
+
 from hashlib import sha256
 import json
 
@@ -15,7 +16,10 @@ def corpus(tokenizer, name, context):
     raw = (root / (name + ".jsonl")).read_bytes()
     manifest = json.loads((root / "manifest.json").read_bytes())["files"][name]
     digest = sha256(raw).hexdigest()
-    if digest != manifest["sha256"] or digest != json.loads(BPE.read_bytes())[name + "_sha256"]:
+    if (
+        digest != manifest["sha256"]
+        or digest != json.loads(BPE.read_bytes())[name + "_sha256"]
+    ):
         raise ValueError("Split checksum mismatch")
     rows = []
     for line in raw.splitlines():
@@ -34,10 +38,14 @@ def batches(rows, size, seed=None):
     if seed is not None:
         indices = torch.randperm(len(rows), generator=rng).tolist()
     indices.sort(key=lambda i: len(rows[i]))
-    chunks = [indices[i:i+size] for i in range(0, len(rows), size)]
+    chunks = [indices[i : i + size] for i in range(0, len(rows), size)]
     if seed is not None:
-        chunks = [chunks[i] for i in torch.randperm(len(chunks), generator=rng).tolist()]
+        chunks = [
+            chunks[i] for i in torch.randperm(len(chunks), generator=rng).tolist()
+        ]
     for chunk in chunks:
         seqs = [torch.tensor(rows[i]) for i in chunk]
-        padded = torch.nn.utils.rnn.pad_sequence(seqs, batch_first=True, padding_value=-100)
+        padded = torch.nn.utils.rnn.pad_sequence(
+            seqs, batch_first=True, padding_value=-100
+        )
         yield padded[:, :-1].clamp_min(0), padded[:, 1:]
