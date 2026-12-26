@@ -1,4 +1,5 @@
 """Verify private inputs and reject prior material before model evaluation."""
+
 from collections import Counter
 import json
 from pathlib import Path
@@ -16,8 +17,17 @@ def cases():
     if digest(CASES) != LOCK:
         raise ValueError("Changed evaluation file")
     rows = [json.loads(line) for line in CASES.read_bytes().splitlines()]
-    expected = {"everyday": 20, "passage": 20, "spelling": 20, "variation": 20, "followup": 20}
-    if Counter(r["group"] for r in rows) != expected or len({r["id"] for r in rows}) != 100:
+    expected = {
+        "everyday": 20,
+        "passage": 20,
+        "spelling": 20,
+        "variation": 20,
+        "followup": 20,
+    }
+    if (
+        Counter(r["group"] for r in rows) != expected
+        or len({r["id"] for r in rows}) != 100
+    ):
         raise ValueError("Invalid balance or duplicate ID")
     turns = [key(u) for r in rows for u in r["users"]]
     if not all(turns) or len(set(turns)) != 140 or len(turns) != 140:
@@ -34,8 +44,10 @@ def sources(base, expansion, dialogue, run):
     manifest = expansion / "expansion.json"
     extra = expansion / "extra.jsonl"
     v2 = json.loads((base / "metrics.json").read_bytes())["config"]
-    if (digest(manifest) != v2["expansion"]
-            or digest(extra) != json.loads(manifest.read_bytes())["extra_sha256"]):
+    if (
+        digest(manifest) != v2["expansion"]
+        or digest(extra) != json.loads(manifest.read_bytes())["extra_sha256"]
+    ):
         raise ValueError("Unexpected pretraining expansion")
     for name in ("train", "validation", "test"):
         for t in frozen(name):
@@ -64,8 +76,11 @@ def screen(rows, history):
         spans = set(index.windows(k))
         for uid, p in probes:
             other = shingles(p)
-            if (p == k or spans.intersection(index.windows(p))
-                    or (grams and other and len(grams & other) >= .85 * len(grams | other))):
+            if (
+                p == k
+                or spans.intersection(index.windows(p))
+                or (grams and other and len(grams & other) >= 0.85 * len(grams | other))
+            ):
                 matches.add(uid)
     if matches:
         raise ValueError(f"Prior overlap: {sorted(matches)}")
