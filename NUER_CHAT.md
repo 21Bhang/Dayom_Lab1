@@ -25,3 +25,7 @@ Nuer, repeat stock phrases or invent details. Speaker validation is pending.
 Type or use the Nuer letter keys. The dotted circle inserts a combining
 underline after the previous character. Enter sends, Shift+Enter adds a line.
 Edit last prompt removes its answer and restores the text for revision.
+Settings controls temperature and the output budget. Zero temperature
+is greedy. A short context may cause old exchanges to be dropped.
+The reply shows omissions. Stop cancels the browser request. A running
+CPU operation may continue until its bounded token budget ends.
