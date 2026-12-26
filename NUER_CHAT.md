@@ -10,3 +10,7 @@ private releases. Never commit the weights.
 Use Python 3.12. In the extracted folder run
 
     python -m pip install -r requirements-gpt.txt
+    python -m nuer_app.main
+
+Open http://127.0.0.1:8787 in your browser. Keep the terminal open.
+On Windows, py can replace python. Stop the process with Ctrl+C.
