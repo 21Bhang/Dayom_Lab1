@@ -20,3 +20,5 @@ def verify(name, root=ROOT):
     if digest(path) != VERSIONS[name]:
         raise ValueError("Wrong weights for " + name)
     return path
+def load(name, root=ROOT):
+    return load_weights(verify(name, root))
