@@ -8,3 +8,6 @@ class Tests(unittest.TestCase):
 
     def test_allow_temporary_test_ports(self):
         self.assertEqual(port(0),0)
+
+    def test_check_highest_valid_port(self):
+        self.assertEqual(port(65535),65535)
