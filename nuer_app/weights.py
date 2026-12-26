@@ -11,3 +11,7 @@ from hashlib import file_digest
 def digest(path):
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
+def require(path):
+    if not path.is_file():
+        raise FileNotFoundError(f"Install the private checkpoint at {path}")
+    return path
