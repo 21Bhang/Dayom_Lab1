@@ -36,3 +36,8 @@ class Tests(unittest.TestCase):
 
     def test_discover_only_installed_models(self):
         self.assertEqual(len(fake().catalog()),1)
+
+    def test_leave_requests_unchanged(self):
+        d=dict(DATA)
+        fake().complete(d)
+        self.assertEqual(d,DATA)
