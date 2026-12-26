@@ -11,3 +11,6 @@ class Tests(unittest.TestCase):
 
     def test_check_highest_valid_port(self):
         self.assertEqual(port(65535),65535)
+
+    def test_reject_negative_ports(self):
+        self.assertRaises(ValueError,port,-1)
