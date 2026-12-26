@@ -277,3 +277,7 @@ and should be excluded from future training and release testing.
 ## Nuer GPT v4
 
 See [continued dialogue training](V4.md) for the paired exercises, checkpoint selection, chat command and regression checks. Model weights and private conversations stay outside Git.
+
+## Nuer GPT v5
+
+[Source-based dialogue experiment](V5.md) covers training, pretraining exposure, regression checks and masked review. Speaker verification remains pending.
