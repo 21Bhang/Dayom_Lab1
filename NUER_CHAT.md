@@ -14,3 +14,6 @@ Use Python 3.12. In the extracted folder run
 
 Open http://127.0.0.1:8787 in your browser. Keep the terminal open.
 On Windows, py can replace python. Stop the process with Ctrl+C.
+After installation, both models run offline on CPU. Startup verifies
+the weights and tokenizer. To use another port, add --port 8790 and
+open the printed URL.
