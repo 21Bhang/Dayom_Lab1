@@ -21,3 +21,6 @@ class Tests(unittest.TestCase):
 
     def test_calculate_total_usage(self):
         self.assertEqual(usage(dict(prompt_tokens=5),4)["total_tokens"],9)
+
+    def test_report_the_selected_checkpoint(self):
+        self.assertEqual(fake().complete(DATA)["model"],"v4")
