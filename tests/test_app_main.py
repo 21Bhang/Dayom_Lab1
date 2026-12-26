@@ -27,3 +27,6 @@ class Tests(unittest.TestCase):
 
     def test_check_document_type(self):
         self.assertEqual(fetch("/").headers.get_content_type(),"text/html")
+
+    def test_deny_model_files(self):
+        self.assertEqual(fetch("/runs/v5/best.pt").status,404)
