@@ -12,6 +12,9 @@ ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/cs
           "/app.js": ("app.js", "text/javascript"), "/review.js": ("review.js", "text/javascript")}
 
 
+ASSETS.update({"/pilot": ("pilot.html", "text/html"), "/pilot.js": ("pilot.js", "text/javascript"),
+               "/pilot.css": ("pilot.css", "text/css")})
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
