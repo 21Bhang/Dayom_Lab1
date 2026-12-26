@@ -273,3 +273,7 @@ including 40 multi-turn conversations. It screens prior material before
 inference and includes a separate human-rating workflow. Keep answers
 and review sheets in private storage. These prompts are now disclosed
 and should be excluded from future training and release testing.
+
+## Nuer GPT v4
+
+See [continued dialogue training](V4.md) for the paired exercises, checkpoint selection, chat command and regression checks. Model weights and private conversations stay outside Git.
