@@ -7,3 +7,6 @@ def tensor(ids):
     return torch.tensor([ids], dtype=torch.long)
 def scale(temperature):
     return 0.0 if temperature < 1e-6 else temperature
+@torch.inference_mode()
+def generate(model, ids, limit, temperature):
+    return model.generate(tensor(ids), max_new_tokens=limit, temperature=scale(temperature))
