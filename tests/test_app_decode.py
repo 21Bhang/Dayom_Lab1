@@ -16,3 +16,6 @@ class Tests(unittest.TestCase):
 
     def test_treat_tiny_temperatures_as_greedy(self):
         self.assertEqual(scale(1e-10),0)
+
+    def test_keep_normal_sampling_settings(self):
+        self.assertEqual(scale(.6),.6)
