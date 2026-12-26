@@ -10,5 +10,11 @@
     "title": "Family",
     "prompt": "Ask how a fictional friend’s family is doing.",
     "follow": ""
+  },
+  {
+    "id": "market",
+    "title": "At the market",
+    "prompt": "Ask the price of an everyday item.",
+    "follow": "Ask whether a smaller amount would cost less."
   }
 ]
