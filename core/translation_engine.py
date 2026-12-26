@@ -1,4 +1,5 @@
 """Translation adapter interface; connect a vetted model/provider explicitly."""
+
 from __future__ import annotations
 
 from typing import Protocol
@@ -10,8 +11,12 @@ class TranslationProvider(Protocol):
         ...
 
 
-def translate_text(text: str, source_language: str, target_language: str,
-                   provider: TranslationProvider | None = None) -> str | None:
+def translate_text(
+    text: str,
+    source_language: str,
+    target_language: str,
+    provider: TranslationProvider | None = None,
+) -> str | None:
     """Call an injected provider; return None when translation is not configured."""
     if provider is None:
         return None
