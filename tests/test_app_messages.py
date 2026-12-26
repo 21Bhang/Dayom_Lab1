@@ -20,3 +20,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_extra_role_attributes(self):
         self.assertRaises(ValueError,message,dict(role="user",content="a",id=4))
+
+    def test_reject_non_string_input(self):
+        self.assertRaises(ValueError,clean,3)
