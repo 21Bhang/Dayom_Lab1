@@ -9,3 +9,7 @@ from unicodedata import normalize
 
 def canonical(value):
     return normalize("NFC", clean(value))
+def bounded(text):
+    if not 1 <= len(text) <= MAX_TEXT:
+        raise ValueError("Use 1–1200 characters per turn.")
+    return text
