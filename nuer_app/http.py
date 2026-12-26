@@ -34,3 +34,9 @@ class Handler(BaseHTTPRequestHandler):
         if asset:
             return self.send(200, *asset)
         self.respond(*routes.get(self.server.service, self.path))
+    def do_POST(self):
+        if not allowed(self.server.host, self.headers):
+            return self.respond(403, routes.error("Local access only"))
+        if self.headers.get_content_type() != "application/json":
+            return self.respond(415, routes.error("Use JSON"))
+        self.complete()
