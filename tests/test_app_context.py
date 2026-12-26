@@ -16,3 +16,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_empty_history(self):
         self.assertRaises(ValueError,validate,[])
+
+    def test_reject_assistant_final_role(self):
+        self.assertRaises(ValueError,validate,["a","b"])
