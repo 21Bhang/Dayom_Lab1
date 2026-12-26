@@ -26,3 +26,6 @@ def temperature(n):
     return float(n)
 def sampling(data):
     return limit(data.get("max_tokens", DEFAULT_LIMIT)), temperature(data.get("temperature", 0))
+def parse(data):
+    known(data)
+    return model(data.get("model", "v4")), *sampling(data)
