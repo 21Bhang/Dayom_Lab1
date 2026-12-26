@@ -16,3 +16,6 @@ export function append(chat,text,result) {
   chat.turns.push(turn(chat,text,result));
   chat.draft="";
 }
+export function undo(chat) {
+  if (chat.turns.length) chat.draft=chat.turns.pop().text;
+}
