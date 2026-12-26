@@ -28,3 +28,5 @@ or persistent history is required.
 Use 1 to 31 messages ending in user. Each trimmed NFC turn permits
 1 to 1200 characters. The complete request body is limited to 65536 bytes.
 Oldest pairs are removed when the available prompt budget is exceeded.
+Optional fields are model (default v4), temperature (0 to 1, default 0)
+and max_tokens (integer 1 to 96, default 48). Unknown fields are rejected.
