@@ -29,3 +29,6 @@ class Tests(unittest.TestCase):
 
     def test_verify_both_model_names(self):
         self.assertEqual(MODELS,("v4","v5"))
+
+    def test_keep_browser_assets_under_application_root(self):
+        self.assertTrue(WEB.is_relative_to(ROOT))
