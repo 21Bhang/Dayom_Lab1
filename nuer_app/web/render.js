@@ -12,3 +12,7 @@ export function button(label,action) {
 export const label = model => "Nuer GPT "+model;
 export const size = t => t.tokens+" tokens"+(t.reason==="length"?" · Reply limit reached":"");
 export const details = t => size(t)+(t.dropped?" · "+t.dropped+" older messages omitted":"");
+export async function copy(text,status) {
+  try { await navigator.clipboard.writeText(text); status("Copied."); }
+  catch { status("Select the reply and copy it manually."); }
+}
