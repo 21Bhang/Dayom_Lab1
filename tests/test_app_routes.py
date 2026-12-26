@@ -20,3 +20,6 @@ class Tests(unittest.TestCase):
 
     def test_return_catalog_status(self):
         self.assertEqual(get(Mock(),CATALOG)[0],200)
+
+    def test_reject_get_chat(self):
+        self.assertEqual(get(Mock(),CHAT)[0],404)
