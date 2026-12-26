@@ -23,3 +23,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_non_string_input(self):
         self.assertRaises(ValueError,clean,3)
+
+    def test_restrict_long_message_histories(self):
+        self.assertRaisesRegex(ValueError,"31",parse,[{}]*33)
