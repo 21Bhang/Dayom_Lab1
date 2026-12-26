@@ -14,3 +14,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_negative_ports(self):
         self.assertRaises(ValueError,port,-1)
+
+    def test_reject_overflowing_port_numbers(self):
+        self.assertRaises(ValueError,port,65536)
