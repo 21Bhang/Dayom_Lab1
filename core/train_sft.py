@@ -1,4 +1,5 @@
 """Supervised dialogue tuning from the selected Dayom v2 checkpoint."""
+
 import argparse
 from hashlib import sha256
 import json
@@ -23,8 +24,19 @@ def read_split(folder, name):
     return rows
 
 
-def train(weights, report, folder, out, epochs=10, batch=16, peak=0.00025,
-          patience=3, seed=42, resume=False, device="cpu"):
+def train(
+    weights,
+    report,
+    folder,
+    out,
+    epochs=10,
+    batch=16,
+    peak=0.00025,
+    patience=3,
+    seed=42,
+    resume=False,
+    device="cpu",
+):
     if min(epochs, batch, peak, patience) <= 0:
         raise ValueError("Positive settings required")
     torch.set_num_threads(3)
@@ -34,15 +46,42 @@ def train(weights, report, folder, out, epochs=10, batch=16, peak=0.00025,
         raise ValueError("Wrong base checkpoint")
     model, tokenizer = load_weights(weights)
     model.to(device)
-    config = dict(base=base, dataset=sha256((folder / "manifest.json").read_bytes()).hexdigest(),
-                  batch=batch, epochs=epochs, peak=peak, patience=patience, seed=seed, device=device,
-                  torch=str(torch.__version__), code={f:sha256((Path(__file__).parent / (".." if f in {"model.py","gpt_io.py","nuer_bpe.py","sft_format.py"} else ".") / f).read_bytes()).hexdigest()
-                  for f in ("model.py", "train_sft.py", "sft_format.py", "train_state.py")})
+    config = dict(
+        base=base,
+        dataset=sha256((folder / "manifest.json").read_bytes()).hexdigest(),
+        batch=batch,
+        epochs=epochs,
+        peak=peak,
+        patience=patience,
+        seed=seed,
+        device=device,
+        torch=str(torch.__version__),
+        code={
+            f: sha256(
+                (
+                    Path(__file__).parent
+                    / (
+                        ".."
+                        if f
+                        in {"model.py", "gpt_io.py", "nuer_bpe.py", "sft_format.py"}
+                        else "."
+                    )
+                    / f
+                ).read_bytes()
+            ).hexdigest()
+            for f in ("model.py", "train_sft.py", "sft_format.py", "train_state.py")
+        },
+    )
+
     def examples(name):
-        return [encode(tokenizer, r["turns"], model.cfg.context) for r in read_split(folder, name)]
+        return [
+            encode(tokenizer, r["turns"], model.cfg.context)
+            for r in read_split(folder, name)
+        ]
+
     data = examples("train")
     valid = list(batches(examples("validation"), batch))
-    optimizer = torch.optim.AdamW(model.parameters(), lr=peak, weight_decay=.01)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=peak, weight_decay=0.01)
     latest = out / "latest.pt"
     if resume:
         state = restore(latest, model, optimizer, config)
@@ -50,9 +89,17 @@ def train(weights, report, folder, out, epochs=10, batch=16, peak=0.00025,
             raise FileNotFoundError("Missing best.pt")
     else:
         out.mkdir(parents=True, exist_ok=False)
-        state = dict(config=config, step=0, epoch=0, stale=0, tokens=0, history=[],
-                     initial=evaluate(model, valid, device), best=None)
-    total = epochs * ((len(data)+batch-1)//batch)
+        state = dict(
+            config=config,
+            step=0,
+            epoch=0,
+            stale=0,
+            tokens=0,
+            history=[],
+            initial=evaluate(model, valid, device),
+            best=None,
+        )
+    total = epochs * ((len(data) + batch - 1) // batch)
     for epoch in range(state["epoch"], epochs):
         if state["stale"] >= patience:
             break
@@ -64,7 +111,9 @@ def train(weights, report, folder, out, epochs=10, batch=16, peak=0.00025,
             optimizer.zero_grad(set_to_none=True)
             loss = model(x.to(device), y.to(device))[1]
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
+            torch.nn.utils.clip_grad_norm_(
+                model.parameters(), 1.0, error_if_nonfinite=True
+            )
             optimizer.step()
             n = int((y != -100).sum())
             count += n
@@ -72,7 +121,12 @@ def train(weights, report, folder, out, epochs=10, batch=16, peak=0.00025,
         val = evaluate(model, valid, device)
         state["tokens"] += count
         state["epoch"] = epoch + 1
-        record = dict(epoch=epoch+1, step=state["step"], train=total_loss/count, validation=val)
+        record = dict(
+            epoch=epoch + 1,
+            step=state["step"],
+            train=total_loss / count,
+            validation=val,
+        )
         state["history"].append(record)
         print(record, flush=True)
         if state["best"] is None or val < state["best"]["validation"]:
@@ -92,8 +146,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for name in ("weights", "report", "folder", "out"):
         cli.add_argument(name, type=Path)
-    for name, value in dict(epochs=10, batch=16, peak=.00025, patience=3, seed=42).items():
-        cli.add_argument("--"+name, type=type(value), default=value)
+    for name, value in dict(
+        epochs=10, batch=16, peak=0.00025, patience=3, seed=42
+    ).items():
+        cli.add_argument("--" + name, type=type(value), default=value)
     cli.add_argument("--resume", action="store_true")
     cli.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     train(**vars(cli.parse_args()))
