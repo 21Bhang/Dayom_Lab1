@@ -1,4 +1,5 @@
 """Offline terminal chat using complete turns and Dayom role IDs."""
+
 import argparse
 from pathlib import Path
 import torch
@@ -13,7 +14,7 @@ def prefix(tok, turns, context, limit):
         raise ValueError("Use a positive reply budget and end on a user turn")
     for i in range(0, len(turns), 2):
         try:
-            return encode(tok, turns[i:], context-limit, prompt=True)
+            return encode(tok, turns[i:], context - limit, prompt=True)
         except ValueError as exc:
             if str(exc) != "Prompt exceeds context":
                 raise
@@ -24,7 +25,7 @@ def reply(model, tok, turns, limit=48, temperature=0.0):
     ids = prefix(tok, turns, model.cfg.context, limit)
     x = torch.tensor([ids], device=model.token.weight.device)
     output = model.generate(x, max_new_tokens=limit, temperature=temperature)
-    tokens = output[0, len(ids):].tolist()
+    tokens = output[0, len(ids) :].tolist()
     return decode_generated(tok, tokens).strip(), tokens[-1] != SPECIAL["end"]
 
 
@@ -50,7 +51,9 @@ if __name__ == "__main__":
         if not text:
             continue
         try:
-            answer, capped = reply(model, tokenizer, [*history, text], temperature=args.temperature)
+            answer, capped = reply(
+                model, tokenizer, [*history, text], temperature=args.temperature
+            )
         except ValueError as error:
             print(error)
             continue
