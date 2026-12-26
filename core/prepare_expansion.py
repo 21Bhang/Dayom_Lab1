@@ -1,4 +1,5 @@
 """Prepare additional training records outside the versioned dataset."""
+
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -55,10 +56,16 @@ def prepare(paths, out, column=None, context=256):
             sources.append(dict(sha256=checksum, words=count))
     if not stats["accepted"]:
         raise ValueError("No new usable Nuer text")
-    info = dict(sources=sources, source_words=sum(s["words"] for s in sources),
-                context=context, tokenizer=digest(tokenizer), course=digest(OUT / "manifest.json"),
-                stats=dict(stats), train_words=sum(len(t.split()) for t in train) + stats["added_words"],
-                extra_sha256=digest(target))
+    info = dict(
+        sources=sources,
+        source_words=sum(s["words"] for s in sources),
+        context=context,
+        tokenizer=digest(tokenizer),
+        course=digest(OUT / "manifest.json"),
+        stats=dict(stats),
+        train_words=sum(len(t.split()) for t in train) + stats["added_words"],
+        extra_sha256=digest(target),
+    )
     (out / "expansion.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
     return info
 
