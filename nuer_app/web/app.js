@@ -71,3 +71,10 @@ async function send(text) {
     field.focus();
   }
 }
+composer.bind(field,el("compose"),el("keys"));
+el("stop").onclick=()=>controller?.abort();
+el("compose").onsubmit=event=>{
+  event.preventDefault();
+  const text=composer.clean(field.value);
+  if (ready && !controller && text && composer.fits(text)) send(text);
+};
