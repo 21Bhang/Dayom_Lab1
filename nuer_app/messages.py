@@ -28,3 +28,7 @@ def at(row, index):
     if role != ROLES[index % 2]:
         raise ValueError("Alternate user and assistant messages")
     return text
+def conversation(rows):
+    if not isinstance(rows, list) or len(rows) % 2 != 1:
+        raise ValueError("End with a user message")
+    return [at(row, i) for i, row in enumerate(rows)]
