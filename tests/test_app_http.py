@@ -12,3 +12,6 @@ class Tests(unittest.TestCase):
 
     def test_permit_exact_same_origin(self):
         self.assertTrue(allowed(H,{"Host":H,"Origin":"http://"+H}))
+
+    def test_deny_unrelated_origin(self):
+        self.assertFalse(allowed(H,{"Host":H,"Origin":"https://example.org"}))
