@@ -13,3 +13,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_context_exhaustion(self):
         self.assertRaises(ValueError,budget,48,48)
+
+    def test_reject_empty_history(self):
+        self.assertRaises(ValueError,validate,[])
