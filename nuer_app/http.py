@@ -40,3 +40,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get_content_type() != "application/json":
             return self.respond(415, routes.error("Use JSON"))
         self.complete()
+    def complete(self):
+        try:
+            data = json.loads(self.rfile.read(size(self.headers)).decode())
+            result = routes.post(self.server.service, self.path, data)
+        except (UnicodeError, json.JSONDecodeError, RecursionError):
+            result = 400, routes.error("Invalid JSON text")
+        except ValueError as exc:
+            result = 400, routes.error(str(exc))
+        except Exception:
+            result = 500, routes.error("Generation failed")
+        self.respond(*result)
