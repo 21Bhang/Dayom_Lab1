@@ -46,5 +46,11 @@
     "title": "Repeat a reply",
     "prompt": "Ask a short everyday question.",
     "follow": "Ask for the previous answer again."
+  },
+  {
+    "id": "thanks",
+    "title": "Gratitude",
+    "prompt": "Thank a neighbour for helping with a household task.",
+    "follow": ""
   }
 ]
