@@ -1,4 +1,5 @@
 """Generate private v2 benchmark answers after all integrity checks."""
+
 import argparse
 import json
 from pathlib import Path
@@ -16,7 +17,10 @@ def generate(folder, expansion, report, out):
         raise ValueError("Changed challenge set")
     summary = json.loads(report.read_bytes())
     weights = folder / "best.pt"
-    if digest(weights) != summary["sha256"] or digest(BPE) != summary["config"]["tokenizer"]:
+    if (
+        digest(weights) != summary["sha256"]
+        or digest(BPE) != summary["config"]["tokenizer"]
+    ):
         raise ValueError("Checkpoint or tokenizer mismatch")
     rows = read_cases()
     screen(rows, expansion, folder / "metrics.json")
@@ -28,12 +32,20 @@ def generate(folder, expansion, report, out):
         if len(ids) + 24 > model.cfg.context or tok.decode(ids) != row["prompt"]:
             raise ValueError(row["id"])
         output = model.generate(torch.tensor([ids]), max_new_tokens=24, temperature=0)
-        suffix = output[0, len(ids):].tolist()
+        suffix = output[0, len(ids) :].tolist()
         row.update(output=decode_generated(tok, suffix), capped=suffix[-1] != end)
     out.mkdir(parents=True, exist_ok=False)
-    payload = dict(checkpoint=digest(weights), cases=expected, torch=str(torch.__version__),
-                   max_new_tokens=24, temperature=0, rows=rows)
-    (out / "answers.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")
+    payload = dict(
+        checkpoint=digest(weights),
+        cases=expected,
+        torch=str(torch.__version__),
+        max_new_tokens=24,
+        temperature=0,
+        rows=rows,
+    )
+    (out / "answers.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8"
+    )
 
 
 if __name__ == "__main__":
