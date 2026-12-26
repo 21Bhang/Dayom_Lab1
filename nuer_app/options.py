@@ -12,3 +12,7 @@ def model(name):
     if name not in MODELS:
         raise ValueError("Choose v4 or v5")
     return name
+def integer(n):
+    if type(n) is not int:
+        raise ValueError("Integer token count required")
+    return n
