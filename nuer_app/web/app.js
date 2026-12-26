@@ -78,3 +78,13 @@ el("compose").onsubmit=event=>{
   const text=composer.clean(field.value);
   if (ready && !controller && text && composer.fits(text)) send(text);
 };
+lock();
+try {
+  settings.populate(picker,await api.discover());
+  ready=true;
+  el("online").textContent="● Local";
+  open(state.fresh(picker.value));
+} catch {
+  el("online").textContent="Offline";
+  status("Check the local server and reload.");
+}
