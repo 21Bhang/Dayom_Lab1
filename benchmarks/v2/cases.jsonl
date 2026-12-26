@@ -1,0 +1,100 @@
+{"id": "N001", "group": "everyday", "prompt": "A: Malɛ, Nyaboth! Ci̱ baak kɛ mal?\nB:", "target": "", "pair": ""}
+{"id": "N002", "group": "everyday", "prompt": "A: Gatluak, ciötkɛ ŋa?\nB:", "target": "", "pair": ""}
+{"id": "N003", "group": "everyday", "prompt": "A: Nyaluak, la̱tdu ɛ ŋu?\nB:", "target": "", "pair": ""}
+{"id": "N004", "group": "everyday", "prompt": "A: Malɛ, Duoth. Ji̱n bɛ̈n ni nɛ?\nB:", "target": "", "pair": ""}
+{"id": "N005", "group": "everyday", "prompt": "A: Nyawich, ciaŋä kɛ gɔaa. Kä ji̱n?\nB:", "target": "", "pair": ""}
+{"id": "N006", "group": "everyday", "prompt": "A: Kuoth kɛ ji̱n, Bith.\nB:", "target": "", "pair": ""}
+{"id": "N007", "group": "everyday", "prompt": "A: Gatwech, cä bä kɛ mal!\nB:", "target": "", "pair": ""}
+{"id": "N008", "group": "everyday", "prompt": "A: Wäär mi̱ gɔaa, Nyakong!\nB:", "target": "", "pair": ""}
+{"id": "N009", "group": "everyday", "prompt": "A: Nyakim, päl ɣä piny.\nB:", "target": "", "pair": ""}
+{"id": "N010", "group": "everyday", "prompt": "A: Gatdet, ciöŋ kɛ cäŋ mi gɔaa!\nB:", "target": "", "pair": ""}
+{"id": "N011", "group": "everyday", "prompt": "A: Nyamal, Ɣän bä ji̱ nɛn kɛ kɔrɛ.\nB:", "target": "", "pair": ""}
+{"id": "N012", "group": "everyday", "prompt": "A: Nyaduoth, ɛ ji̱n ŋa?\nB:", "target": "", "pair": ""}
+{"id": "N013", "group": "everyday", "prompt": "A: Määthdä Bol, ji̱n gɔaa?\nB:", "target": "", "pair": ""}
+{"id": "N014", "group": "everyday", "prompt": "A: Malɛ, Nyagoa. Ɛŋu go̱ri?\nB:", "target": "", "pair": ""}
+{"id": "N015", "group": "everyday", "prompt": "A: Ruai, ɛnɛ ɛ määthdä Nyachang.\nB:", "target": "", "pair": ""}
+{"id": "N016", "group": "everyday", "prompt": "A: Jäl kɛ mal, Nyakouth!\nB:", "target": "", "pair": ""}
+{"id": "N017", "group": "everyday", "prompt": "A: Nyakan, ci̱ lɔcdä tɛɛth.\nB:", "target": "", "pair": ""}
+{"id": "N018", "group": "everyday", "prompt": "A: Malɛ, Deng. Bä ji̱ nɛn i̱ruun.\nB:", "target": "", "pair": ""}
+{"id": "N019", "group": "everyday", "prompt": "A: Gatmai, päl ɣä piny. Ji̱n gɔaa?\nB:", "target": "", "pair": ""}
+{"id": "N020", "group": "everyday", "prompt": "A: Nyayien, kɛ thiaŋ mi̱ gɔaa!\nB:", "target": "", "pair": ""}
+{"id": "N021", "group": "passage", "prompt": "Nyaboth: Ɣän bɛ̈n ni Kakuma.\nNyaboth bɛ̈n ni nɛ?\nNyaboth: Ɣän bɛ̈n ni", "target": "Kakuma", "pair": ""}
+{"id": "N022", "group": "passage", "prompt": "Gatluak: Ɣän bɛ̈n ni Juba.\nGatluak bɛ̈n ni nɛ?\nGatluak: Ɣän bɛ̈n ni", "target": "Juba", "pair": ""}
+{"id": "N023", "group": "passage", "prompt": "Nyaluak: Ɣän bɛ̈n ni Malakal.\nNyaluak bɛ̈n ni nɛ?\nNyaluak: Ɣän bɛ̈n ni", "target": "Malakal", "pair": ""}
+{"id": "N024", "group": "passage", "prompt": "Duoth: Ɣän bɛ̈n ni Lodwar.\nDuoth bɛ̈n ni nɛ?\nDuoth: Ɣän bɛ̈n ni", "target": "Lodwar", "pair": ""}
+{"id": "N025", "group": "passage", "prompt": "Nyawich: Ɣän bɛ̈n ni Bentiu.\nNyawich bɛ̈n ni nɛ?\nNyawich: Ɣän bɛ̈n ni", "target": "Bentiu", "pair": ""}
+{"id": "N026", "group": "passage", "prompt": "Bith: Ɣän bɛ̈n ni Nasir.\nBith bɛ̈n ni nɛ?\nBith: Ɣän bɛ̈n ni", "target": "Nasir", "pair": ""}
+{"id": "N027", "group": "passage", "prompt": "Gatwech: Ɣän bɛ̈n ni Nairobi.\nGatwech bɛ̈n ni nɛ?\nGatwech: Ɣän bɛ̈n ni", "target": "Nairobi", "pair": ""}
+{"id": "N028", "group": "passage", "prompt": "Nyakong: Ɣän bɛ̈n ni Bor.\nNyakong bɛ̈n ni nɛ?\nNyakong: Ɣän bɛ̈n ni", "target": "Bor", "pair": ""}
+{"id": "N029", "group": "passage", "prompt": "Ciötdä ɛ Nyakim. Ɣän bɛ̈n ni Akobo.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Nyakim", "pair": ""}
+{"id": "N030", "group": "passage", "prompt": "Ciötdä ɛ Gatdet. Ɣän bɛ̈n ni Wau.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Gatdet", "pair": ""}
+{"id": "N031", "group": "passage", "prompt": "Ciötdä ɛ Nyamal. Ɣän bɛ̈n ni Leer.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Nyamal", "pair": ""}
+{"id": "N032", "group": "passage", "prompt": "Ciötdä ɛ Nyaduoth. Ɣän bɛ̈n ni Gambella.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Nyaduoth", "pair": ""}
+{"id": "N033", "group": "passage", "prompt": "Ciötdä ɛ Bol. Ɣän bɛ̈n ni Jikou.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Bol", "pair": ""}
+{"id": "N034", "group": "passage", "prompt": "Ciötdä ɛ Nyagoa. Ɣän bɛ̈n ni Torit.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Nyagoa", "pair": ""}
+{"id": "N035", "group": "passage", "prompt": "Ciötdä ɛ Ruai. Ɣän bɛ̈n ni Renk.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Ruai", "pair": ""}
+{"id": "N036", "group": "passage", "prompt": "Ciötdä ɛ Nyakouth. Ɣän bɛ̈n ni Yei.\nCiötdä ɛ ŋa?\nCiötdä ɛ", "target": "Nyakouth", "pair": ""}
+{"id": "N037", "group": "passage", "prompt": "Nyakan: Ɣän gɔaaä.\nA: Nyakan, ji̱n bɛ̈n ni nɛ?\nNyakan:", "target": "", "pair": ""}
+{"id": "N038", "group": "passage", "prompt": "Deng: Ɣän gɔaaä.\nA: Deng, ji̱n bɛ̈n ni nɛ?\nDeng:", "target": "", "pair": ""}
+{"id": "N039", "group": "passage", "prompt": "Gatmai: Ɣän gɔaaä.\nA: Gatmai, ji̱n bɛ̈n ni nɛ?\nGatmai:", "target": "", "pair": ""}
+{"id": "N040", "group": "passage", "prompt": "Nyayien: Ɣän gɔaaä.\nA: Nyayien, ji̱n bɛ̈n ni nɛ?\nNyayien:", "target": "", "pair": ""}
+{"id": "N041", "group": "spelling", "prompt": "Malɛ → Malɛ\nƔän →", "target": "Ɣän", "pair": ""}
+{"id": "N042", "group": "spelling", "prompt": "Malɛ → Malɛ\nji̱n →", "target": "ji̱n", "pair": ""}
+{"id": "N043", "group": "spelling", "prompt": "Malɛ → Malɛ\nciötdä →", "target": "ciötdä", "pair": ""}
+{"id": "N044", "group": "spelling", "prompt": "Malɛ → Malɛ\nlääri̱ →", "target": "lääri̱", "pair": ""}
+{"id": "N045", "group": "spelling", "prompt": "Malɛ → Malɛ\nlɔcdä →", "target": "lɔcdä", "pair": ""}
+{"id": "N046", "group": "spelling", "prompt": "Malɛ → Malɛ\nŋäc →", "target": "ŋäc", "pair": ""}
+{"id": "N047", "group": "spelling", "prompt": "Malɛ → Malɛ\ngɔaa →", "target": "gɔaa", "pair": ""}
+{"id": "N048", "group": "spelling", "prompt": "Malɛ → Malɛ\nkuën →", "target": "kuën", "pair": ""}
+{"id": "N049", "group": "spelling", "prompt": "Malɛ → Malɛ\nduëël →", "target": "duëël", "pair": ""}
+{"id": "N050", "group": "spelling", "prompt": "Malɛ → Malɛ\nthiaŋ →", "target": "thiaŋ", "pair": ""}
+{"id": "N051", "group": "spelling", "prompt": "Malɛ → Malɛ\nba̱ŋ →", "target": "ba̱ŋ", "pair": ""}
+{"id": "N052", "group": "spelling", "prompt": "Malɛ → Malɛ\njɛ →", "target": "jɛ", "pair": ""}
+{"id": "N053", "group": "spelling", "prompt": "Malɛ → Malɛ\nkɔrɛ →", "target": "kɔrɛ", "pair": ""}
+{"id": "N054", "group": "spelling", "prompt": "Malɛ → Malɛ\ngɔ̱r →", "target": "gɔ̱r", "pair": ""}
+{"id": "N055", "group": "spelling", "prompt": "Malɛ → Malɛ\nbɛ̈n →", "target": "bɛ̈n", "pair": ""}
+{"id": "N056", "group": "spelling", "prompt": "Malɛ → Malɛ\npi̱ny →", "target": "pi̱ny", "pair": ""}
+{"id": "N057", "group": "spelling", "prompt": "Malɛ → Malɛ\nci̱ →", "target": "ci̱", "pair": ""}
+{"id": "N058", "group": "spelling", "prompt": "Malɛ → Malɛ\nŋuɔt →", "target": "ŋuɔt", "pair": ""}
+{"id": "N059", "group": "spelling", "prompt": "Malɛ → Malɛ\nmääthdä →", "target": "määthdä", "pair": ""}
+{"id": "N060", "group": "spelling", "prompt": "Malɛ → Malɛ\nwäär →", "target": "wäär", "pair": ""}
+{"id": "N061", "group": "variation", "prompt": "A: Kakuma — Nyayien: Malɛ!\nB:", "target": "", "pair": "1"}
+{"id": "N062", "group": "variation", "prompt": "A: Kakuma — Nyayien: Kɛ thiaŋ mi̱ gɔaa!\nB:", "target": "", "pair": "1"}
+{"id": "N063", "group": "variation", "prompt": "A: Juba — Gatmai: Ciötkɛ ŋa?\nB:", "target": "", "pair": "2"}
+{"id": "N064", "group": "variation", "prompt": "A: Juba — Gatmai: Ɛ ji̱n ŋa?\nB:", "target": "", "pair": "2"}
+{"id": "N065", "group": "variation", "prompt": "A: Malakal — Deng: Ji̱n gɔaa?\nB:", "target": "", "pair": "3"}
+{"id": "N066", "group": "variation", "prompt": "A: Malakal — Deng: Ci̱ baak kɛ mal?\nB:", "target": "", "pair": "3"}
+{"id": "N067", "group": "variation", "prompt": "A: Lodwar — Nyakan: Jäli̱ kɛ mal!\nB:", "target": "", "pair": "4"}
+{"id": "N068", "group": "variation", "prompt": "A: Lodwar — Nyakan: Jäl kɛ mal!\nB:", "target": "", "pair": "4"}
+{"id": "N069", "group": "variation", "prompt": "A: Bentiu — Nyakouth: Ɣän gɔaaä!\nB:", "target": "", "pair": "5"}
+{"id": "N070", "group": "variation", "prompt": "A: Bentiu — Nyakouth: Ciaŋä kɛ gɔaa!\nB:", "target": "", "pair": "5"}
+{"id": "N071", "group": "variation", "prompt": "A: Nasir — Ruai: Ji̱n bɛ̈n ni nɛ?\nB:", "target": "", "pair": "6"}
+{"id": "N072", "group": "variation", "prompt": "A: Nasir — Ruai: Ji̲n bɛ̈n ni nɛ?\nB:", "target": "", "pair": "6"}
+{"id": "N073", "group": "variation", "prompt": "A: Nairobi — Nyagoa: Ci̱ lɔcdä tɛɛth!\nB:", "target": "", "pair": "7"}
+{"id": "N074", "group": "variation", "prompt": "A: Nairobi — Nyagoa: Ci̲ lɔcdä tɛɛth!\nB:", "target": "", "pair": "7"}
+{"id": "N075", "group": "variation", "prompt": "A: Bor — Bol: Kä ji̱n?\nB:", "target": "", "pair": "8"}
+{"id": "N076", "group": "variation", "prompt": "A: Bor — Bol: Kä ji̲n?\nB:", "target": "", "pair": "8"}
+{"id": "N077", "group": "variation", "prompt": "A: Akobo — Nyaduoth: Wäär mi̱ gɔaa!\nB:", "target": "", "pair": "9"}
+{"id": "N078", "group": "variation", "prompt": "A: Akobo — Nyaduoth: Wäär mi̲ gɔaa!\nB:", "target": "", "pair": "9"}
+{"id": "N079", "group": "variation", "prompt": "A: Wau — Nyamal: Päl ɣä piny!\nB:", "target": "", "pair": "10"}
+{"id": "N080", "group": "variation", "prompt": "A: Wau — Nyamal: Päl ɣä pi̱ny!\nB:", "target": "", "pair": "10"}
+{"id": "N081", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Bor.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyaboth.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Bor", "pair": ""}
+{"id": "N082", "group": "followup", "prompt": "A: Ciötdä ɛ Gatluak.\nB: Malɛ, Gatluak!\nA: Ɣän bɛ̈n ni Akobo.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Gatluak", "pair": ""}
+{"id": "N083", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Wau.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyaluak.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Wau", "pair": ""}
+{"id": "N084", "group": "followup", "prompt": "A: Ciötdä ɛ Duoth.\nB: Malɛ, Duoth!\nA: Ɣän bɛ̈n ni Leer.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Duoth", "pair": ""}
+{"id": "N085", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Gambella.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyawich.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Gambella", "pair": ""}
+{"id": "N086", "group": "followup", "prompt": "A: Ciötdä ɛ Bith.\nB: Malɛ, Bith!\nA: Ɣän bɛ̈n ni Jikou.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Bith", "pair": ""}
+{"id": "N087", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Torit.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Gatwech.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Torit", "pair": ""}
+{"id": "N088", "group": "followup", "prompt": "A: Ciötdä ɛ Nyakong.\nB: Malɛ, Nyakong!\nA: Ɣän bɛ̈n ni Renk.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Nyakong", "pair": ""}
+{"id": "N089", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Yei.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyakim.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Yei", "pair": ""}
+{"id": "N090", "group": "followup", "prompt": "A: Ciötdä ɛ Gatdet.\nB: Malɛ, Gatdet!\nA: Ɣän bɛ̈n ni Aweil.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Gatdet", "pair": ""}
+{"id": "N091", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Pibor.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyamal.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Pibor", "pair": ""}
+{"id": "N092", "group": "followup", "prompt": "A: Ciötdä ɛ Nyaduoth.\nB: Malɛ, Nyaduoth!\nA: Ɣän bɛ̈n ni Mombasa.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Nyaduoth", "pair": ""}
+{"id": "N093", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Nimule.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Bol.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Nimule", "pair": ""}
+{"id": "N094", "group": "followup", "prompt": "A: Ciötdä ɛ Nyagoa.\nB: Malɛ, Nyagoa!\nA: Ɣän bɛ̈n ni Kakuma.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Nyagoa", "pair": ""}
+{"id": "N095", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Juba.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Ruai.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Juba", "pair": ""}
+{"id": "N096", "group": "followup", "prompt": "A: Ciötdä ɛ Nyakouth.\nB: Malɛ, Nyakouth!\nA: Ɣän bɛ̈n ni Malakal.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Nyakouth", "pair": ""}
+{"id": "N097", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Lodwar.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Nyakan.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Lodwar", "pair": ""}
+{"id": "N098", "group": "followup", "prompt": "A: Ciötdä ɛ Deng.\nB: Malɛ, Deng!\nA: Ɣän bɛ̈n ni Bentiu.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Deng", "pair": ""}
+{"id": "N099", "group": "followup", "prompt": "A: Ɣän bɛ̈n ni Nasir.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ Gatmai.\nB: Ji̱n bɛ̈n ni nɛ?\nA: Ɣän bɛ̈n ni", "target": "Nasir", "pair": ""}
+{"id": "N100", "group": "followup", "prompt": "A: Ciötdä ɛ Nyayien.\nB: Malɛ, Nyayien!\nA: Ɣän bɛ̈n ni Nairobi.\nB: Ciötkɛ ŋa?\nA: Ciötdä ɛ", "target": "Nyayien", "pair": ""}
