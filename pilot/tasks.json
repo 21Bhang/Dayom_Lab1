@@ -28,5 +28,11 @@
     "title": "Missing information",
     "prompt": "Ask for directions without saying where you want to go.",
     "follow": ""
+  },
+  {
+    "id": "correction",
+    "title": "Changed plans",
+    "prompt": "Say you plan to travel on one day.",
+    "follow": "Correct the day and ask when you will travel."
   }
 ]
