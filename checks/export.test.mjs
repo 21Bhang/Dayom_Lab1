@@ -9,3 +9,4 @@ test("Identify model replies",async()=>{ assert.equal(m.speaker("assistant","v5"
 test("Keep Nuer text readable",async()=>{ assert.match(m.plain({turns:[{text:"ŋ",reply:"ɛ"}]}),/ŋ/); });
 test("Keep JSON role order",async()=>{ assert.equal(JSON.parse(m.json({turns:[{text:"a",reply:"b"}]})).messages[1].role,"assistant"); });
 test("Reject empty downloads",async()=>{ assert.throws(()=>m.serialize({turns:[]},"txt")); });
+test("Use UTF-8 for plain text",async()=>{ assert.match(m.mime("txt"),/utf-8/); });
