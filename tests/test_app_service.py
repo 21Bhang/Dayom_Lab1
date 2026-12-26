@@ -1,0 +1,17 @@
+from nuer_app.service import *
+from unittest.mock import Mock
+
+def fake():
+    model=Mock()
+    model.cfg.context=256
+    tok=Mock()
+    tok.encode.return_value=[12]
+    return Service({"v4":(model,tok)},lambda *args: ("Ɣän",2,"stop"))
+
+DATA={"messages":[{"role":"user","content":"Malɛ!"}]}
+import unittest
+
+
+class Tests(unittest.TestCase):
+    def test_return_the_generated_reply(self):
+        self.assertEqual(fake().complete(DATA)["message"]["content"],"Ɣän")
