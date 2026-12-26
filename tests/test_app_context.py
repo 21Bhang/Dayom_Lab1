@@ -10,3 +10,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_no_output_space(self):
         self.assertRaises(ValueError,budget,256,0)
+
+    def test_reject_context_exhaustion(self):
+        self.assertRaises(ValueError,budget,48,48)
