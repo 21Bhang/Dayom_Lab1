@@ -30,3 +30,6 @@ class Tests(unittest.TestCase):
 
     def test_deny_model_files(self):
         self.assertEqual(fetch("/runs/v5/best.pt").status,404)
+
+    def test_deny_traversal(self):
+        self.assertEqual(fetch("/../README.md").status,404)
