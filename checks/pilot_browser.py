@@ -1,4 +1,5 @@
 """Optional Playwright rehearsal with real weights and a disposable database."""
+
 import os
 import tempfile
 import threading
@@ -9,8 +10,12 @@ from studio_server import models, server
 
 
 def rehearse():
-    with tempfile.TemporaryDirectory() as folder, server(models(), 0) as app, sync_playwright() as pw:
-        app.pilot.db = Path(folder)/"trial.db"
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        server(models(), 0) as app,
+        sync_playwright() as pw,
+    ):
+        app.pilot.db = Path(folder) / "trial.db"
         threading.Thread(target=app.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
         p = browser.new_page(viewport={"width": 1100, "height": 820})
@@ -18,7 +23,7 @@ def rehearse():
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.on("dialog", lambda dialog: dialog.accept())
-        p.goto("http://"+app.host)
+        p.goto("http://" + app.host)
         p.click("a[href='/pilot']")
 
         def join():
@@ -29,7 +34,7 @@ def rehearse():
 
         join()
         for i in range(10):
-            p.get_by_text(f"Task {i+1} of 10", exact=True).wait_for()
+            p.get_by_text(f"Task {i + 1} of 10", exact=True).wait_for()
             if i == 2:
                 p.click("#pause")
                 p.wait_for_selector("#join")
@@ -39,9 +44,12 @@ def rehearse():
                 p.click("#skip")
                 continue
             for j in range(2):
-                p.fill("#prompt", ["Ɣän → Ɣän\npuɔ̱ny →" if i == 0 else "Malɛ!", "Kä guur?"][j])
+                p.fill(
+                    "#prompt",
+                    ["Ɣän → Ɣän\npuɔ̱ny →" if i == 0 else "Malɛ!", "Kä guur?"][j],
+                )
                 p.click("#send")
-                p.locator("article").nth(j*2+1).wait_for()
+                p.locator("article").nth(j * 2 + 1).wait_for()
                 if p.is_visible("#rate"):
                     break
             if i == 0 and os.getenv("PREVIEW"):
