@@ -1,4 +1,5 @@
 """Mean negative log likelihood in nats per scored token."""
+
 from collections import Counter
 import math
 
@@ -8,8 +9,11 @@ import torch
 def bigram_loss(train, valid, vocab, alpha=0.01):
     counts = Counter((a, b) for row in train for a, b in zip(row, row[1:]))
     totals = Counter(a for row in train for a in row[:-1])
-    losses = [-math.log((counts[a, b] + alpha) / (totals[a] + alpha * vocab))
-              for row in valid for a, b in zip(row, row[1:])]
+    losses = [
+        -math.log((counts[a, b] + alpha) / (totals[a] + alpha * vocab))
+        for row in valid
+        for a, b in zip(row, row[1:])
+    ]
     return sum(losses) / len(losses)
 
 
