@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as m from "../nuer_app/web/export.js";
+test("Exclude drafts from exports",async()=>{ assert.ok(!m.json({model:"v4",draft:"secret",turns:[]}).includes("secret")); });
+test("Reject HTML format",async()=>{ assert.throws(()=>m.format("html")); });
+test("Include model in filename",async()=>{ assert.equal(m.filename("v4","txt"),"nuer-chat-v4.txt"); });
+test("Identify human messages",async()=>{ assert.equal(m.speaker("user","v4"),"You"); });
+test("Identify model replies",async()=>{ assert.equal(m.speaker("assistant","v5"),"Nuer GPT v5"); });
+test("Keep Nuer text readable",async()=>{ assert.match(m.plain({turns:[{text:"ŋ",reply:"ɛ"}]}),/ŋ/); });
+test("Keep JSON role order",async()=>{ assert.equal(JSON.parse(m.json({turns:[{text:"a",reply:"b"}]})).messages[1].role,"assistant"); });
+test("Reject empty downloads",async()=>{ assert.throws(()=>m.serialize({turns:[]},"txt")); });
+test("Use UTF-8 for plain text",async()=>{ assert.match(m.mime("txt"),/utf-8/); });
+test("Use JSON content type",async()=>{ assert.match(m.mime("json"),/application\/json/); });
