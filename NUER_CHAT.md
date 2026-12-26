@@ -29,3 +29,7 @@ Settings controls temperature and the output budget. Zero temperature
 is greedy. A short context may cause old exchanges to be dropped.
 The reply shows omissions. Stop cancels the browser request. A running
 CPU operation may continue until its bounded token budget ends.
+Chats live in this tab until reload. Export only if you want a local copy.
+Anyone with access to the file can read it. The separate pilot station
+uses its own database. This app never writes to that database.
+Do not expose this unauthenticated server to a network.
