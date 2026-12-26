@@ -34,5 +34,11 @@
     "title": "Changed plans",
     "prompt": "Say you plan to travel on one day.",
     "follow": "Correct the day and ask when you will travel."
+  },
+  {
+    "id": "spelling",
+    "title": "Marked vowels",
+    "prompt": "Ask for an exact copy of a Nuer word with a marked vowel.",
+    "follow": ""
   }
 ]
