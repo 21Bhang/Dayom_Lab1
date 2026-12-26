@@ -42,3 +42,6 @@ class Tests(unittest.TestCase):
 
     def test_block_framing(self):
         self.assertIn("frame-ancestors",fetch("/").getheader("Content-Security-Policy"))
+
+    def test_enable_mime_protection(self):
+        self.assertEqual(fetch("/").getheader("X-Content-Type-Options"),"nosniff")
