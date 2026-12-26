@@ -28,3 +28,10 @@ def check():
             page.click("#download")
         assert len(json.loads(download.value.path().read_bytes())["messages"])==4
         page.get_by_text("Done",exact=True).click()
+        page.select_option("#model","v5")
+        page.click("#keys button")
+        assert page.input_value("#text")=="ɛ"
+        page.fill("#text","Malɛ!")
+        page.click("#send")
+        page.wait_for_selector("article:not(.user)")
+        assert page.inner_text("article b")=="Nuer GPT v5"
