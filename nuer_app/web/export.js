@@ -10,3 +10,7 @@ export function plain(chat) {
   return history(chat).map(m=>speaker(m.role,chat.model)+"\n"+m.content).join("\n\n");
 }
 export const json = chat => JSON.stringify(snapshot(chat),null,2);
+export function serialize(chat,id) {
+  if (!chat.turns.length) throw Error("Send a message before exporting.");
+  return format(id)==="txt"?plain(chat):json(chat);
+}
