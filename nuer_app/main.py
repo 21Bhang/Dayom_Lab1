@@ -11,3 +11,9 @@ FILES = {"index.html": "text/html", "style.css": "text/css",
 def assets(root=config.WEB):
     return {"/" if f=="index.html" else "/"+f: ((root/f).read_bytes(), mime)
             for f, mime in FILES.items()}
+def server(service, port=config.PORT, static=None):
+    data = assets() if static is None else static
+    app = ThreadingHTTPServer((config.HOST, config.port(port)), Handler)
+    app.service, app.assets = service, data
+    app.host = f"{config.HOST}:{app.server_port}"
+    return app
