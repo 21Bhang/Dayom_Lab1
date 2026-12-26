@@ -26,3 +26,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_boolean_sampling(self):
         self.assertRaises(ValueError,temperature,True)
+
+    def test_enforce_token_upper_bound(self):
+        self.assertRaises(ValueError,limit,97)
