@@ -31,3 +31,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_oversized_latest_prompt(self):
         self.assertRaises(ValueError,fit,Tok(),["xxxx"],3)
+
+    def test_detect_whitespace_before_trimming(self):
+        self.assertRaises(ValueError,check_text,[" "])
