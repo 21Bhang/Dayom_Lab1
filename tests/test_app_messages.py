@@ -8,3 +8,6 @@ class Tests(unittest.TestCase):
 
     def test_preserve_nuer_underline(self):
         self.assertEqual(content(" i̱ "),"i̱")
+
+    def test_reject_system_messages(self):
+        self.assertRaises(ValueError,at,dict(role="system",content="x"),0)
