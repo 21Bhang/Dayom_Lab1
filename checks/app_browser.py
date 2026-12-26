@@ -40,3 +40,5 @@ def check():
         page.locator("#recent button").last.click()
         assert page.locator("article").count()==4
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
+        page.get_by_text("Edit last prompt").click()
+        assert page.input_value("#text")=="Kä guur?"
