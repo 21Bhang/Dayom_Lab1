@@ -17,3 +17,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_overflowing_port_numbers(self):
         self.assertRaises(ValueError,port,65536)
+
+    def test_reject_boolean_ports(self):
+        self.assertRaises(ValueError,port,True)
