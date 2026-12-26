@@ -14,3 +14,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_unknown_settings(self):
         self.assertRaises(ValueError,parse,{"seed":1})
+
+    def test_require_object_payload(self):
+        self.assertRaises(ValueError,parse,[])
