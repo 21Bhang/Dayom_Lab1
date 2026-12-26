@@ -8,3 +8,4 @@ test("Hide limit for EOS",async()=>{ assert.doesNotMatch(m.size({reason:"stop"})
 test("Mention omitted turns",async()=>{ assert.match(m.details({tokens:1,dropped:4}),/4 older/); });
 test("Hide omissions for short history",async()=>{ assert.doesNotMatch(m.details({tokens:2,dropped:0}),/older/); });
 test("Keep markup inert",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(m.node("div","<b>").textContent,"<b>"); });
+test("Use non-submit controls",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(m.button("copy",()=>{}).type,"button"); });
