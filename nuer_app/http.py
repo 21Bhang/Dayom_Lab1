@@ -12,3 +12,8 @@ def size(headers):
 def allowed(host, headers):
     return (headers.get("Host") == host and
             headers.get("Origin", "http://"+host) == "http://"+host)
+class Handler(BaseHTTPRequestHandler):
+    timeout = 30
+
+    def log_message(self, *args):
+        pass
