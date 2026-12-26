@@ -22,3 +22,9 @@ export function user(text) {
   card.append(node("div",text));
   return card;
 }
+export function answer(t,model,status) {
+  const card=node("article");
+  card.append(node("b",label(model)),node("div",t.reply),node("small",details(t)),
+    button("Copy",()=>copy(t.reply,status)));
+  return card;
+}
