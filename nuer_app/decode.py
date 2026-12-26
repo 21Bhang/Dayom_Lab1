@@ -5,3 +5,5 @@ def tensor(ids):
     if not ids:
         raise ValueError("Empty prompt")
     return torch.tensor([ids], dtype=torch.long)
+def scale(temperature):
+    return 0.0 if temperature < 1e-6 else temperature
