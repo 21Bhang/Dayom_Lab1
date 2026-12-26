@@ -27,3 +27,6 @@ class Tests(unittest.TestCase):
 
     def test_preserve_finish_reason(self):
         self.assertEqual(fake().complete(DATA)["finish_reason"],"stop")
+
+    def test_prevent_unavailable_model_calls(self):
+        self.assertRaisesRegex(ValueError,"Unavailable",fake().complete,dict(DATA,model="v5"))
