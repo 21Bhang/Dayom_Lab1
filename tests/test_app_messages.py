@@ -11,3 +11,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_system_messages(self):
         self.assertRaises(ValueError,at,dict(role="system",content="x"),0)
+
+    def test_reject_whitespace_turns(self):
+        self.assertRaises(ValueError,content," ")
