@@ -4,5 +4,11 @@
     "title": "Greeting",
     "prompt": "Greet someone you have not seen for a while.",
     "follow": ""
+  },
+  {
+    "id": "family",
+    "title": "Family",
+    "prompt": "Ask how a fictional friend’s family is doing.",
+    "follow": ""
   }
 ]
