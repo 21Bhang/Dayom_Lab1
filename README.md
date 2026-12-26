@@ -1,4 +1,25 @@
-# Dayom Lab
+# Dayom Lab · Nuer GPT
+
+## Start here
+
+| Goal | Open | Run from this folder |
+| --- | --- | --- |
+| Chat with v4 or v5 | [Chat setup](NUER_CHAT.md) | `python -m nuer_app.main` |
+| Compare replies or run a speaker visit | [Studio](STUDIO.md) · [Pilot](PILOT.md) | `python studio_server.py` |
+| Prepare data or train | [Training guide](core/TRAINING.md) | `python -m core.train_gpt --help` |
+| Evaluate models | [Benchmarks](benchmarks/) · [Results](experiments/) | `python -m benchmarks.evaluate_sft --help` |
+| Verify the application | [Tests](tests/) · [Browser checks](checks/) | `python -m unittest discover -s tests` |
+
+Use Python 3.12 and install dependencies with `python -m pip install -r requirements-gpt.txt`.
+Chat and speaker sessions need private checkpoints at `runs/v4/best.pt` and
+`runs/v5/best.pt`. Keep the entire `runs/` directory local.
+
+Training and evaluation scripts now run as modules from the project root.
+For example, use `python -m core.prepare_nuer` and `python -m benchmarks.dialogue_run`.
+Existing inference checkpoints still work. Finish any in-progress training
+with the original source revision because resume checks include source hashes.
+
+## Text processing pipeline
 
 A small, language-agnostic starter for processing text datasets, beginning with Nuer (`nus`). Core logic is separate from per-language JSON configuration so a new language can use the same pipeline without duplicating code.
 
@@ -27,7 +48,7 @@ Run from the repository root:
 python3 run_pipeline.py --lang nus --input data/nus/raw/input.jsonl --output data/nus/processed/output.jsonl
 ```
 
-The default language config is `configs/languages/<lang>.json`. Add reviewed terms to `filter_terms`, or use a separate config with `--config`. Override the configured filter mode with `--filter-mode mask|exclude|keep`. Use `--keep-emoji` to preserve emoji symbols.
+The default language config is `configs/<lang>.json`. Add reviewed terms to `filter_terms`, or use a separate config with `--config`. Override the configured filter mode with `--filter-mode mask|exclude|keep`. Use `--keep-emoji` to preserve emoji symbols.
 
 Term matching is case-insensitive and whole-term based. `mask` replaces matching terms with `[FILTERED]`; `exclude` sets `cleaned_text` to an empty string and marks the row `excluded: true` (the row remains in output for auditability); `keep` records matches without changing text. Keep filter lexicons private or access-controlled if their contents are sensitive.
 
@@ -37,7 +58,7 @@ Every JSONL output row contains the common fields `id`, `language_code`, `raw_te
 
 ## Add a language
 
-Copy a file under `configs/languages/`, set its ISO 639-3 `language_code`, and add only language resources reviewed by qualified speakers. Then run the same command with `--lang <code>`. No language model weights are included.
+Copy a file under `configs/`, set its ISO 639-3 `language_code`, and add only language resources reviewed by qualified speakers. Then run the same command with `--lang <code>`. No language model weights are included.
 
 ## Tests
 
@@ -56,7 +77,7 @@ Keep the UTF-8 BOM, combining marks and slash-separated forms intact.
 The importer writes 4,206 pairs and 47 blank exercise items to separate files.
 Only feed pairs to the pipeline. Use a new output directory for each run.
 
-    python3 course_import.py data/nus/raw/english_to_nuer.csv data/nus/course-output
+    python3 -m core.course_import data/nus/raw/english_to_nuer.csv data/nus/course-output
     python3 run_pipeline.py --lang nus --input data/nus/course-output/pairs.jsonl --output data/nus/course-output/clean.jsonl
 
 Counts describe the supplied file. Translation accuracy and redistribution
@@ -68,8 +89,8 @@ or training. Group related lessons before splitting data for evaluation.
 Run from the repository root with Python 3.10+ and the standard library.
 The first two commands regenerate tracked artifacts in data/nus.
 
-    python prepare_nuer.py
-    python train_nuer_bpe.py
+    python -m core.prepare_nuer
+    python -m core.train_nuer_bpe
     python -m unittest discover -s tests
 
 | File under data/nus/splits | Rows | Nuer words (whitespace) | Purpose |
@@ -139,7 +160,7 @@ Run these commands from the repository root in a virtual environment.
 
     python -m pip install -r requirements-gpt.txt
     python -m unittest discover -s tests -v
-    python smoke_gpt.py
+    python -m core.smoke_gpt
 
 The smoke check uses the first eight Nuer training rows for ten AdamW updates.
 It checks that fixed-batch loss falls and restored logits match exactly, then
@@ -193,9 +214,9 @@ weights to the tokenizer checksum. The trainer also saves separate restart state
 Install requirements-gpt.txt as above. Use a new output path for each run.
 The default is CUDA when available, otherwise CPU. The reference runs used CPU.
 
-    python train_gpt.py runs/demo --device cpu
-    python train_gpt.py runs/demo --device cpu --resume
-    python complete_nuer.py runs/demo/best.pt "Ɣän"
+    python -m core.train_gpt runs/demo --device cpu
+    python -m core.train_gpt runs/demo --device cpu --resume
+    python -m core.complete_nuer runs/demo/best.pt "Ɣän"
 
 The second command is for an interrupted run. Repeat the same settings and
 use trusted local files. The trainer verifies code, tokenizer, split hashes
@@ -206,28 +227,28 @@ restart. CUDA execution may vary numerically and was not tested here.
 AdamW uses gradient clipping at 1.0, 5% warmup and cosine decay to 10% of
 peak rate. Validation runs every 100 updates and at the final update.
 Three consecutive non-improvements stop a default run. metrics.json tracks
-progress. best.pt holds inference weights. See python train_gpt.py --help
+progress. best.pt holds inference weights. See python -m core.train_gpt --help
 for batch, learning rate, epoch, patience and interval options.
 
-[Pretraining results and model limitations](experiments/nuer-v1/README.md)
+[Pretraining results and model limitations](experiments/V1.md)
 
 ## Held-out Nuer evaluation
 
-The [frozen test report](experiments/nuer-v1/test/README.md) covers 154
+The [frozen test report](experiments/V1.md) covers 154
 passages, the bigram comparison and 42 distinct completion prompts. The
 selected checkpoint remains experimental. Keep predictions and reviewer
 sheets under the ignored runs directory. Use validation for tuning.
 
 ## Expand the training corpus privately
 
-Follow the [private corpus workflow](CORPUS_EXPANSION.md) to stage Nuer
+Follow the [private corpus workflow](core/TRAINING.md) to stage Nuer
 text, review retained word counts and initialize a fresh decoder. The
 optional --expansion argument adds verified training passages without
 changing the original course splits. No expanded checkpoint is included.
 
 ## Compare expanded Nuer GPT with v1
 
-The [v2 experiment guide](experiments/nuer-v2/README.md) explains how to
+The [v2 experiment guide](experiments/V2.md) explains how to
 audit source counts, train from random weights and compare both private
 checkpoints on the frozen validation set. Keep results under runs/.
 The old test split is excluded from model selection.
@@ -241,10 +262,10 @@ Use trusted files from the private v2 package in the paths shown. Run
 from this repository after installing requirements-gpt.txt. Pick a new
 output directory to avoid replacing previous answers.
 
-    python benchmark_generate.py runs/issue11-v2 runs/expanded11 runs/issue11-report/training.json runs/bench14
-    python benchmark_metrics.py runs/bench14 runs/expanded11
-    python benchmark_control.py runs/bench14 runs/issue11-v2/best.pt
-    python benchmark_review.py runs/bench14
+    python -m benchmarks.benchmark_generate runs/issue11-v2 runs/expanded11 runs/issue11-report/training.json runs/bench14
+    python -m benchmarks.benchmark_metrics runs/bench14 runs/expanded11
+    python -m benchmarks.benchmark_control runs/bench14 runs/issue11-v2/best.pt
+    python -m benchmarks.benchmark_review runs/bench14
 
 Generation verifies the fixed cases, split manifest, additional corpus and
 selected inference file. The control is a separate post-hoc removal of
@@ -261,7 +282,7 @@ completion task cannot certify conversational or dialect capability.
 
 ## Nuer GPT v3 conversational fine-tuning
 
-The [SFT guide](SFT.md) covers dialogue preparation, assistant-only loss,
+The [SFT guide](core/TRAINING.md#nuer-gpt-v3-supervised-fine-tuning) covers dialogue preparation, assistant-only loss,
 training from a private v2 checkpoint, local multi-turn chat and evaluation.
 Run chat_sft.py with a trusted v3 best.pt file. This experimental model
 requires fluent-speaker assessment before public use.
@@ -276,11 +297,11 @@ and should be excluded from future training and release testing.
 
 ## Nuer GPT v4
 
-See [continued dialogue training](V4.md) for the paired exercises, checkpoint selection, chat command and regression checks. Model weights and private conversations stay outside Git.
+See [continued dialogue training](core/TRAINING.md#nuer-gpt-v4-continued-dialogue-training) for the paired exercises, checkpoint selection, chat command and regression checks. Model weights and private conversations stay outside Git.
 
 ## Nuer GPT v5
 
-[Source-based dialogue experiment](V5.md) covers training, pretraining exposure, regression checks and masked review. Speaker verification remains pending.
+[Source-based dialogue experiment](core/TRAINING.md#source-based-nuer-gpt-v5-experiment) covers training, pretraining exposure, regression checks and masked review. Speaker verification remains pending.
 
 ## Nuer Chat
 

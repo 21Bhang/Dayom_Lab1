@@ -3,9 +3,9 @@ from pathlib import Path
 
 from nuer_bpe import Tokenizer, SPECIAL
 from sft_format import encode
-from sft_sources import quoted
-from sft_tasks import spelling
-from prepare_sft import partition
+from core.sft_sources import quoted
+from core.sft_tasks import spelling
+from core.prepare_sft import partition
 
 
 class SFTTests(unittest.TestCase):

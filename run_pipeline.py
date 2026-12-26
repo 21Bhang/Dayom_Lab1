@@ -64,7 +64,7 @@ def main() -> int:
     parser.add_argument("--lang", required=True, help="ISO 639-3 language code, e.g. nus")
     parser.add_argument("--input", required=True, type=Path, help="Input JSONL file with text or raw_text")
     parser.add_argument("--output", required=True, type=Path, help="Output JSONL file")
-    parser.add_argument("--config", type=Path, help="Language JSON config (defaults to configs/languages/<lang>.json)")
+    parser.add_argument("--config", type=Path, help="Language JSON config (defaults to configs/<lang>.json)")
     parser.add_argument("--filter-mode", choices=("mask", "exclude", "keep"), help="Override configured filter mode")
     parser.add_argument("--keep-emoji", action="store_true", help="Do not remove Unicode emoji symbols")
     parser.add_argument("--analyze-sentiment", action="store_true",
@@ -74,7 +74,7 @@ def main() -> int:
     if same_file(args.input, args.output):
         parser.error("--input and --output must refer to different files")
 
-    config_path = args.config or Path("configs/languages") / f"{args.lang}.json"
+    config_path = args.config or Path("configs") / f"{args.lang}.json"
     try:
         config = read_config(config_path, args.lang)
     except ValueError as exc:

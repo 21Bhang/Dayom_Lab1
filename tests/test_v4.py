@@ -1,11 +1,11 @@
 from collections import Counter
 import unittest
 
-from dialogue_screen import cases
-from v4_guard import check
-from v4_pairs import examples, NAMES, PLACES, WORDS
-from v4_score import score
-from v4_shift import shift
+from benchmarks.dialogue_screen import cases
+from core.v4_guard import check
+from core.v4_pairs import examples, NAMES, PLACES, WORDS
+from benchmarks.v4_score import score
+from benchmarks.v4_shift import shift
 
 
 class ConversationTest(unittest.TestCase):

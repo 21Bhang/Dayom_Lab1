@@ -3,10 +3,10 @@ import json
 import unittest
 import unicodedata
 
-from course_import import read_course
-from prepare_nuer import OUT, SOURCE, family, key, build
+from core.course_import import read_course
+from core.prepare_nuer import OUT, SOURCE, family, key, build
 from nuer_bpe import SPECIAL, Tokenizer, learn
-from train_nuer_bpe import MODEL, read_split, evaluate
+from core.train_nuer_bpe import MODEL, read_split, evaluate
 
 
 class NuerTests(unittest.TestCase):

@@ -6,9 +6,9 @@ From the v3 package copy runs/dialogue, runs/v3 and runs/evaluation.
 Do not replace any project code when extracting. Use the environment
 in requirements-gpt.txt and a new output directory under runs/.
 
-    python dialogue_run.py runs/issue11-v2 runs/expanded11 runs/dialogue runs/v3 runs/evaluation/scores.json runs/check18
-    python dialogue_metrics.py runs/check18 runs/dialogue
-    python dialogue_review.py runs/check18
+    python -m benchmarks.dialogue_run runs/issue11-v2 runs/expanded11 runs/dialogue runs/v3 runs/evaluation/scores.json runs/check18
+    python -m benchmarks.dialogue_metrics runs/check18 runs/dialogue
+    python -m benchmarks.dialogue_review runs/check18
 
 The generator verifies the selected checkpoint against the saved v3
 scorecard. It checks manifests before screening, uses no reference answers
@@ -31,7 +31,7 @@ missing responses as failures without assigning invented linguistic scores.
 After both readers have returned their sheets, use a separate folder with
 the same filenames and run the following command.
 
-    python dialogue_ratings.py runs/ratings
+    python -m benchmarks.dialogue_ratings runs/ratings
 
 The report flags missing values, invalid prompts and score differences
 of two or more. Resolve them with the readers. Provisional passes require

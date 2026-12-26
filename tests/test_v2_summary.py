@@ -1,6 +1,6 @@
 import math
 import unittest
-from v2_summary import validate
+from benchmarks.v2_summary import validate
 
 
 class SummaryTests(unittest.TestCase):
