@@ -29,3 +29,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_unknown_paths(self):
         self.assertEqual(get(Mock(),"/bad"),missing())
+
+    def test_structure_api_errors(self):
+        self.assertEqual(error("x"),{"error":"x"})
