@@ -25,3 +25,5 @@ def fit(tok, turns, available):
         if ids is not None:
             return ids, offset
     raise ValueError("Shorten the latest message or lower the reply limit.")
+def usage(ids, offset):
+    return {"prompt_tokens": len(ids), "omitted_messages": offset}
