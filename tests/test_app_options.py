@@ -29,3 +29,6 @@ class Tests(unittest.TestCase):
 
     def test_enforce_token_upper_bound(self):
         self.assertRaises(ValueError,limit,97)
+
+    def test_accept_single_token_budget(self):
+        self.assertEqual(limit(1),1)
