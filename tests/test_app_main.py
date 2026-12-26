@@ -21,3 +21,6 @@ class Tests(unittest.TestCase):
 
     def test_accept_custom_port(self):
         self.assertEqual(arguments(["--port","9090"]).port,9090)
+
+    def test_serve_root_document(self):
+        self.assertEqual(fetch("/").status,200)
