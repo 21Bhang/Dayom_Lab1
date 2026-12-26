@@ -9,3 +9,5 @@ def health(service):
 def catalog(service):
     return {"models": service.catalog()}
 READ = {HEALTH: health, CATALOG: catalog}
+def missing():
+    return 404, error("Unknown endpoint")
