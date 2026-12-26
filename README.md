@@ -265,3 +265,11 @@ The [SFT guide](SFT.md) covers dialogue preparation, assistant-only loss,
 training from a private v2 checkpoint, local multi-turn chat and evaluation.
 Run chat_sft.py with a trusted v3 best.pt file. This experimental model
 requires fluent-speaker assessment before public use.
+
+## Evaluate v3 conversational quality
+
+The [v3 diagnostic](benchmarks/v3/README.md) uses 100 synthetic scenarios,
+including 40 multi-turn conversations. It screens prior material before
+inference and includes a separate human-rating workflow. Keep answers
+and review sheets in private storage. These prompts are now disclosed
+and should be excluded from future training and release testing.
