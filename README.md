@@ -224,3 +224,10 @@ Follow the [private corpus workflow](CORPUS_EXPANSION.md) to stage Nuer
 text, review retained word counts and initialize a fresh decoder. The
 optional --expansion argument adds verified training passages without
 changing the original course splits. No expanded checkpoint is included.
+
+## Compare expanded Nuer GPT with v1
+
+The [v2 experiment guide](experiments/nuer-v2/README.md) explains how to
+audit source counts, train from random weights and compare both private
+checkpoints on the frozen validation set. Keep results under runs/.
+The old test split is excluded from model selection.
