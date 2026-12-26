@@ -30,3 +30,6 @@ class Tests(unittest.TestCase):
 
     def test_prevent_unavailable_model_calls(self):
         self.assertRaisesRegex(ValueError,"Unavailable",fake().complete,dict(DATA,model="v5"))
+
+    def test_reject_missing_messages(self):
+        self.assertRaises(ValueError,fake().complete,{})
