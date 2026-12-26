@@ -25,3 +25,6 @@ class Tests(unittest.TestCase):
 
     def test_keep_short_prompts_intact(self):
         self.assertEqual(fit(Tok(),["a"],8)[1],0)
+
+    def test_report_omitted_message_count(self):
+        self.assertEqual(pack(Tok(),["aaa","b","x"],6,1)[1]["omitted_messages"],2)
