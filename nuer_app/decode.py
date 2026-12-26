@@ -19,3 +19,6 @@ def text(tok, tokens):
     return (value.rstrip("�") if finish(tokens) == "length" else value).strip()
 def result(tok, tokens):
     return text(tok, tokens), len(tokens), finish(tokens)
+def decode(model, tok, ids, limit, temperature):
+    output = generate(model, ids, limit, temperature)
+    return result(tok, suffix(output, len(ids)))
