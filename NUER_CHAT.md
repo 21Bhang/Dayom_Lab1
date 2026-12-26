@@ -33,3 +33,10 @@ Chats live in this tab until reload. Export only if you want a local copy.
 Anyone with access to the file can read it. The separate pilot station
 uses its own database. This app never writes to that database.
 Do not expose this unauthenticated server to a network.
+## Developer checks
+
+See [API and troubleshooting](nuer_app/API.md). From a source checkout
+run python -m unittest discover -s tests and node --test checks/*.test.mjs
+with Node 24. For browser checks install Playwright and Chromium and run
+python -m checks.app_browser. To rebuild the private ZIP with both
+verified checkpoints run python -m checks.package_app.
