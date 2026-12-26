@@ -22,3 +22,6 @@ open the printed URL.
 Start with v4 as the baseline. V5 is an alternate dialogue experiment.
 Switching creates a separate chat. Both small models can misunderstand
 Nuer, repeat stock phrases or invent details. Speaker validation is pending.
+Type or use the Nuer letter keys. The dotted circle inserts a combining
+underline after the previous character. Enter sends, Shift+Enter adds a line.
+Edit last prompt removes its answer and restores the text for revision.
