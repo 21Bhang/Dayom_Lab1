@@ -5,3 +5,4 @@ export function format(id) {
 }
 export const filename = (model,id) => "nuer-chat-"+model+"."+format(id);
 export const snapshot = chat => ({model:chat.model,messages:history(chat)});
+export const speaker = (role,model) => role==="user"?"You":"Nuer GPT "+model;
