@@ -9,3 +9,6 @@ class Tests(unittest.TestCase):
 
     def test_show_unready_empty_service(self):
         self.assertFalse(health(Mock(models={}))["ready"])
+
+    def test_show_installed_service_readiness(self):
+        self.assertTrue(health(Mock(models={"v4":1}))["ready"])
