@@ -1,4 +1,5 @@
 """Compare both models on reserved dialogues using a shared role format."""
+
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -17,10 +18,23 @@ from core.train_sft import read_split
 
 
 def summarize(rows):
-    counts = {k: sum(r[k] for r in rows) for k in
-              ("empty", "exact", "repeated_trigram", "replacement", "capped", "train_match")}
-    return dict(n=len(rows), mean_word_f1=sum(r["word_f1"] for r in rows)/len(rows),
-                distinct=len({r["answer"] for r in rows if r["answer"]}), **counts)
+    counts = {
+        k: sum(r[k] for r in rows)
+        for k in (
+            "empty",
+            "exact",
+            "repeated_trigram",
+            "replacement",
+            "capped",
+            "train_match",
+        )
+    }
+    return dict(
+        n=len(rows),
+        mean_word_f1=sum(r["word_f1"] for r in rows) / len(rows),
+        distinct=len({r["answer"] for r in rows if r["answer"]}),
+        **counts,
+    )
 
 
 def measure(weights, rows, known):
@@ -33,8 +47,16 @@ def measure(weights, rows, known):
         turns = row["turns"]
         answer, capped = reply(model, tok, turns[:-1])
         flags = check("", answer, turns[-1], known)
-        outputs.append(dict(source=row["source"], kind=row["kind"], answer=answer,
-                            reference=turns[-1], capped=capped, **flags))
+        outputs.append(
+            dict(
+                source=row["source"],
+                kind=row["kind"],
+                answer=answer,
+                reference=turns[-1],
+                capped=capped,
+                **flags,
+            )
+        )
         if row["kind"] == "synthetic_repeat":
             repeats["attempts"] += 1
             first, _ = reply(model, tok, turns[:1])
@@ -42,19 +64,31 @@ def measure(weights, rows, known):
                 repeats["nonempty_first"] += 1
                 second, _ = reply(model, tok, [turns[0], first, turns[2]])
                 repeats["reproduced"] += int(normalize(first) == normalize(second))
-    return dict(loss=loss, perplexity=math.exp(loss), final_reply=summarize(outputs),
-                free_repeat=dict(repeats), sha256=sha256(weights.read_bytes()).hexdigest(),
-                by_kind={k: summarize([r for r in outputs if r["kind"] == k])
-                         for k in sorted({r["kind"] for r in outputs})}), outputs
+    return dict(
+        loss=loss,
+        perplexity=math.exp(loss),
+        final_reply=summarize(outputs),
+        free_repeat=dict(repeats),
+        sha256=sha256(weights.read_bytes()).hexdigest(),
+        by_kind={
+            k: summarize([r for r in outputs if r["kind"] == k])
+            for k in sorted({r["kind"] for r in outputs})
+        },
+    ), outputs
 
 
 def compare(base, run, folder, out):
     torch.set_num_threads(2)
     config = json.loads((run / "metrics.json").read_bytes())["config"]
-    if (sha256(base.read_bytes()).hexdigest() != config["base"]
-            or sha256((folder / "manifest.json").read_bytes()).hexdigest() != config["dataset"]):
+    if (
+        sha256(base.read_bytes()).hexdigest() != config["base"]
+        or sha256((folder / "manifest.json").read_bytes()).hexdigest()
+        != config["dataset"]
+    ):
         raise ValueError("Wrong source model or dialogue manifest")
-    train, validation, test = (read_split(folder, n) for n in ("train", "validation", "test"))
+    train, validation, test = (
+        read_split(folder, n) for n in ("train", "validation", "test")
+    )
     groups = set()
     prompts = set()
     for split in (train, validation, test):
@@ -69,7 +103,9 @@ def compare(base, run, folder, out):
     out.mkdir(parents=True, exist_ok=False)
     for version, weights in [("v2", base), ("v3", run / "best.pt")]:
         results[version], answers = measure(weights, test, known)
-        (out / (version+".json")).write_text(json.dumps(answers, ensure_ascii=False, indent=2), encoding="utf8")
+        (out / (version + ".json")).write_text(
+            json.dumps(answers, ensure_ascii=False, indent=2), encoding="utf8"
+        )
     (out / "scores.json").write_text(json.dumps(results, indent=2), encoding="utf8")
 
 
