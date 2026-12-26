@@ -11,3 +11,6 @@ class Tests(unittest.TestCase):
 
     def test_require_distinct_checkpoint_hashes(self):
         self.assertNotEqual(VERSIONS["v4"],VERSIONS["v5"])
+
+    def test_resolve_v4_relative_path(self):
+        self.assertEqual(location("v4",Path(".")),Path("runs/v4/best.pt"))
