@@ -20,3 +20,9 @@ export function seed(field,text) {
   field.focus();
   field.dispatchEvent(new Event("input"));
 }
+export function keyboard(e,form) {
+  if (submits(e)) {
+    e.preventDefault();
+    form.requestSubmit();
+  }
+}
