@@ -9,3 +9,8 @@ def usage(prompt, count):
 def response(name, prompt, result):
     text, count, reason = result
     return dict(model=name, message=assistant(text), usage=usage(prompt, count), finish_reason=reason)
+class Service:
+    def __init__(self, models, generate=decode):
+        self.models = models
+        self.generate = generate
+        self.lock = Lock()
