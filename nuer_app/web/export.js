@@ -3,3 +3,4 @@ export function format(id) {
   if (id!=="txt" && id!=="json") throw Error("Unsupported format");
   return id;
 }
+export const filename = (model,id) => "nuer-chat-"+model+"."+format(id);
