@@ -12,3 +12,6 @@ class DistributionTests(unittest.TestCase):
     def test_entry(self):
         self.assertIn("nuer_app/main.py",BACK)
         self.assertIn("nuer_app/web/app.js",WEB)
+    def test_present(self):
+        for name in CORE+WEB+BACK+SUPPORT:
+            self.assertTrue(source(name).is_file())
