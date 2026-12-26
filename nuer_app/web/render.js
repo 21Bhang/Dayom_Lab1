@@ -3,3 +3,9 @@ export function node(tag,text) {
   if (text!==undefined) item.textContent=text;
   return item;
 }
+export function button(label,action) {
+  const b=node("button",label);
+  b.type="button";
+  b.onclick=action;
+  return b;
+}
