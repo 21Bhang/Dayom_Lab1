@@ -231,3 +231,30 @@ The [v2 experiment guide](experiments/nuer-v2/README.md) explains how to
 audit source counts, train from random weights and compare both private
 checkpoints on the frozen validation set. Keep results under runs/.
 The old test split is excluded from model selection.
+
+## Fresh v2 evaluation
+
+The [frozen protocol](benchmarks/v2/protocol.md) and [100 synthetic cases](benchmarks/v2/cases.jsonl)
+cover five tasks. They were authored for this diagnostic and await fluent-speaker
+review. The variation pairs are prompts for review, not dialect labels.
+Use trusted files from the private v2 package in the paths shown. Run
+from this repository after installing requirements-gpt.txt. Pick a new
+output directory to avoid replacing previous answers.
+
+    python benchmark_generate.py runs/issue11-v2 runs/expanded11 runs/issue11-report/training.json runs/bench14
+    python benchmark_metrics.py runs/bench14 runs/expanded11
+    python benchmark_control.py runs/bench14 runs/issue11-v2/best.pt
+    python benchmark_review.py runs/bench14
+
+Generation verifies the fixed cases, split manifest, additional corpus and
+selected inference file. The control is a separate post-hoc removal of
+speaker labels from everyday prompts. Never pool those outputs with the
+primary evaluation. Keep completed ratings and generations private.
+
+Have two fluent readers independently flag malformed cases, record dialect
+where known and score meaning, grammar, spelling and naturalness from 1
+(unusable) to 5 (fluent and accurate). A 3 requires corrections. Record
+nonanswers as failures, leaving unassessable linguistic dimensions blank.
+Discuss disagreements of two or more points. Preserve raw scores. Report
+case counts, invalid prompts and valid alternate spellings. A synthetic
+completion task cannot certify conversational or dialect capability.
