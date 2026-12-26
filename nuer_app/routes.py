@@ -15,3 +15,7 @@ def get(service, path):
     if path not in READ:
         return missing()
     return 200, READ[path](service)
+def post(service, path, data):
+    if path != CHAT:
+        return missing()
+    return 200, service.complete(data)
