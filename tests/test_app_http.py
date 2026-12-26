@@ -1,0 +1,8 @@
+from nuer_app.http import *
+H="127.0.0.1:8787"
+import unittest
+
+
+class Tests(unittest.TestCase):
+    def test_require_the_configured_host(self):
+        self.assertFalse(allowed(H,{}))
