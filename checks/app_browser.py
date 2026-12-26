@@ -42,3 +42,11 @@ def check():
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
         page.get_by_text("Edit last prompt").click()
         assert page.input_value("#text")=="Kä guur?"
+        page.on("dialog",lambda d:d.accept())
+        page.click("#menu")
+        page.click("#clear")
+        page.wait_for_selector("#intro")
+        assert page.locator("#recent button").count()==0
+        assert not errors,errors
+        browser.close()
+        app.shutdown()
