@@ -37,3 +37,9 @@ p{color:var(--mute);font-size:16px;margin:6px 0 30px}
 .cards b{display:block;color:var(--green);margin-bottom:6px}
 .cards button:nth-child(2) b{color:#96591a}
 .cards button:nth-child(3) b{color:#6b549b}
+article{margin:20px 0;overflow-wrap:anywhere}
+article div{white-space:pre-wrap;font-size:18px;line-height:1.7}
+article.user{background:#e2f1e9;margin-left:auto;width:fit-content;max-width:88%;border-radius:18px 18px 4px 18px;padding:10px 16px}
+article b{color:var(--green);font-size:13px}
+article button{padding:5px 9px;color:var(--mute);font-size:13px}
+article small{text-align:left}
