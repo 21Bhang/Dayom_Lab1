@@ -17,3 +17,7 @@ def server(service, port=config.PORT, static=None):
     app.service, app.assets = service, data
     app.host = f"{config.HOST}:{app.server_port}"
     return app
+def arguments(args=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--port", type=int, default=config.PORT)
+    return parser.parse_args(args)
