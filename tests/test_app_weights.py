@@ -14,3 +14,6 @@ class Tests(unittest.TestCase):
 
     def test_resolve_v4_relative_path(self):
         self.assertEqual(location("v4",Path(".")),Path("runs/v4/best.pt"))
+
+    def test_resolve_v5_checkpoint(self):
+        self.assertEqual(location("v5").parent.name,"v5")
