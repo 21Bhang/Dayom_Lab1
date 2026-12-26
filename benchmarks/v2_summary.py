@@ -1,4 +1,5 @@
 """Export only aggregate training metrics after checking the private run."""
+
 import argparse
 import json
 import math
@@ -8,8 +9,10 @@ from core.prepare_expansion import digest
 
 def validate(run, inventory):
     cfg = run["config"]
-    if (run["train_rows"] != inventory["combined_rows"]
-            or cfg["extra_rows"] != inventory["chunks"]["accepted"]):
+    if (
+        run["train_rows"] != inventory["combined_rows"]
+        or cfg["extra_rows"] != inventory["chunks"]["accepted"]
+    ):
         raise ValueError("Corpus size mismatch")
     history = run["history"]
     if not history or run["best"] != min(history, key=lambda x: x["validation"]):
@@ -30,12 +33,36 @@ def export(folder, expansion, inventory):
     if run["config"]["expansion"] != digest(expansion / "expansion.json"):
         raise ValueError("Wrong expansion")
     validate(run, inventory)
-    fields = ("train_rows", "validation_rows", "step", "tokens", "parameters",
-              "initial", "bigram", "best", "history", "seconds")
+    fields = (
+        "train_rows",
+        "validation_rows",
+        "step",
+        "tokens",
+        "parameters",
+        "initial",
+        "bigram",
+        "best",
+        "history",
+        "seconds",
+    )
     result = {name: run[name] for name in fields}
-    result["config"] = {k: run["config"][k] for k in (
-        "epochs", "batch", "lr", "seed", "device", "interval", "threads",
-        "patience", "torch", "tokenizer", "manifest", "code")}
+    result["config"] = {
+        k: run["config"][k]
+        for k in (
+            "epochs",
+            "batch",
+            "lr",
+            "seed",
+            "device",
+            "interval",
+            "threads",
+            "patience",
+            "torch",
+            "tokenizer",
+            "manifest",
+            "code",
+        )
+    }
     result["sha256"] = digest(folder / "best.pt")
     return result
 
@@ -45,5 +72,11 @@ if __name__ == "__main__":
     for arg in ("folder", "expansion", "inventory"):
         parser.add_argument(arg, type=Path)
     args = parser.parse_args()
-    print(json.dumps(export(args.folder, args.expansion,
-                            json.loads(args.inventory.read_bytes())), indent=2))
+    print(
+        json.dumps(
+            export(
+                args.folder, args.expansion, json.loads(args.inventory.read_bytes())
+            ),
+            indent=2,
+        )
+    )
