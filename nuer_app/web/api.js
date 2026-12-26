@@ -12,3 +12,7 @@ export async function read(response) {
   if (!response.ok) throw Error(data.error || "Local request failed.");
   return data;
 }
+export function available(data) {
+  if (!Array.isArray(data.models) || !data.models.length) throw Error("No local models.");
+  return data.models;
+}
