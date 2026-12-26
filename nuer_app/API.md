@@ -25,3 +25,6 @@ The endpoint is stateless. Start with user and alternate assistant and
 user. Append the returned message and the next user message when continuing.
 Use only role and content for each item. No server-side conversation ID
 or persistent history is required.
+Use 1 to 31 messages ending in user. Each trimmed NFC turn permits
+1 to 1200 characters. The complete request body is limited to 65536 bytes.
+Oldest pairs are removed when the available prompt budget is exceeded.
