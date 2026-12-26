@@ -1,4 +1,5 @@
 """Reusable text ingestion and normalization helpers for low-resource languages."""
+
 from __future__ import annotations
 
 import re
@@ -34,7 +35,9 @@ def clean_text(text: str, *, remove_emoji: bool = True) -> str:
     return WHITESPACE_RE.sub(" ", text).strip()
 
 
-def apply_filter_terms(text: str, terms: Iterable[str], mode: str = "mask") -> FilterResult:
+def apply_filter_terms(
+    text: str, terms: Iterable[str], mode: str = "mask"
+) -> FilterResult:
     """Apply a caller-supplied lexicon; never assumes a built-in Nuer word list.
 
     mode is ``mask`` (replace matched terms), ``exclude`` (return empty text if
@@ -43,11 +46,15 @@ def apply_filter_terms(text: str, terms: Iterable[str], mode: str = "mask") -> F
     """
     if mode not in {"mask", "exclude", "keep"}:
         raise ValueError("mode must be one of: mask, exclude, keep")
-    normalized_terms = sorted({str(t).strip() for t in terms if str(t).strip()}, key=len, reverse=True)
+    normalized_terms = sorted(
+        {str(t).strip() for t in terms if str(t).strip()}, key=len, reverse=True
+    )
     matches: list[str] = []
     output = text
     for term in normalized_terms:
-        pattern = re.compile(rf"(?<!\w){re.escape(term)}(?!\w)", re.IGNORECASE | re.UNICODE)
+        pattern = re.compile(
+            rf"(?<!\w){re.escape(term)}(?!\w)", re.IGNORECASE | re.UNICODE
+        )
         found = list(pattern.finditer(output if mode != "mask" else text))
         if found:
             matches.extend([term] * len(found))
@@ -58,15 +65,25 @@ def apply_filter_terms(text: str, terms: Iterable[str], mode: str = "mask") -> F
     return FilterResult(text=output, matches=tuple(matches))
 
 
-def make_record(raw: dict[str, Any], *, language_code: str, source: str = "local_file",
-                filter_terms: Iterable[str] = (), filter_mode: str = "mask",
-                remove_emoji: bool = True) -> dict[str, Any]:
+def make_record(
+    raw: dict[str, Any],
+    *,
+    language_code: str,
+    source: str = "local_file",
+    filter_terms: Iterable[str] = (),
+    filter_mode: str = "mask",
+    remove_emoji: bool = True,
+) -> dict[str, Any]:
     """Convert an input object to the shared JSONL record schema."""
     raw_text = str(raw.get("raw_text", raw.get("text", "")))
     cleaned = clean_text(raw_text, remove_emoji=remove_emoji)
     filtered = apply_filter_terms(cleaned, filter_terms, filter_mode)
-    original_metadata = raw.get("metadata") if isinstance(raw.get("metadata"), dict) else {}
-    annotations = raw.get("annotations") if isinstance(raw.get("annotations"), dict) else {}
+    original_metadata = (
+        raw.get("metadata") if isinstance(raw.get("metadata"), dict) else {}
+    )
+    annotations = (
+        raw.get("annotations") if isinstance(raw.get("annotations"), dict) else {}
+    )
     metadata = {"source": source, **original_metadata}
     return {
         "id": str(raw.get("id") or ""),
