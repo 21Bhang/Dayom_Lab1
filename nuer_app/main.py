@@ -6,3 +6,5 @@ from .http import Handler
 from .service import Service
 from .weights import load_all
 SCRIPTS = ("composer", "state", "api", "render", "preferences", "export", "app")
+FILES = {"index.html": "text/html", "style.css": "text/css",
+         **{name+".js": "text/javascript" for name in SCRIPTS}}
