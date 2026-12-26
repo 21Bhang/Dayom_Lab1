@@ -5,3 +5,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_compose_combining_vowel_marks(self):
         self.assertEqual(content("a\u0308"),"ä")
+
+    def test_preserve_nuer_underline(self):
+        self.assertEqual(content(" i̱ "),"i̱")
