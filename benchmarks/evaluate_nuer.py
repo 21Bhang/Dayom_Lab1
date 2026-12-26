@@ -1,4 +1,5 @@
 """Run the locked assessment without writing private outputs to GitHub."""
+
 import argparse
 import json
 from pathlib import Path
@@ -23,18 +24,42 @@ def completions(model, tok, rows, training):
         prompt, ref = parts
         if prompt not in cache:
             start = [end] + tok.encode(prompt)
-            output = model.generate(torch.tensor([start]), max_new_tokens=24, temperature=0)
-            ids = output[0, len(start):].tolist()
+            output = model.generate(
+                torch.tensor([start]), max_new_tokens=24, temperature=0
+            )
+            ids = output[0, len(start) :].tolist()
             cache[prompt] = decode_generated(tok, ids), ids[-1] != end
         text, capped = cache[prompt]
         flags = check(prompt, text, ref, training)
-        records.append(dict(id=row["id"], prompt=prompt, reference=ref,
-                            generated=text, capped=capped, **flags))
-    counts = {k: sum(r[k] for r in records) for k in
-              ("empty", "exact", "first", "repeated_trigram", "replacement",
-               "non_nfc", "train_match", "capped")}
-    return records, dict(rows=len(records), prompts=len(cache),
-                         mean_word_f1=sum(r["word_f1"] for r in records)/len(records), **counts)
+        records.append(
+            dict(
+                id=row["id"],
+                prompt=prompt,
+                reference=ref,
+                generated=text,
+                capped=capped,
+                **flags,
+            )
+        )
+    counts = {
+        k: sum(r[k] for r in records)
+        for k in (
+            "empty",
+            "exact",
+            "first",
+            "repeated_trigram",
+            "replacement",
+            "non_nfc",
+            "train_match",
+            "capped",
+        )
+    }
+    return records, dict(
+        rows=len(records),
+        prompts=len(cache),
+        mean_word_f1=sum(r["word_f1"] for r in records) / len(records),
+        **counts,
+    )
 
 
 def run(weights, out):
@@ -44,15 +69,26 @@ def run(weights, out):
     sequences = encode_rows(test, tok, model.cfg.context)
     train = encode_rows(splits["train"], tok, model.cfg.context)
     metrics = compare(model, train, sequences)
-    topics = {t: score(model, [seq for row, seq in zip(test, sequences) if row["topic"] == t])
-              for t in sorted({r["topic"] for r in test})}
-    records, summary = completions(model, tok, test, {key(r["text"]) for r in splits["train"]})
-    report = dict(weights=digest, test_sha256=test_hash, torch=str(torch.__version__),
-                  scores=metrics, topics=topics, completions=summary)
+    topics = {
+        t: score(model, [seq for row, seq in zip(test, sequences) if row["topic"] == t])
+        for t in sorted({r["topic"] for r in test})
+    }
+    records, summary = completions(
+        model, tok, test, {key(r["text"]) for r in splits["train"]}
+    )
+    report = dict(
+        weights=digest,
+        test_sha256=test_hash,
+        torch=str(torch.__version__),
+        scores=metrics,
+        topics=topics,
+        completions=summary,
+    )
     out.mkdir(parents=True, exist_ok=False)
     for name, data in [("summary", report), ("private", records)]:
-        (out / (name + ".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2)
-                                             + "\n", encoding="utf-8")
+        (out / (name + ".json")).write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
     print(metrics, summary)
 
 
