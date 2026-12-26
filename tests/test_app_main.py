@@ -24,3 +24,6 @@ class Tests(unittest.TestCase):
 
     def test_serve_root_document(self):
         self.assertEqual(fetch("/").status,200)
+
+    def test_check_document_type(self):
+        self.assertEqual(fetch("/").headers.get_content_type(),"text/html")
