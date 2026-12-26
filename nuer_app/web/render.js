@@ -9,3 +9,4 @@ export function button(label,action) {
   b.onclick=action;
   return b;
 }
+export const label = model => "Nuer GPT "+model;
