@@ -10,3 +10,5 @@ def candidates(turns):
     validate(turns)
     for offset in range(0, len(turns), 2):
         yield offset, turns[offset:]
+def prompt(tok, turns, available):
+    return encode(tok, turns, available, prompt=True)
