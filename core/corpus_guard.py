@@ -1,4 +1,5 @@
 """Conservative filters against the frozen course partitions."""
+
 from collections import defaultdict
 from hashlib import sha256
 import json
@@ -30,7 +31,7 @@ class Guard:
     @staticmethod
     def windows(text):
         words = text.split()
-        return (tuple(words[i:i+5]) for i in range(len(words)-4))
+        return (tuple(words[i : i + 5]) for i in range(len(words) - 4))
 
     def reject(self, text):
         k = key(text)
@@ -43,8 +44,8 @@ class Guard:
         grams = shingles(k)
         for i in {i for g in grams for i in self.index[g]}:
             other = self.grams[i]
-            if min(len(grams), len(other)) >= .85 * max(len(grams), len(other)):
-                if len(grams & other) >= .85 * len(grams | other):
+            if min(len(grams), len(other)) >= 0.85 * max(len(grams), len(other)):
+                if len(grams & other) >= 0.85 * len(grams | other):
                     return "near_heldout"
         return None
 

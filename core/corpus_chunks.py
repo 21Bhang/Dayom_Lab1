@@ -1,4 +1,5 @@
 """Keep whole words and reserve a position for the boundary token."""
+
 from functools import lru_cache
 
 
@@ -16,9 +17,12 @@ def chunker(tokenizer, context):
                 yield " ".join(words)
                 words, used, cost = [], 0, length(word)
             if cost >= context:
-                raise ValueError("Single word exceeds context. Inspect source formatting")
+                raise ValueError(
+                    "Single word exceeds context. Inspect source formatting"
+                )
             used += cost
             words.append(word)
         if words:
             yield " ".join(words)
+
     return split
