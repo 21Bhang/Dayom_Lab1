@@ -15,3 +15,8 @@ export function keyButton(key,field) {
   button.onclick=()=>insert(field,key);
   return button;
 }
+export function seed(field,text) {
+  field.value=text;
+  field.focus();
+  field.dispatchEvent(new Event("input"));
+}
