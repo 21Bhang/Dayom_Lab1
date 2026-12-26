@@ -26,3 +26,6 @@ class Tests(unittest.TestCase):
 
     def test_restrict_long_message_histories(self):
         self.assertRaisesRegex(ValueError,"31",parse,[{}]*33)
+
+    def test_require_user_last(self):
+        self.assertRaises(ValueError,parse,[])
