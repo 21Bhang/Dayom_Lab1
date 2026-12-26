@@ -24,3 +24,5 @@ def load(name, root=ROOT):
     return load_weights(verify(name, root))
 def describe(name, model):
     return dict(id=name, context=model.cfg.context, parameters=model.parameter_count(), experimental=True)
+def load_all(root=ROOT):
+    return {name: load(name, root) for name in MODELS}
