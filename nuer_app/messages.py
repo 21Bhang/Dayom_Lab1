@@ -32,3 +32,7 @@ def conversation(rows):
     if not isinstance(rows, list) or len(rows) % 2 != 1:
         raise ValueError("End with a user message")
     return [at(row, i) for i, row in enumerate(rows)]
+def parse(rows):
+    if isinstance(rows, list) and len(rows) > MAX_MESSAGES:
+        raise ValueError("Send at most 31 messages")
+    return conversation(rows)
