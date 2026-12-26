@@ -24,3 +24,7 @@ export function validate(data,model) {
     throw Error("Unexpected model response.");
   return data;
 }
+export async function complete(model,messages,settings,signal) {
+  const payload=body(model,messages,settings);
+  return validate(await read(await fetch(endpoint(),options(payload,signal))),model);
+}
