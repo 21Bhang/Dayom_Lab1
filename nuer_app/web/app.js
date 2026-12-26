@@ -16,3 +16,14 @@ function lock() {
   el("stop").hidden=!busy;
   el("send").hidden=busy;
 }
+function render() {
+  el("intro").hidden=!!active.turns.length;
+  el("messages").replaceChildren(...view.cards(active,status,()=>{
+    state.undo(active);
+    open(active);
+  }));
+  el("recent").replaceChildren(...state.visible(chats).map(c=>
+    view.link(state.title(c),active===c,()=>open(c))));
+  el("scroll").scrollTop=el("scroll").scrollHeight;
+  lock();
+}
