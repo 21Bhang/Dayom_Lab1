@@ -30,3 +30,7 @@ def usage(ids, offset):
 def check_text(turns):
     if any(not isinstance(t, str) or not t.strip() for t in turns):
         raise ValueError("Empty message")
+def pack(tok, turns, context, limit):
+    check_text(turns)
+    ids, offset = fit(tok, turns, budget(context, limit))
+    return ids, usage(ids, offset)
