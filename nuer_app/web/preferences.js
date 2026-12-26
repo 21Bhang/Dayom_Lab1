@@ -13,3 +13,6 @@ export function tokens(value) {
   if (!Number.isInteger(n) || n<1 || n>96) throw Error("Choose 1–96 tokens.");
   return n;
 }
+export function read(temp,limit) {
+  return {temperature:temperature(temp.value),max_tokens:tokens(limit.value)};
+}
