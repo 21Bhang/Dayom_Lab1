@@ -27,3 +27,6 @@ def fit(tok, turns, available):
     raise ValueError("Shorten the latest message or lower the reply limit.")
 def usage(ids, offset):
     return {"prompt_tokens": len(ids), "omitted_messages": offset}
+def check_text(turns):
+    if any(not isinstance(t, str) or not t.strip() for t in turns):
+        raise ValueError("Empty message")
