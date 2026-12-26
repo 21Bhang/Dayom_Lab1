@@ -15,3 +15,11 @@ export function serialize(chat,id) {
   return format(id)==="txt"?plain(chat):json(chat);
 }
 export const mime = id => (format(id)==="txt"?"text/plain":"application/json")+";charset=utf-8";
+export function download(chat,id) {
+  const data=new Blob([serialize(chat,id)],{type:mime(id)});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(data);
+  link.download=filename(chat.model,id);
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
