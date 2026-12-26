@@ -22,3 +22,6 @@ class Tests(unittest.TestCase):
 
     def test_exclude_prompt_prefix(self):
         self.assertEqual(suffix(tensor([2,3,4]),2),[4])
+
+    def test_recognize_end_marker(self):
+        self.assertEqual(finish([SPECIAL["end"]]),"stop")
