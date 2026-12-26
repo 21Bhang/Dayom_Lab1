@@ -1,4 +1,5 @@
 """Change the frame but preserve each held-out entity pair and answer."""
+
 from core.v4_pairs import NAMES, PLACES, WORDS
 
 
