@@ -12,3 +12,5 @@ def generate(model, ids, limit, temperature):
     return model.generate(tensor(ids), max_new_tokens=limit, temperature=scale(temperature))
 def suffix(output, length):
     return output[0, length:].tolist()
+def finish(tokens):
+    return "stop" if tokens and tokens[-1] == SPECIAL["end"] else "length"
