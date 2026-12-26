@@ -7,3 +7,11 @@ def check():
     with server(start(),0) as app, sync_playwright() as pw:
         Thread(target=app.serve_forever,daemon=True).start()
         browser=pw.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
+        page=browser.new_page(viewport={"width":1180,"height":820})
+        page.set_default_timeout(12000)
+        errors=[]
+        page.on("pageerror",lambda e: errors.append(str(e)))
+        page.goto("http://"+app.host)
+        page.get_by_text("● Local",exact=True).wait_for()
+        if os.getenv("PREVIEW"):
+            page.screenshot(path=os.environ["PREVIEW"])
