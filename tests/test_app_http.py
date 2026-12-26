@@ -21,3 +21,6 @@ class Tests(unittest.TestCase):
 
     def test_require_content_length(self):
         self.assertRaises(ValueError,size,{})
+
+    def test_allow_maximum_body(self):
+        self.assertEqual(size({"Content-Length":str(MAX_BYTES)}),MAX_BYTES)
