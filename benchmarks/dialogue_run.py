@@ -1,4 +1,5 @@
 """Run the selected checkpoint once per conversation without gold history."""
+
 import argparse
 import json
 from pathlib import Path
@@ -40,9 +41,16 @@ def run(base, expansion, dialogue, run_dir, scores, out):
     for row in rows:
         row["replies"] = converse(row["users"], respond)
     out.mkdir(parents=True, exist_ok=False)
-    result = dict(checkpoint=expected, cases=LOCK, torch=str(torch.__version__),
-                  data=digest(dialogue / "manifest.json"), rows=rows)
-    (out / "answers.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8")
+    result = dict(
+        checkpoint=expected,
+        cases=LOCK,
+        torch=str(torch.__version__),
+        data=digest(dialogue / "manifest.json"),
+        rows=rows,
+    )
+    (out / "answers.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8"
+    )
 
 
 if __name__ == "__main__":
