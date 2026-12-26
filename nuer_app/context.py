@@ -6,3 +6,7 @@ def budget(context, limit):
 def validate(turns):
     if not turns or len(turns) % 2 == 0:
         raise ValueError("Expected a final user turn")
+def candidates(turns):
+    validate(turns)
+    for offset in range(0, len(turns), 2):
+        yield offset, turns[offset:]
