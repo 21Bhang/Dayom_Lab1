@@ -1,4 +1,5 @@
 """Generate a short Nuer continuation from a trusted Dayom inference file."""
+
 import argparse
 import unicodedata
 
@@ -14,7 +15,7 @@ def complete(model, tokenizer, text, length=32, temperature=0.0):
         raise ValueError("Prompt exceeds the model context")
     prompt = torch.tensor([start], device=model.token.weight.device)
     result = model.generate(prompt, max_new_tokens=length, temperature=temperature)
-    return decode_generated(tokenizer, result[0, len(start):].tolist())
+    return decode_generated(tokenizer, result[0, len(start) :].tolist())
 
 
 if __name__ == "__main__":
@@ -26,4 +27,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(2)
     model, tokenizer = load_weights(args.weights)
-    print(args.prompt + complete(model, tokenizer, args.prompt, args.length, args.temperature))
+    print(
+        args.prompt
+        + complete(model, tokenizer, args.prompt, args.length, args.temperature)
+    )
