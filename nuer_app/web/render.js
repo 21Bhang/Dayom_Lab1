@@ -35,3 +35,8 @@ export function cards(chat,status,edit) {
     return [user(t.text),reply];
   });
 }
+export function link(text,current,action) {
+  const b=button(text,action);
+  if (current) b.setAttribute("aria-current","true");
+  return b;
+}
