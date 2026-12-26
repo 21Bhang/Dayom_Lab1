@@ -11,3 +11,7 @@ def catalog(service):
 READ = {HEALTH: health, CATALOG: catalog}
 def missing():
     return 404, error("Unknown endpoint")
+def get(service, path):
+    if path not in READ:
+        return missing()
+    return 200, READ[path](service)
