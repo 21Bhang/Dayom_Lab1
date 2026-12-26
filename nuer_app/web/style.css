@@ -43,3 +43,9 @@ article.user{background:#e2f1e9;margin-left:auto;width:fit-content;max-width:88%
 article b{color:var(--green);font-size:13px}
 article button{padding:5px 9px;color:var(--mute);font-size:13px}
 article small{text-align:left}
+footer{padding:8px 0 14px}
+footer small{margin-top:9px}
+#status{color:#935218;font-size:14px}
+#compose{border:1px solid #c4d5cc;background:white;border-radius:23px;padding:14px;box-shadow:0 4px 24px #1734260e}
+#compose:focus-within{border-color:var(--green)}
+textarea{border:none;outline:none;width:100%;resize:none;font-size:17px;padding:4px}
