@@ -19,3 +19,7 @@ def content(value):
     if any(ord(c) < 32 and c not in "\t\r\n" for c in text):
         raise ValueError("Unsupported control character")
     return text
+def message(row):
+    if not isinstance(row, dict) or set(row) != {"role", "content"}:
+        raise ValueError("Expected role and content")
+    return row["role"], content(row["content"])
