@@ -19,3 +19,9 @@ def attempt(tok, turns, available):
         if str(exc) != "Prompt exceeds context":
             raise
         return None
+def fit(tok, turns, available):
+    for offset, suffix in candidates(turns):
+        ids = attempt(tok, suffix, available)
+        if ids is not None:
+            return ids, offset
+    raise ValueError("Shorten the latest message or lower the reply limit.")
