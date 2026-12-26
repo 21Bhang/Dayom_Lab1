@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayom Lab · Speaker pilot</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/review.js"></script><script defer src="/pilot.js"></script>
+<link rel="stylesheet" href="/pilot.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M6 32 25 8l18 24-18 24z"/><path d="M21 32 39 8l19 24-19 24z"/></g></symbol>
+<symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.6-5A9 9 0 1 1 21 11Z"/><path d="M8 11h8m-8 4h5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<main>
+<header><svg><use href="#mark"/></svg><strong>Dayom Lab</strong><span>Speaker pilot</span><a href="/" id="back">Nuer Chat</a></header>
+<div id="scroll">
+<section id="welcome">
+<small>THOK NAATH · PILOT 01</small>
+<h1>Malɛ!</h1>
+<h2>How natural do the replies sound?</h2>
+<p>Write in Nuer and compare two unnamed systems. You’ll see ten short tasks. You can skip any task or stop at any time.</p>
+<form id="join" autocomplete="off">
+<label>Assigned speaker code<input id="code" placeholder="P01" pattern="P0[1-5]" maxlength="3" required></label>
+<p>Use fictional details only. Saved reviews include the chat, your code and feedback on this computer. Skips store task status without text. Ask the facilitator to remove your records using your code.</p>
+<label class="consent"><input id="agree" type="checkbox" required>I read and write Nuer fluently and voluntarily agree to local evaluation only. My answers won’t be used for training.</label>
+<button class="primary">Start or resume</button>
+</form>
+</section>
+<section id="visit" hidden>
+<div class="rail"><strong id="step"></strong><button id="pause">Pause &amp; exit</button></div>
+<progress id="progress" max="10" value="0"></progress>
+<div class="task"><h2 id="title"></h2><div id="instruction"></div></div>
+<div id="thread" aria-live="polite"></div>
+</section>
+<section id="done" hidden><h1>Thank you</h1><p>You’ve reached the end. Please give the device back to the facilitator.</p><button id="reset" class="primary">Close session</button></section>
+</div>
+<div id="status" role="status"></div>
+<div class="dock" hidden id="dock">
+<form id="composer">
+<textarea id="prompt" maxlength="800" rows="2" placeholder="Write a message in Nuer…" aria-label="Nuer message"></textarea>
+<div class="tools"><div id="letters"></div><button id="send" aria-label="Send message"><svg><use href="#arrow"/></svg></button></div>
+</form>
+<div class="rail"><button id="skip">Skip task</button><button id="rate" class="primary" hidden>Review A and B</button></div>
+</div></main>
+<dialog id="modal" aria-labelledby="heading">
+<form id="feedback">
+<button type="button" id="dismiss" aria-label="Close review">×</button>
+<h2 id="heading">Review replies</h2>
+<p>Rate the final replies in context. 1 = unusable, 2 = major issues, 3 = needs corrections, 4 = minor issues, 5 = excellent.</p>
+<div id="scores"></div>
+<label>Suggested Nuer reply<textarea name="correction" maxlength="1000" placeholder="Optional correction"></textarea></label>
+<label>Dialect or variety<input name="dialect" maxlength="120" placeholder="Optional"></label>
+<label>Notes<textarea name="notes" maxlength="1000" placeholder="What sounded natural or incorrect?"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" required>I agree to save this chat through this turn and my feedback on this device for language evaluation.</label>
+<div id="problem" role="alert"></div><button id="save">Save feedback</button>
+</form>
+</dialog>
+</body></html>
