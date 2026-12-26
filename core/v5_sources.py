@@ -1,4 +1,5 @@
 """Only accept exact re-extractions of dialogue from the bound v3 sources."""
+
 import json
 
 from benchmarks.dialogue_screen import digest
