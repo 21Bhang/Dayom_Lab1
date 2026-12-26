@@ -50,3 +50,10 @@
 <small>Experimental local model · Replies can be wrong. Avoid private details.</small>
 </footer>
 </main>
+<dialog id="options">
+<form method="dialog">
+<h2>Chat settings</h2>
+<label>Temperature <input id="temp" type="number" step="0.05" min="0" max="1" value="0" required></label>
+<small>Zero gives repeatable replies. Higher values add variation.</small>
+<label>Reply token limit <input id="limit" type="number" min="1" max="96" value="48" required></label>
+<label>Export this conversation<select id="format"><option value="txt">Plain text</option><option value="json">JSON</option></select></label>
