@@ -6,3 +6,4 @@ test("Map dotted circle to combining mark",async()=>{ assert.equal(m.glyph("◌�
 test("Preserve velar nasal",async()=>{ assert.equal(m.glyph("ŋ"),"ŋ"); });
 test("Treat Unicode codepoints as characters",async()=>{ assert.ok(m.fits("😊".repeat(1200))); });
 test("Reject overlong messages",async()=>{ assert.ok(!m.fits("a".repeat(1201))); });
+test("Compose vowel marks",async()=>{ assert.equal(m.clean(" ä "),"ä"); });
