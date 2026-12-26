@@ -6,3 +6,5 @@ Browser calls must be same-origin. Use the built-in web server.
 
 GET /health reports ready and name. The server binds after both
 checkpoints load. A connection failure may mean startup is incomplete.
+GET /models lists model IDs, token context sizes, parameter counts and
+experimental flags. The supported identifiers are v4 and v5.
