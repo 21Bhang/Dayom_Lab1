@@ -1,4 +1,5 @@
 """Descriptive results only. No linguistic ratings are inferred."""
+
 from collections import Counter, defaultdict
 from pathlib import Path
 import argparse
@@ -14,18 +15,27 @@ def flags(row, seen):
     output = unicodedata.normalize("NFC", row["output"]).strip()
     words = key(output).split()
     triples = list(zip(words, words[1:], words[2:]))
-    stats = Counter(cases=1, empty=int(not output), capped=int(row["capped"]),
-                    no_letters=int(not any(c.isalpha() for c in output)),
-                    punctuation_only=int(bool(output) and all(
-                        unicodedata.category(c).startswith("P") or c.isspace() for c in output)),
-                    repeated=int(len(set(triples)) < len(triples)),
-                    replacement=int("\ufffd" in output),
-                    train_suffix=int(bool(words) and key(output) in seen))
+    stats = Counter(
+        cases=1,
+        empty=int(not output),
+        capped=int(row["capped"]),
+        no_letters=int(not any(c.isalpha() for c in output)),
+        punctuation_only=int(
+            bool(output)
+            and all(
+                unicodedata.category(c).startswith("P") or c.isspace() for c in output
+            )
+        ),
+        repeated=int(len(set(triples)) < len(triples)),
+        replacement=int("\ufffd" in output),
+        train_suffix=int(bool(words) and key(output) in seen),
+    )
     target = row["target"]
     if row["group"] == "spelling":
-        stats.update(copy_first=int(bool(output)
-                                    and target == output.split()[0]),
-                     copy_exact=int(output == target))
+        stats.update(
+            copy_first=int(bool(output) and target == output.split()[0]),
+            copy_exact=int(output == target),
+        )
     elif target:
         stats.update(answerable=1, anchor=int(key(target) in words))
     return stats
@@ -41,17 +51,26 @@ def summarize(rows, seen):
         totals.update(counts)
         if row["pair"]:
             pairs[row["pair"]].append(row["output"].strip())
-    return dict(total=totals, groups=dict(groups), pairs=len(pairs),
-                identical_pairs=sum(a == b for a, b in pairs.values()),
-                both_empty=sum(not a and not b for a, b in pairs.values()))
+    return dict(
+        total=totals,
+        groups=dict(groups),
+        pairs=len(pairs),
+        identical_pairs=sum(a == b for a, b in pairs.values()),
+        both_empty=sum(not a and not b for a, b in pairs.values()),
+    )
 
 
 def answers(folder):
     data = json.loads((folder / "answers.json").read_bytes())
     actual = data["rows"]
-    if data["cases"] != digest(CASES) or [
+    if (
+        data["cases"] != digest(CASES)
+        or [
             {k: v for k, v in row.items() if k not in ("output", "capped")}
-            for row in actual] != read_cases():
+            for row in actual
+        ]
+        != read_cases()
+    ):
         raise ValueError("Answers do not match the frozen cases")
     return actual
 
