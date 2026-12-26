@@ -3,3 +3,8 @@ export const glyph = key => key.replace("◌","");
 export const fits = text => Array.from(text).length <= 1200;
 export const clean = text => text.trim().normalize("NFC");
 export const submits = e => e.key === "Enter" && !e.shiftKey && !e.isComposing;
+export function insert(field,key) {
+  field.setRangeText(glyph(key),field.selectionStart,field.selectionEnd,"end");
+  field.focus();
+  field.dispatchEvent(new Event("input"));
+}
