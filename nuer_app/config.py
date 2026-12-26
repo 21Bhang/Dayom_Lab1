@@ -5,3 +5,4 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "nuer_app" / "web"
 HOST = "127.0.0.1"
 PORT = 8787
+MAX_BYTES = 65536
