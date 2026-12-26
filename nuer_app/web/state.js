@@ -19,3 +19,4 @@ export function append(chat,text,result) {
 export function undo(chat) {
   if (chat.turns.length) chat.draft=chat.turns.pop().text;
 }
+export const recent = (list,chat) => [chat,...list.filter(x=>x!==chat)];
