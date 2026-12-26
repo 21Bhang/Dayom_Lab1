@@ -16,3 +16,7 @@ export function tokens(value) {
 export function read(temp,limit) {
   return {temperature:temperature(temp.value),max_tokens:tokens(limit.value)};
 }
+export function write(temp,limit,prefs) {
+  temp.value=String(prefs.temperature);
+  limit.value=String(prefs.max_tokens);
+}
