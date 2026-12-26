@@ -39,3 +39,9 @@ field.oninput=()=>{active.draft=field.value};
 el("new").onclick=picker.onchange=()=>open(state.fresh(picker.value));
 el("menu").onclick=()=>el("side").classList.add("open");
 el("close").onclick=()=>el("side").classList.remove("open");
+el("clear").onclick=()=>{
+  if (confirm("Clear all conversations in this tab?")) {
+    chats=[];
+    open(state.fresh(picker.value));
+  }
+};
