@@ -10,3 +10,4 @@ test("Hide omissions for short history",async()=>{ assert.doesNotMatch(m.details
 test("Keep markup inert",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(m.node("div","<b>").textContent,"<b>"); });
 test("Use non-submit controls",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(m.button("copy",()=>{}).type,"button"); });
 test("Preserve line breaks",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(m.node("div","a\nb").textContent,"a\nb"); });
+test("Label selected navigation",async()=>{ globalThis.document={createElement:()=>({setAttribute(k,v){this[k]=v}})};assert.equal(m.link("a",true,()=>{})["aria-current"],"true"); });
