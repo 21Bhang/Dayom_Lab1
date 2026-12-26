@@ -15,3 +15,8 @@ def require(path):
     if not path.is_file():
         raise FileNotFoundError(f"Install the private checkpoint at {path}")
     return path
+def verify(name, root=ROOT):
+    path = require(location(name, root))
+    if digest(path) != VERSIONS[name]:
+        raise ValueError("Wrong weights for " + name)
+    return path
