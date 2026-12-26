@@ -24,3 +24,5 @@ def temperature(n):
     if type(n) not in (float, int) or not 0 <= n <= 1:
         raise ValueError("Use a temperature between 0 and 1")
     return float(n)
+def sampling(data):
+    return limit(data.get("max_tokens", DEFAULT_LIMIT)), temperature(data.get("temperature", 0))
