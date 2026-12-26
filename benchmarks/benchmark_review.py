@@ -1,4 +1,5 @@
 """Create separately shuffled, unrated Nuer review sheets."""
+
 import argparse
 import csv
 from pathlib import Path
@@ -12,14 +13,32 @@ def sheets(folder):
     for seed, reader in enumerate(("A", "B")):
         order = rows.copy()
         random.Random(seed).shuffle(order)
-        with (folder / f"reader-{reader}.csv").open("x", encoding="utf-8-sig", newline="") as f:
+        with (folder / f"reader-{reader}.csv").open(
+            "x", encoding="utf-8-sig", newline=""
+        ) as f:
             writer = csv.writer(f)
-            writer.writerow(["id", "task", "prefix", "output", "prompt_valid", "dialect",
-                             "meaning", "grammar", "spelling", "naturalness", "language_switch",
-                             "unsupported_detail", "notes"])
+            writer.writerow(
+                [
+                    "id",
+                    "task",
+                    "prefix",
+                    "output",
+                    "prompt_valid",
+                    "dialect",
+                    "meaning",
+                    "grammar",
+                    "spelling",
+                    "naturalness",
+                    "language_switch",
+                    "unsupported_detail",
+                    "notes",
+                ]
+            )
             for row in order:
-                writer.writerow([row["id"], row["group"], cell(row["prompt"]),
-                                 cell(row["output"])] + [""] * 9)
+                writer.writerow(
+                    [row["id"], row["group"], cell(row["prompt"]), cell(row["output"])]
+                    + [""] * 9
+                )
 
 
 if __name__ == "__main__":
