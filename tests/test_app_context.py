@@ -7,3 +7,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_subtract_completion_reserve(self):
         self.assertEqual(budget(256,48),208)
+
+    def test_reject_no_output_space(self):
+        self.assertRaises(ValueError,budget,256,0)
