@@ -29,3 +29,6 @@ class Tests(unittest.TestCase):
 
     def test_require_user_last(self):
         self.assertRaises(ValueError,parse,[])
+
+    def test_preserve_alternating_history(self):
+        self.assertEqual(parse([dict(role=r,content=r) for r in ["user","assistant","user"]]),["user","assistant","user"])
