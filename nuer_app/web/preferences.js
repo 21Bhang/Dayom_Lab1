@@ -27,3 +27,10 @@ export function populate(select,models) {
   if (!supported.length) throw Error("No supported model.");
   select.replaceChildren(...supported.map(m=>new Option(caption(m.id),m.id)));
 }
+export function bind(dialog,temp,limit,save) {
+  dialog.querySelector("form").onsubmit=event=>{
+    event.preventDefault();
+    save(read(temp,limit));
+    dialog.close();
+  };
+}
