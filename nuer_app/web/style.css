@@ -49,3 +49,9 @@ footer small{margin-top:9px}
 #compose{border:1px solid #c4d5cc;background:white;border-radius:23px;padding:14px;box-shadow:0 4px 24px #1734260e}
 #compose:focus-within{border-color:var(--green)}
 textarea{border:none;outline:none;width:100%;resize:none;font-size:17px;padding:4px}
+.bar{justify-content:space-between}
+#keys{display:flex;flex-wrap:wrap;gap:4px}
+#keys button{font-size:17px;padding:3px 8px;background:var(--paper)}
+#keys button:hover{background:#dbeae1}
+#send{border-radius:50%;font-size:24px;width:43px;height:43px;padding:0;flex-shrink:0}
+#stop{color:#9d401e;background:#fff2e8}
