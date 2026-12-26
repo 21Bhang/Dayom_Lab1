@@ -9,3 +9,6 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(len(names),len(set(names)))
     def test_assets(self):
         self.assertEqual({p.split("/")[-1] for p in WEB},set(FILES))
+    def test_entry(self):
+        self.assertIn("nuer_app/main.py",BACK)
+        self.assertIn("nuer_app/web/app.js",WEB)
