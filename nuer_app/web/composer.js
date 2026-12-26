@@ -26,3 +26,9 @@ export function keyboard(e,form) {
     form.requestSubmit();
   }
 }
+export function bind(field,form,keys) {
+  keys.replaceChildren(...letters.map(key=>keyButton(key,field)));
+  field.onkeydown=e=>keyboard(e,form);
+  for (const card of document.querySelectorAll("[data-seed]"))
+    card.onclick=()=>seed(field,card.dataset.seed);
+}
