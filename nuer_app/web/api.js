@@ -7,3 +7,8 @@ export function body(model,messages,settings) {
 export function options(payload,signal) {
   return {method:"POST",headers:{"Content-Type":"application/json"},body:payload,signal};
 }
+export async function read(response) {
+  const data=await response.json();
+  if (!response.ok) throw Error(data.error || "Local request failed.");
+  return data;
+}
