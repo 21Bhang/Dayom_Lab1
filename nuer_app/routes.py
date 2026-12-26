@@ -6,3 +6,5 @@ def error(message):
     return {"error": message}
 def health(service):
     return {"ready": bool(service.models), "name": NAME}
+def catalog(service):
+    return {"models": service.catalog()}
