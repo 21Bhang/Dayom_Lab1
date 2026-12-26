@@ -19,3 +19,8 @@ export function available(data) {
 export async function discover() {
   return available(await read(await fetch(catalog())));
 }
+export function validate(data,model) {
+  if (data.model!==model || typeof data.message?.content!=="string" || !data.usage)
+    throw Error("Unexpected model response.");
+  return data;
+}
