@@ -10,3 +10,4 @@ test("Reject high temperature",async()=>{ assert.throws(()=>m.temperature("1.1")
 test("Accept bounded variation",async()=>{ assert.equal(m.temperature("0.5"),.5); });
 test("Round trip preferences",async()=>{ const t={},l={};m.write(t,l,m.defaults);assert.deepEqual(m.read(t,l),m.defaults); });
 test("Reject foreign checkpoints",async()=>{ assert.equal(m.valid("other"),false); });
+test("Label model choices",async()=>{ assert.equal(m.caption("v5"),"Nuer GPT v5"); });
