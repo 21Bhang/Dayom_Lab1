@@ -19,3 +19,6 @@ class Tests(unittest.TestCase):
 
     def test_keep_normal_sampling_settings(self):
         self.assertEqual(scale(.6),.6)
+
+    def test_exclude_prompt_prefix(self):
+        self.assertEqual(suffix(tensor([2,3,4]),2),[4])
