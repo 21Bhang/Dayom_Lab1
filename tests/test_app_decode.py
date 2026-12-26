@@ -7,3 +7,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_reject_missing_prompt(self):
         self.assertRaises(ValueError,tensor,[])
+
+    def test_keep_batch_dimension(self):
+        self.assertEqual(tuple(tensor([2,3]).shape),(1,2))
