@@ -50,3 +50,6 @@ def check():
         assert not errors,errors
         browser.close()
         app.shutdown()
+if __name__=="__main__":
+    check()
+    print("Nuer application browser checks passed")
