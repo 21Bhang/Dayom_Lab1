@@ -40,5 +40,11 @@
     "title": "Marked vowels",
     "prompt": "Ask for an exact copy of a Nuer word with a marked vowel.",
     "follow": ""
+  },
+  {
+    "id": "repeat",
+    "title": "Repeat a reply",
+    "prompt": "Ask a short everyday question.",
+    "follow": "Ask for the previous answer again."
   }
 ]
