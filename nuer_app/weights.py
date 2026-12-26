@@ -22,3 +22,5 @@ def verify(name, root=ROOT):
     return path
 def load(name, root=ROOT):
     return load_weights(verify(name, root))
+def describe(name, model):
+    return dict(id=name, context=model.cfg.context, parameters=model.parameter_count(), experimental=True)
