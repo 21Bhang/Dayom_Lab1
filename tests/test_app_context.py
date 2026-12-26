@@ -19,3 +19,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_assistant_final_role(self):
         self.assertRaises(ValueError,validate,["a","b"])
+
+    def test_trim_whole_turns(self):
+        self.assertEqual(list(candidates(["a","b","c"]))[-1],(2,["c"]))
