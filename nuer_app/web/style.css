@@ -1,0 +1,80 @@
+:root{--green:#11624e;--ink:#20332f;--line:#dce5df;--paper:#f0f5f1;--mute:#5f726a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{display:flex;margin:0;height:100dvh;color:var(--ink);background:#fdfefc;font:15px/1.55 system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;border:0;border-radius:11px;background:none;padding:9px 12px}
+button:hover{background:#e4eee8}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d68b38;outline-offset:2px}
+.primary{background:var(--green);color:white;font-weight:600}
+.primary:hover{background:#094837}
+aside,main{display:flex;flex-direction:column}
+aside{width:248px;background:var(--paper);padding:25px 18px;border-right:1px solid var(--line)}
+.brand,header,.bar{display:flex;align-items:center;gap:10px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.7px;margin:0 6px 28px}
+.brand svg{width:36px;height:36px;color:var(--green)}
+aside h2{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:28px 12px 10px}
+nav{overflow:auto;flex:1}
+nav button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav [aria-current=true]{background:#d9e9e0}
+small{color:var(--mute);font-size:12px;display:block;text-align:center}
+main{flex:1;min-width:0}
+header{padding:14px 26px;border-bottom:1px solid var(--line)}
+#model{font-size:17px;font-weight:650}
+#online{margin-left:auto;font-size:13px;color:var(--green)}
+#settings{border:1px solid var(--line)}
+#close,#menu{display:none}
+#scroll{flex:1;overflow:auto;display:flex;flex-direction:column}
+section,footer{width:min(780px,92%);margin:0 auto}
+#intro{margin:auto;text-align:center;padding:30px 0}
+.logo{width:74px;height:74px;color:var(--green)}
+h1{font:500 58px Georgia,serif;letter-spacing:-2px;margin:6px 0}
+p{color:var(--mute);font-size:16px;margin:6px 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:auto;max-width:670px}
+.cards button{padding:20px;text-align:left;border:1px solid var(--line);background:white;border-radius:16px;color:var(--mute)}
+.cards button:hover{background:var(--paper);border-color:#86ad9d}
+.cards b{display:block;color:var(--green);margin-bottom:6px}
+.cards button:nth-child(2) b{color:#96591a}
+.cards button:nth-child(3) b{color:#6b549b}
+article{margin:20px 0;overflow-wrap:anywhere}
+article div{white-space:pre-wrap;font-size:18px;line-height:1.7}
+article.user{background:#e2f1e9;margin-left:auto;width:fit-content;max-width:88%;border-radius:18px 18px 4px 18px;padding:10px 16px}
+article b{color:var(--green);font-size:13px}
+article button{padding:5px 9px;color:var(--mute);font-size:13px}
+article small{text-align:left}
+footer{padding:8px 0 14px}
+footer small{margin-top:9px}
+#status{color:#935218;font-size:14px}
+#compose{border:1px solid #c4d5cc;background:white;border-radius:23px;padding:14px;box-shadow:0 4px 24px #1734260e}
+#compose:focus-within{border-color:var(--green)}
+textarea{border:none;outline:none;width:100%;resize:none;font-size:17px;padding:4px}
+.bar{justify-content:space-between}
+#keys{display:flex;flex-wrap:wrap;gap:4px}
+#keys button{font-size:17px;padding:3px 8px;background:var(--paper)}
+#keys button:hover{background:#dbeae1}
+#send{border-radius:50%;font-size:24px;width:43px;height:43px;padding:0;flex-shrink:0}
+#stop{color:#9d401e;background:#fff2e8}
+dialog{width:min(420px,94%);border:1px solid var(--line);border-radius:20px;padding:24px;color:inherit}
+dialog::backdrop{background:#12281e60}
+dialog h2{margin:0}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+dialog select,input{border:1px solid var(--line);border-radius:9px;padding:7px;width:110px}
+dialog small{text-align:left}
+dialog button{width:100%;margin-top:8px}
+@media(max-width:760px){
+aside{display:none;position:absolute;inset:0 auto 0 0;z-index:2;box-shadow:10px 0 40px #18291c24}
+aside.open{display:flex}
+#close,#menu{display:block;font-size:20px;padding:4px}
+header{padding:10px;gap:4px}
+#model{font-size:14px;padding:5px}
+#settings,#online{font-size:12px}
+.cards{grid-template-columns:1fr;gap:8px}
+.cards button{padding:10px}
+.cards b{display:inline-block;margin:0 12px 0 0}
+#intro{padding:12px 0}
+h1{font-size:42px}
+.logo{height:46px}
+p{margin-bottom:14px}
+#keys button{padding:4px 6px}
+}
