@@ -1,4 +1,5 @@
 """Sentiment adapter boundary and an opt-in, transparent lexicon baseline."""
+
 from __future__ import annotations
 
 import re
@@ -26,10 +27,18 @@ class LexiconSentimentProvider:
                 raise ValueError(f"sentiment lexicon for {language} must be an object")
             positive = lexicon.get("positive", [])
             negative = lexicon.get("negative", [])
-            if not isinstance(positive, list) or not all(isinstance(word, str) for word in positive):
-                raise ValueError(f"positive sentiment terms for {language} must be an array of strings")
-            if not isinstance(negative, list) or not all(isinstance(word, str) for word in negative):
-                raise ValueError(f"negative sentiment terms for {language} must be an array of strings")
+            if not isinstance(positive, list) or not all(
+                isinstance(word, str) for word in positive
+            ):
+                raise ValueError(
+                    f"positive sentiment terms for {language} must be an array of strings"
+                )
+            if not isinstance(negative, list) or not all(
+                isinstance(word, str) for word in negative
+            ):
+                raise ValueError(
+                    f"negative sentiment terms for {language} must be an array of strings"
+                )
             self._lexicons[language] = (
                 {word.strip().casefold() for word in positive if word.strip()},
                 {word.strip().casefold() for word in negative if word.strip()},
@@ -59,8 +68,9 @@ class LexiconSentimentProvider:
         }
 
 
-def analyze_sentiment(text: str, language_code: str,
-                      provider: SentimentProvider | None = None) -> dict[str, object]:
+def analyze_sentiment(
+    text: str, language_code: str, provider: SentimentProvider | None = None
+) -> dict[str, object]:
     """Avoid fabricated labels: without a configured provider the result is unknown."""
     if provider is None:
         return {"sentiment": None, "toxicity_score": None, "is_hate_speech": None}
