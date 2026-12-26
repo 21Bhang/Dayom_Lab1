@@ -1,4 +1,5 @@
 """Atomic local training state and learning-rate schedule."""
+
 import math
 import torch
 
@@ -13,9 +14,16 @@ def rate(step, total, peak):
 
 def save_state(path, model, optimizer, progress, device):
     tmp = path.with_suffix(".tmp")
-    torch.save(dict(weights=model.state_dict(), optimizer=optimizer.state_dict(),
-                    cpu=torch.get_rng_state(), progress=progress,
-                    cuda=torch.cuda.get_rng_state() if device == "cuda" else None), tmp)
+    torch.save(
+        dict(
+            weights=model.state_dict(),
+            optimizer=optimizer.state_dict(),
+            cpu=torch.get_rng_state(),
+            progress=progress,
+            cuda=torch.cuda.get_rng_state() if device == "cuda" else None,
+        ),
+        tmp,
+    )
     tmp.replace(path)
 
 
