@@ -258,3 +258,10 @@ nonanswers as failures, leaving unassessable linguistic dimensions blank.
 Discuss disagreements of two or more points. Preserve raw scores. Report
 case counts, invalid prompts and valid alternate spellings. A synthetic
 completion task cannot certify conversational or dialect capability.
+
+## Nuer GPT v3 conversational fine-tuning
+
+The [SFT guide](SFT.md) covers dialogue preparation, assistant-only loss,
+training from a private v2 checkpoint, local multi-turn chat and evaluation.
+Run chat_sft.py with a trusted v3 best.pt file. This experimental model
+requires fluent-speaker assessment before public use.
