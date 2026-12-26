@@ -1,4 +1,5 @@
 """Summarize private bilingual exports without emitting text or filenames."""
+
 import argparse
 import json
 from pathlib import Path
@@ -32,7 +33,11 @@ def audit(folder, paths):
         pairs += len(rows)
         english += sum(len(r["english"].split()) for r in rows)
         nuer += words
-    if expected or nuer != info["source_words"] or pairs != info["stats"]["source_rows"]:
+    if (
+        expected
+        or nuer != info["source_words"]
+        or pairs != info["stats"]["source_rows"]
+    ):
         raise ValueError("Incomplete inventory")
     extra = folder / "extra.jsonl"
     if digest(extra) != info["extra_sha256"]:
@@ -41,13 +46,25 @@ def audit(folder, paths):
         sizes = [len(json.loads(line)["text"].split()) for line in f]
     base = frozen("train")
     original = sum(len(t.split()) for t in base)
-    if (len(sizes) != info["stats"]["accepted"] or sum(sizes) != info["stats"]["added_words"]
-            or original + sum(sizes) != info["train_words"]):
+    if (
+        len(sizes) != info["stats"]["accepted"]
+        or sum(sizes) != info["stats"]["added_words"]
+        or original + sum(sizes) != info["train_words"]
+    ):
         raise ValueError("Training counts disagree")
-    return dict(bilingual_files=len(info["sources"]), pairs=pairs, nuer_words=nuer,
-                english_words=english, excluded_files=excluded, unpaired_rows=unpaired,
-                base_rows=len(base), base_words=original, chunks=info["stats"],
-                combined_rows=len(base) + len(sizes), combined_words=original + sum(sizes))
+    return dict(
+        bilingual_files=len(info["sources"]),
+        pairs=pairs,
+        nuer_words=nuer,
+        english_words=english,
+        excluded_files=excluded,
+        unpaired_rows=unpaired,
+        base_rows=len(base),
+        base_words=original,
+        chunks=info["stats"],
+        combined_rows=len(base) + len(sizes),
+        combined_words=original + sum(sizes),
+    )
 
 
 if __name__ == "__main__":
