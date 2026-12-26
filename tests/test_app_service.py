@@ -33,3 +33,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_missing_messages(self):
         self.assertRaises(ValueError,fake().complete,{})
+
+    def test_discover_only_installed_models(self):
+        self.assertEqual(len(fake().catalog()),1)
