@@ -22,5 +22,11 @@
     "title": "Remember a place",
     "prompt": "Say where a fictional person lives.",
     "follow": "Ask where that person lives without repeating the place."
+  },
+  {
+    "id": "clarify",
+    "title": "Missing information",
+    "prompt": "Ask for directions without saying where you want to go.",
+    "follow": ""
   }
 ]
