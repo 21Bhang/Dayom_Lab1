@@ -5,3 +5,4 @@ test("Expose Nuer open vowels",async()=>{ assert.ok(m.letters.includes("ɛ") && 
 test("Map dotted circle to combining mark",async()=>{ assert.equal(m.glyph("◌̱"),"̱"); });
 test("Preserve velar nasal",async()=>{ assert.equal(m.glyph("ŋ"),"ŋ"); });
 test("Treat Unicode codepoints as characters",async()=>{ assert.ok(m.fits("😊".repeat(1200))); });
+test("Reject overlong messages",async()=>{ assert.ok(!m.fits("a".repeat(1201))); });
