@@ -16,3 +16,7 @@ def integer(n):
     if type(n) is not int:
         raise ValueError("Integer token count required")
     return n
+def limit(n):
+    if not 1 <= integer(n) <= 96:
+        raise ValueError("Use 1–96 output tokens")
+    return n
