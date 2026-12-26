@@ -1,4 +1,5 @@
 """Bridge between Dayom byte BPE, text batches and inference checkpoints."""
+
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -32,22 +33,27 @@ def text_batch(tokenizer, texts, context=256):
     inputs = torch.full(shape, SPECIAL["end"], dtype=torch.long)
     targets = torch.full(shape, -100, dtype=torch.long)
     for i, row in enumerate(rows):
-        inputs[i, :len(row)-1] = torch.tensor(row[:-1])
-        targets[i, :len(row)-1] = torch.tensor(row[1:])
+        inputs[i, : len(row) - 1] = torch.tensor(row[:-1])
+        targets[i, : len(row) - 1] = torch.tensor(row[1:])
     return inputs, targets
 
 
 def decode_generated(tokenizer, ids):
     """A sampled sequence may end mid-character or contain invalid UTF-8."""
-    raw = b"".join(tokenizer.vocab[int(i)] for i in ids if int(i) not in SPECIAL.values())
+    raw = b"".join(
+        tokenizer.vocab[int(i)] for i in ids if int(i) not in SPECIAL.values()
+    )
     return raw.decode("utf-8", errors="replace")
 
 
 def save_weights(path, model, tokenizer_path=BPE):
     if Tokenizer.load(tokenizer_path).size != model.cfg.vocab_size:
         raise ValueError("Vocabulary mismatch")
-    payload = dict(config=asdict(model.cfg), weights=model.state_dict(),
-                   bpe_sha256=sha256(Path(tokenizer_path).read_bytes()).hexdigest())
+    payload = dict(
+        config=asdict(model.cfg),
+        weights=model.state_dict(),
+        bpe_sha256=sha256(Path(tokenizer_path).read_bytes()).hexdigest(),
+    )
     with Path(path).open("xb") as stream:
         torch.save(payload, stream)
 
