@@ -1,0 +1,8 @@
+[
+  {
+    "id": "greet",
+    "title": "Greeting",
+    "prompt": "Greet someone you have not seen for a while.",
+    "follow": ""
+  }
+]
