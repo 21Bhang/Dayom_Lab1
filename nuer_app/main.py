@@ -21,3 +21,6 @@ def arguments(args=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=config.PORT)
     return parser.parse_args(args)
+def start():
+    torch.set_num_threads(2)
+    return Service(load_all())
