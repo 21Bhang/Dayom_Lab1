@@ -1,4 +1,5 @@
 """Single-station pilot. Never expose the mapping to browser clients."""
+
 import secrets
 from pilot_plan import plan, VERSION
 from pilot_store import DB, records, save
@@ -31,7 +32,7 @@ class Pilot:
         self.pending = [t for t in tasks if t["id"] not in done]
         for side in ("v4", "v5"):
             count = sum(r["order"][0] == side for r in previous)
-            self.orders += [side] * (len(tasks)//2-count)
+            self.orders += [side] * (len(tasks) // 2 - count)
         secrets.SystemRandom().shuffle(self.orders)
         return self.state()
 
@@ -57,7 +58,9 @@ class Pilot:
         needed = 2 if task["follow"] else 1
         count = len(self.chats.items)
         if action == "send" and count < needed:
-            result = self.chats.send("blind", data.get("text"), self.parent, blind_order=order)
+            result = self.chats.send(
+                "blind", data.get("text"), self.parent, blind_order=order
+            )
             self.parent = result["id"]
             return result
         if action == "rate" and count == needed and self.parent == data.get("id"):
