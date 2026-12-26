@@ -15,3 +15,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_return_the_generated_reply(self):
         self.assertEqual(fake().complete(DATA)["message"]["content"],"Ɣän")
+
+    def test_label_assistant_output(self):
+        self.assertEqual(assistant("x")["role"],"assistant")
