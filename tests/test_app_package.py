@@ -23,3 +23,5 @@ class DistributionTests(unittest.TestCase):
         self.assertRaises(ValueError,source,"nuer_app")
     def test_bpe(self):
         self.assertIn("data/nus/tokenizer.json",SUPPORT)
+    def test_guides(self):
+        self.assertIn("NUER_CHAT.md",GUIDES)
