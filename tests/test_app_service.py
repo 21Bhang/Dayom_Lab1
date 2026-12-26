@@ -18,3 +18,6 @@ class Tests(unittest.TestCase):
 
     def test_label_assistant_output(self):
         self.assertEqual(assistant("x")["role"],"assistant")
+
+    def test_calculate_total_usage(self):
+        self.assertEqual(usage(dict(prompt_tokens=5),4)["total_tokens"],9)
