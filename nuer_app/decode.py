@@ -10,3 +10,5 @@ def scale(temperature):
 @torch.inference_mode()
 def generate(model, ids, limit, temperature):
     return model.generate(tensor(ids), max_new_tokens=limit, temperature=scale(temperature))
+def suffix(output, length):
+    return output[0, length:].tolist()
