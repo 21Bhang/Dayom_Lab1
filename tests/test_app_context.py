@@ -28,3 +28,6 @@ class Tests(unittest.TestCase):
 
     def test_report_omitted_message_count(self):
         self.assertEqual(pack(Tok(),["aaa","b","x"],6,1)[1]["omitted_messages"],2)
+
+    def test_reject_oversized_latest_prompt(self):
+        self.assertRaises(ValueError,fit,Tok(),["xxxx"],3)
