@@ -24,3 +24,7 @@ class Service:
         model, tok = self.models[name]
         ids, meta = context.pack(tok, turns, model.cfg.context, limit)
         return name, meta, (model, tok, ids, limit, temp)
+    def complete(self, data):
+        name, meta, args = self.prepare(data)
+        with self.lock:
+            return response(name, meta, self.generate(*args))
