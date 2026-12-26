@@ -53,9 +53,15 @@ form.onsubmit = async event => {
     Object.fromEntries(dimensions.map(k => [k, Number(values.get(k+i))])));
   el("save").disabled = el("dismiss").disabled = true;
   try {
-    await post("/review", {id:selected.id, ratings, choice:values.get("choice"),
+    const payload = {id:selected.id, ratings, choice:values.get("choice"),
       consent:values.has("consent"), dialect:values.get("dialect"),
-      notes:values.get("notes"), correction:values.get("correction")});
+      notes:values.get("notes"), correction:values.get("correction")};
+    if (window.pilotRate) {
+      await window.pilotRate(payload);
+      el("modal").close();
+      return;
+    }
+    await post("/review", payload);
     selected.saved = true;
     el("modal").close();
     render();
