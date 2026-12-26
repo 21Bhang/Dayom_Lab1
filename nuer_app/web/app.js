@@ -45,3 +45,10 @@ el("clear").onclick=()=>{
     open(state.fresh(picker.value));
   }
 };
+settings.bind(el("options"),el("temp"),el("limit"),value=>{prefs=value});
+el("settings").onclick=()=>{
+  settings.write(el("temp"),el("limit"),prefs);
+  el("download").disabled=!active.turns.length;
+  el("options").showModal();
+};
+el("download").onclick=()=>download(active,el("format").value);
