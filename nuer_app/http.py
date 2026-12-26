@@ -25,3 +25,5 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
+    def respond(self, code, data):
+        self.send(code, json.dumps(data, ensure_ascii=False).encode(), "application/json")
