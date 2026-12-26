@@ -12,3 +12,10 @@ def candidates(turns):
         yield offset, turns[offset:]
 def prompt(tok, turns, available):
     return encode(tok, turns, available, prompt=True)
+def attempt(tok, turns, available):
+    try:
+        return prompt(tok, turns, available)
+    except ValueError as exc:
+        if str(exc) != "Prompt exceeds context":
+            raise
+        return None
