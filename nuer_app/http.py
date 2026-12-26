@@ -17,3 +17,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+    def send(self, code, body, mime):
+        self.send_response(code)
+        self.send_header("Content-Type", mime+"; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        for key, value in HEADERS.items():
+            self.send_header(key, value)
+        self.end_headers()
+        self.wfile.write(body)
