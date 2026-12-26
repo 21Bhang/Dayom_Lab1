@@ -20,3 +20,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_boolean_ports(self):
         self.assertRaises(ValueError,port,True)
+
+    def test_keep_application_separate_from_pilot(self):
+        self.assertNotEqual(PORT,8765)
