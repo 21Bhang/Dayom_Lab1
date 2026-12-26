@@ -20,3 +20,7 @@ def limit(n):
     if not 1 <= integer(n) <= 96:
         raise ValueError("Use 1–96 output tokens")
     return n
+def temperature(n):
+    if type(n) not in (float, int) or not 0 <= n <= 1:
+        raise ValueError("Use a temperature between 0 and 1")
+    return float(n)
