@@ -9,3 +9,13 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #d68b38;outline-offset:2px}
 .primary{background:var(--green);color:white;font-weight:600}
 .primary:hover{background:#094837}
+aside,main{display:flex;flex-direction:column}
+aside{width:248px;background:var(--paper);padding:25px 18px;border-right:1px solid var(--line)}
+.brand,header,.bar{display:flex;align-items:center;gap:10px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.7px;margin:0 6px 28px}
+.brand svg{width:36px;height:36px;color:var(--green)}
+aside h2{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:28px 12px 10px}
+nav{overflow:auto;flex:1}
+nav button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav [aria-current=true]{background:#d9e9e0}
+small{color:var(--mute);font-size:12px;display:block;text-align:center}
