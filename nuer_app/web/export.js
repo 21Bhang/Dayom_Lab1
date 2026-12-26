@@ -9,3 +9,4 @@ export const speaker = (role,model) => role==="user"?"You":"Nuer GPT "+model;
 export function plain(chat) {
   return history(chat).map(m=>speaker(m.role,chat.model)+"\n"+m.content).join("\n\n");
 }
+export const json = chat => JSON.stringify(snapshot(chat),null,2);
