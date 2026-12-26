@@ -20,3 +20,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_nonfinite_temperature(self):
         self.assertRaises(ValueError,temperature,float("nan"))
+
+    def test_reject_negative_sampling(self):
+        self.assertRaises(ValueError,temperature,-1)
