@@ -34,3 +34,7 @@ The response contains model, message, finish_reason and usage. A stop
 indicates the model ended its reply. A length result means the token cap
 was reached. Usage includes prompt_tokens, completion_tokens, total_tokens
 and omitted_messages. End markers count toward completion tokens.
+Errors carry an error string. For 400 check message order and length or
+reduce max_tokens. For 403 use the printed loopback address. For 404
+check the route. For 415 send application/json. For 500 restart the
+local process and check both weight files.
