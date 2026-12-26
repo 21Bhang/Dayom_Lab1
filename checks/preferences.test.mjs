@@ -1,0 +1,4 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as m from "../nuer_app/web/preferences.js";
+test("Default to greedy sampling",async()=>{ assert.equal(m.defaults.temperature,0); });
