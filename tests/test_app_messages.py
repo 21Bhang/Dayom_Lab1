@@ -14,3 +14,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_whitespace_turns(self):
         self.assertRaises(ValueError,content," ")
+
+    def test_block_embedded_null_characters(self):
+        self.assertRaises(ValueError,content,"a\0b")
