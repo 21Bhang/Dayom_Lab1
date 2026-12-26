@@ -1,4 +1,5 @@
 """Read-only checks against the recorded pretraining run."""
+
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -33,8 +34,14 @@ def verify(weights):
         ids = {r["id"] for r in rows}
         texts = {key(r["text"]) for r in rows}
         topics = {r["topic"] for r in rows}
-        if (len(rows) != spec["rows"] or len(ids) != len(rows) or len(texts) != len(rows)
-                or seen_ids & ids or seen_text & texts or seen_topics & topics):
+        if (
+            len(rows) != spec["rows"]
+            or len(ids) != len(rows)
+            or len(texts) != len(rows)
+            or seen_ids & ids
+            or seen_text & texts
+            or seen_topics & topics
+        ):
             raise ValueError(f"Invalid partition: {name}")
         seen_ids.update(ids)
         seen_text.update(texts)
