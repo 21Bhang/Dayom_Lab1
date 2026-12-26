@@ -6,3 +6,6 @@ def assistant(text):
     return {"role": "assistant", "content": text}
 def usage(prompt, count):
     return dict(prompt, completion_tokens=count, total_tokens=prompt["prompt_tokens"]+count)
+def response(name, prompt, result):
+    text, count, reason = result
+    return dict(model=name, message=assistant(text), usage=usage(prompt, count), finish_reason=reason)
