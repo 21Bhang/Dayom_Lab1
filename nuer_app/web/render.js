@@ -1,0 +1,42 @@
+export function node(tag,text) {
+  const item=document.createElement(tag);
+  if (text!==undefined) item.textContent=text;
+  return item;
+}
+export function button(label,action) {
+  const b=node("button",label);
+  b.type="button";
+  b.onclick=action;
+  return b;
+}
+export const label = model => "Nuer GPT "+model;
+export const size = t => t.tokens+" tokens"+(t.reason==="length"?" · Reply limit reached":"");
+export const details = t => size(t)+(t.dropped?" · "+t.dropped+" older messages omitted":"");
+export async function copy(text,status) {
+  try { await navigator.clipboard.writeText(text); status("Copied."); }
+  catch { status("Select the reply and copy it manually."); }
+}
+export function user(text) {
+  const card=node("article");
+  card.className="user";
+  card.append(node("div",text));
+  return card;
+}
+export function answer(t,model,status) {
+  const card=node("article");
+  card.append(node("b",label(model)),node("div",t.reply),node("small",details(t)),
+    button("Copy",()=>copy(t.reply,status)));
+  return card;
+}
+export function cards(chat,status,edit) {
+  return chat.turns.flatMap((t,i)=>{
+    const reply=answer(t,chat.model,status);
+    if (i===chat.turns.length-1) reply.append(button("Edit last prompt",edit));
+    return [user(t.text),reply];
+  });
+}
+export function link(text,current,action) {
+  const b=button(text,action);
+  if (current) b.setAttribute("aria-current","true");
+  return b;
+}
