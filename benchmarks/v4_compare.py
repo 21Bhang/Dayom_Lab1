@@ -1,4 +1,5 @@
 """Run matched drills and regression checks without updating either model."""
+
 import json
 from pathlib import Path
 from sys import argv
@@ -20,9 +21,12 @@ def compare(v3, v4, data, original, out):
     state = json.loads((v4 / "metrics.json").read_bytes())
     cfg = state["config"]
     meta = json.loads((data / "manifest.json").read_bytes())
-    if (digest(v3 / "best.pt") != cfg["base"] or cfg["base"] != meta["base"]
-            or digest(data / "manifest.json") != cfg["dataset"]
-            or digest(original / "manifest.json") != meta["source"]):
+    if (
+        digest(v3 / "best.pt") != cfg["base"]
+        or cfg["base"] != meta["base"]
+        or digest(data / "manifest.json") != cfg["dataset"]
+        or digest(original / "manifest.json") != meta["source"]
+    ):
         raise ValueError("Unmatched inputs")
     if state["epoch"] < cfg["epochs"] and state["stale"] < cfg["patience"]:
         raise ValueError("Finish training before testing")
@@ -35,21 +39,39 @@ def compare(v3, v4, data, original, out):
         model, tok = load_weights(weights)
         records = []
         stats = {}
-        for frame, prompts in (("standard", lambda r: r["turns"][:-1]), ("shift", shift)):
+        for frame, prompts in (
+            ("standard", lambda r: r["turns"][:-1]),
+            ("shift", shift),
+        ):
             for row in test:
                 users = prompts(row)
-                records.append(dict(frame=frame, kind=row["kind"], users=users,
-                                    target=row["turns"][-1], outputs=generate(model, tok, users)))
-            stats[frame] = {k: score([r for r in records if r["frame"] == frame and r["kind"] == k])
-                            for k in sorted({r["kind"] for r in test})}
+                records.append(
+                    dict(
+                        frame=frame,
+                        kind=row["kind"],
+                        users=users,
+                        target=row["turns"][-1],
+                        outputs=generate(model, tok, users),
+                    )
+                )
+            stats[frame] = {
+                k: score([r for r in records if r["frame"] == frame and r["kind"] == k])
+                for k in sorted({r["kind"] for r in test})
+            }
         old = cases()
         for row in old:
             row["replies"] = generate(model, tok, row["users"])
         retention, answers = measure(weights, read_split(original, "test"), known)
-        results[name] = dict(drills=stats, previous=summarize(old, known), retention=retention)
+        results[name] = dict(
+            drills=stats, previous=summarize(old, known), retention=retention
+        )
         payload = dict(drills=records, previous=old, retention=answers)
-        (out / (name+".json")).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf8")
-        (out / "scores.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf8")
+        (out / (name + ".json")).write_text(
+            json.dumps(payload, ensure_ascii=False), encoding="utf8"
+        )
+        (out / "scores.json").write_text(
+            json.dumps(results, indent=2, ensure_ascii=False), encoding="utf8"
+        )
 
 
 if __name__ == "__main__":
