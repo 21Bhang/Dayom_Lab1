@@ -1,4 +1,5 @@
 """Build private, grouped dialogue partitions without modifying v2 inputs."""
+
 import argparse
 from collections import Counter
 from hashlib import sha256
@@ -17,13 +18,18 @@ from core.sft_tasks import followups, spelling, practice
 def partition(group):
     # Entire English prompt families stay together.
     if group.startswith("intent:"):
-        if group in {"intent:how are the cattle doing", "intent:how are you feeling today"}:
+        if group in {
+            "intent:how are the cattle doing",
+            "intent:how are you feeling today",
+        }:
             return "validation"
         if group in {"intent:is your family well", "intent:how are you this morning"}:
             return "test"
         return "train"
     if group.startswith("word:"):
-        return {"0": "test", "1": "validation"}.get(sha256(group.encode()).hexdigest()[0], "train")
+        return {"0": "test", "1": "validation"}.get(
+            sha256(group.encode()).hexdigest()[0], "train"
+        )
     return "train"
 
 
@@ -32,7 +38,9 @@ def prepare(stories, phrase_path, out):
     tok = Tokenizer.load(ROOT / "tokenizer.json")
     prior = frozen("validation") + frozen("test")
     for item in read_cases():
-        prior.extend([item["prompt"], item["prompt"].removeprefix("A: ").removesuffix("\nB:")])
+        prior.extend(
+            [item["prompt"], item["prompt"].removeprefix("A: ").removesuffix("\nB:")]
+        )
     guard = Guard([], prior)
     rows = {s: [] for s in ("train", "validation", "test")}
     skipped, owners, used = Counter(), {}, set()
@@ -66,7 +74,9 @@ def prepare(stories, phrase_path, out):
     pairs.sort(key=lambda r: partition(r["group"]) == "train")
     for row in pairs:
         if accept(row) and row["kind"] == "quoted":
-            index = {"train": 1966, "validation": 1967, "test": 1964}[partition(row["group"])]
+            index = {"train": 1966, "validation": 1967, "test": 1964}[
+                partition(row["group"])
+            ]
             for task in followups(row, book, index):
                 accept(task)
     for row in practice(book):
@@ -76,13 +86,19 @@ def prepare(stories, phrase_path, out):
     if not all(rows.values()):
         raise ValueError("Missing split")
     out.mkdir(parents=True, exist_ok=False)
-    report = dict(exclusions=dict(skipped), sources=[sha256(p.read_bytes()).hexdigest()
-                                                   for p in (stories, phrase_path)], splits={})
+    report = dict(
+        exclusions=dict(skipped),
+        sources=[sha256(p.read_bytes()).hexdigest() for p in (stories, phrase_path)],
+        splits={},
+    )
     for name, data in rows.items():
         raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in data).encode()
         (out / (name + ".jsonl")).write_bytes(raw)
-        report["splits"][name] = dict(rows=len(data), kinds=dict(Counter(r["kind"] for r in data)),
-                                      sha256=sha256(raw).hexdigest())
+        report["splits"][name] = dict(
+            rows=len(data),
+            kinds=dict(Counter(r["kind"] for r in data)),
+            sha256=sha256(raw).hexdigest(),
+        )
     (out / "manifest.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return report
 
