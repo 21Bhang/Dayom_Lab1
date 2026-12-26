@@ -17,3 +17,6 @@ class Tests(unittest.TestCase):
 
     def test_resolve_v5_checkpoint(self):
         self.assertEqual(location("v5").parent.name,"v5")
+
+    def test_prevent_traversal(self):
+        self.assertRaises(ValueError,location,"../../x")
