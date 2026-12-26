@@ -2,10 +2,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from corpus_chunks import chunker
-from corpus_guard import Guard, frozen
-from corpus_source import read_source
-from prepare_expansion import prepare, Tokenizer, ROOT
+from core.corpus_chunks import chunker
+from core.corpus_guard import Guard, frozen
+from core.corpus_source import read_source
+from core.prepare_expansion import prepare, Tokenizer, ROOT
 
 
 class ExpansionTests(unittest.TestCase):
@@ -38,8 +38,8 @@ class ExpansionTests(unittest.TestCase):
 
     def test_end_to_end(self):
         try:
-            from expanded_data import load_extra
-            from train_gpt import run
+            from core.expanded_data import load_extra
+            from core.train_gpt import run
             from gpt_io import load_weights
         except ModuleNotFoundError as exc:
             if exc.name == "torch":
@@ -56,7 +56,7 @@ class ExpansionTests(unittest.TestCase):
             self.assertEqual(info["stats"]["duplicate"], 1)
             self.assertEqual(info["train_words"], 11992)
             from unittest.mock import patch
-            with patch("train_gpt.corpus", return_value=[[258, 5, 258]]):
+            with patch("core.train_gpt.corpus", return_value=[[258, 5, 258]]):
                 result = run(p.parent / "trial", epochs=1, threads=1, expansion=out)
             self.assertEqual(result["train_rows"], 2)
             _, tok = load_weights(p.parent / "trial/best.pt")

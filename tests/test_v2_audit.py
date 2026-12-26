@@ -3,8 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from audit_v2 import audit
-from prepare_expansion import prepare
+from benchmarks.audit_v2 import audit
+from core.prepare_expansion import prepare
 
 
 class AuditTests(unittest.TestCase):

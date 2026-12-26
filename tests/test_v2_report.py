@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 try:
-    import report_v2
+    from benchmarks import report_v2
 except ModuleNotFoundError as exc:
     if exc.name != "torch":
         raise

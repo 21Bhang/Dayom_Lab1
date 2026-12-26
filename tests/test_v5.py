@@ -3,10 +3,10 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from v5_exposure import exposure
-from v5_scenes import extract, SCENES
-from v5_guard import audit
-from v5_review import transcript
+from benchmarks.v5_exposure import exposure
+from core.v5_scenes import extract, SCENES
+from core.v5_guard import audit
+from benchmarks.v5_review import transcript
 
 
 class SourceTests(unittest.TestCase):

@@ -13,11 +13,11 @@ pilot from Nuer Chat. Stop the server with Ctrl+C. See the
 
 ## Plan the visit
 
-- Read the [facilitator run sheet](pilot/FACILITATOR.md) before enrollment.
-- Share the [participant card](pilot/PARTICIPANT.md) with each reader.
+- Read the [facilitator run sheet](pilot/GUIDE.md) before enrollment.
+- Share the [participant card](pilot/GUIDE.md#speaker-card) with each reader.
 - Use P01 through P05 once each. Code entry resumes the first unrecorded
   task. One station supports one active visit at a time.
-- Use [the analysis plan](pilot/ANALYSIS.md) after collection.
+- Use [the analysis plan](pilot/GUIDE.md#pilot-analysis-plan) after collection.
 
 ## On the operator's computer
 

@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from course_import import read_course, export_course
+from core.course_import import read_course, export_course
 
 ROOT = Path(__file__).resolve().parents[1] / "data/nus"
 CSV = ROOT / "raw/english_to_nuer.csv"

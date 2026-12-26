@@ -10,10 +10,10 @@ except ModuleNotFoundError as exc:
         raise
     raise unittest.SkipTest("Install requirements-gpt.txt for training tests") from exc
 
-from train_data import batches, corpus
-from train_metrics import bigram_loss
-from train_state import rate
-import train_gpt
+from core.train_data import batches, corpus
+from core.train_metrics import bigram_loss
+from core.train_state import rate
+from core import train_gpt
 
 
 class TrainingTests(unittest.TestCase):

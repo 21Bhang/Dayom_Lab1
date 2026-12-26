@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as apiTests from "../nuer_app/web/api.js";
+import * as composerTests from "../nuer_app/web/composer.js";
+import * as exportTests from "../nuer_app/web/export.js";
+import * as preferencesTests from "../nuer_app/web/preferences.js";
+import * as renderTests from "../nuer_app/web/render.js";
+import * as stateTests from "../nuer_app/web/state.js";
+
+// api
+test("Discover models locally",async()=>{ assert.equal(apiTests.catalog(),"/api/v1/models"); });
+test("Resolve chat path",async()=>{ assert.equal(apiTests.endpoint(),"/api/v1/chat"); });
+test("Serialize Nuer messages",async()=>{ assert.equal(JSON.parse(apiTests.body("v5",["ŋ"],{})).messages[0],"ŋ"); });
+test("Limit serialized settings",async()=>{ assert.ok(!apiTests.body("v4",[],{private:"secret"}).includes("secret")); });
+test("Forward abort signal",async()=>{ const signal=new AbortController().signal;assert.equal(apiTests.options("",signal).signal,signal); });
+test("Post JSON bodies",async()=>{ assert.equal(apiTests.options("").headers["Content-Type"],"application/json"); });
+test("Read success responses",async()=>{ assert.equal(await apiTests.read({ok:true,json:()=>42}),42); });
+test("Propagate server errors",async()=>{ await assert.rejects(apiTests.read({ok:false,json:()=>({error:"retry"})}),/retry/); });
+test("Reject an empty catalog",async()=>{ assert.throws(()=>apiTests.available({models:[]})); });
+test("Reject the wrong model",async()=>{ assert.throws(()=>apiTests.validate({model:"v5",message:{content:"x"},usage:{}},"v4")); });
+
+// composer
+test("Expose Nuer open vowels",async()=>{ assert.ok(composerTests.letters.includes("ɛ") && composerTests.letters.includes("ɔ")); });
+test("Map dotted circle to combining mark",async()=>{ assert.equal(composerTests.glyph("◌̱"),"̱"); });
+test("Preserve velar nasal",async()=>{ assert.equal(composerTests.glyph("ŋ"),"ŋ"); });
+test("Treat Unicode codepoints as characters",async()=>{ assert.ok(composerTests.fits("😊".repeat(1200))); });
+test("Reject overlong messages",async()=>{ assert.ok(!composerTests.fits("a".repeat(1201))); });
+test("Compose vowel marks",async()=>{ assert.equal(composerTests.clean(" ä "),"ä"); });
+test("Keep underlined i",async()=>{ assert.equal(composerTests.clean("i̱"),"i̱"); });
+test("Submit Enter",async()=>{ assert.ok(composerTests.submits({key:"Enter"})); });
+test("Allow Shift Enter newlines",async()=>{ assert.ok(!composerTests.submits({key:"Enter",shiftKey:true})); });
+test("Protect composition key events",async()=>{ assert.ok(!composerTests.submits({key:"Enter",isComposing:true})); });
+
+// export
+test("Exclude drafts from exports",async()=>{ assert.ok(!exportTests.json({model:"v4",draft:"secret",turns:[]}).includes("secret")); });
+test("Reject HTML format",async()=>{ assert.throws(()=>exportTests.format("html")); });
+test("Include model in filename",async()=>{ assert.equal(exportTests.filename("v4","txt"),"nuer-chat-v4.txt"); });
+test("Identify human messages",async()=>{ assert.equal(exportTests.speaker("user","v4"),"You"); });
+test("Identify model replies",async()=>{ assert.equal(exportTests.speaker("assistant","v5"),"Nuer GPT v5"); });
+test("Keep Nuer text readable",async()=>{ assert.match(exportTests.plain({turns:[{text:"ŋ",reply:"ɛ"}]}),/ŋ/); });
+test("Keep JSON role order",async()=>{ assert.equal(JSON.parse(exportTests.json({turns:[{text:"a",reply:"b"}]})).messages[1].role,"assistant"); });
+test("Reject empty downloads",async()=>{ assert.throws(()=>exportTests.serialize({turns:[]},"txt")); });
+test("Use UTF-8 for plain text",async()=>{ assert.match(exportTests.mime("txt"),/utf-8/); });
+test("Use JSON content type",async()=>{ assert.match(exportTests.mime("json"),/application\/json/); });
+
+// preferences
+test("Default to greedy sampling",async()=>{ assert.equal(preferencesTests.defaults.temperature,0); });
+test("Allow exact token cap",async()=>{ assert.equal(preferencesTests.tokens("96"),96); });
+test("Reject fractions",async()=>{ assert.throws(()=>preferencesTests.tokens("3.5")); });
+test("Require positive tokens",async()=>{ assert.throws(()=>preferencesTests.tokens("0")); });
+test("Reject blank fields",async()=>{ assert.throws(()=>preferencesTests.number(" ")); });
+test("Reject high temperature",async()=>{ assert.throws(()=>preferencesTests.temperature("1.1")); });
+test("Accept bounded variation",async()=>{ assert.equal(preferencesTests.temperature("0.5"),.5); });
+test("Round trip preferences",async()=>{ const t={},l={};preferencesTests.write(t,l,preferencesTests.defaults);assert.deepEqual(preferencesTests.read(t,l),preferencesTests.defaults); });
+test("Reject foreign checkpoints",async()=>{ assert.equal(preferencesTests.valid("other"),false); });
+test("Label model choices",async()=>{ assert.equal(preferencesTests.caption("v5"),"Nuer GPT v5"); });
+
+// render
+test("Identify v4 replies",async()=>{ assert.equal(renderTests.label("v4"),"Nuer GPT v4"); });
+test("Identify v5 replies",async()=>{ assert.equal(renderTests.label("v5"),"Nuer GPT v5"); });
+test("Annotate capped replies",async()=>{ assert.match(renderTests.size({tokens:3,reason:"length"}),/limit/); });
+test("Hide limit for EOS",async()=>{ assert.doesNotMatch(renderTests.size({reason:"stop"}),/limit/); });
+test("Mention omitted turns",async()=>{ assert.match(renderTests.details({tokens:1,dropped:4}),/4 older/); });
+test("Hide omissions for short history",async()=>{ assert.doesNotMatch(renderTests.details({tokens:2,dropped:0}),/older/); });
+test("Keep markup inert",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(renderTests.node("div","<b>").textContent,"<b>"); });
+test("Use non-submit controls",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(renderTests.button("copy",()=>{}).type,"button"); });
+test("Preserve line breaks",async()=>{ globalThis.document={createElement:()=>({})};assert.equal(renderTests.node("div","a\nb").textContent,"a\nb"); });
+test("Label selected navigation",async()=>{ globalThis.document={createElement:()=>({setAttribute(k,v){this[k]=v}})};assert.equal(renderTests.link("a",true,()=>{})["aria-current"],"true"); });
+
+// state
+test("Start with baseline model",async()=>{ assert.equal(stateTests.fresh().model,"v4"); });
+test("Preserve explicit selection",async()=>{ assert.equal(stateTests.fresh("v5").model,"v5"); });
+test("Isolate turn arrays",async()=>{ assert.notEqual(stateTests.fresh().turns,stateTests.fresh().turns); });
+test("Name an empty chat",async()=>{ assert.equal(stateTests.title(stateTests.fresh()),"New chat"); });
+test("Pair role messages",async()=>{ assert.deepEqual(stateTests.history({turns:[{text:"x",reply:"y"}]}).map(x=>x.role),["user","assistant"]); });
+test("Cap browser history",async()=>{ assert.equal(stateTests.messages({turns:Array(22).fill({})},"x").length,31); });
+test("Count dropped pairs",async()=>{ assert.equal(stateTests.omitted({turns:Array(18)}),6); });
+test("Block empty replies",async()=>{ assert.throws(()=>stateTests.append(stateTests.fresh(),"x",{message:{content:" "}}),/Empty/); });
+test("Restore editable prompt",async()=>{ const c={turns:[{text:"x"}]};stateTests.undo(c);assert.equal(c.draft,"x"); });
+test("Deduplicate recent chats",async()=>{ const c=stateTests.fresh();assert.equal(stateTests.recent([c],c).length,1); });

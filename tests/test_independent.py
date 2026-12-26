@@ -1,8 +1,8 @@
 import unittest
 
 try:
-    from benchmark_metrics import flags, summarize
-    from benchmark_screen import read_cases, CASES, digest
+    from benchmarks.benchmark_metrics import flags, summarize
+    from benchmarks.benchmark_screen import read_cases, CASES, digest
 except ModuleNotFoundError as exc:
     if exc.name != "torch":
         raise

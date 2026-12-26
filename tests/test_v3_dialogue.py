@@ -1,10 +1,10 @@
 import unittest
 
 try:
-    from dialogue_screen import cases, screen
-    from dialogue_run import converse
-    from dialogue_metrics import summarize
-    from dialogue_ratings import reconcile, DIMENSIONS
+    from benchmarks.dialogue_screen import cases, screen
+    from benchmarks.dialogue_run import converse
+    from benchmarks.dialogue_metrics import summarize
+    from benchmarks.dialogue_ratings import reconcile, DIMENSIONS
 except ModuleNotFoundError as exc:
     if exc.name != "torch":
         raise

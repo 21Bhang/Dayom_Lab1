@@ -2,8 +2,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from completion_checks import check
-from review_nuer import unique, cell
+from benchmarks.completion_checks import check
+from benchmarks.review_nuer import unique, cell
 
 
 class QualityTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class QualityTests(unittest.TestCase):
 
     def test_digest_guard(self):
         try:
-            from heldout_data import checked
+            from benchmarks.heldout_data import checked
         except ModuleNotFoundError as e:
             if e.name == "torch":
                 self.skipTest("Install requirements-gpt.txt")
@@ -46,7 +46,7 @@ class QualityTests(unittest.TestCase):
             import torch
         except ModuleNotFoundError:
             self.skipTest("Install requirements-gpt.txt")
-        from heldout_scores import score
+        from benchmarks.heldout_scores import score
 
         class EndOnly(torch.nn.Module):
             def forward(self, ids):
