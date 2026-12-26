@@ -1,0 +1,4 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as m from "../nuer_app/web/render.js";
+test("Identify v4 replies",async()=>{ assert.equal(m.label("v4"),"Nuer GPT v4"); });
