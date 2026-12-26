@@ -41,3 +41,6 @@ class Tests(unittest.TestCase):
         d=dict(DATA)
         fake().complete(d)
         self.assertEqual(d,DATA)
+
+    def test_pass_explicit_reply_length(self):
+        self.assertEqual(fake().prepare(dict(DATA,max_tokens=12))[2][-2],12)
