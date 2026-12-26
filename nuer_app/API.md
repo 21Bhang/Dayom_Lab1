@@ -8,3 +8,16 @@ GET /health reports ready and name. The server binds after both
 checkpoints load. A connection failure may mean startup is incomplete.
 GET /models lists model IDs, token context sizes, parameter counts and
 experimental flags. The supported identifiers are v4 and v5.
+## Generate a reply
+
+POST /chat accepts UTF-8 JSON. Example using the Python standard library
+
+    import json
+    from urllib.request import Request, urlopen
+
+    body = {"model": "v5", "messages": [{"role": "user", "content": "Malɛ!"}]}
+    req = Request("http://127.0.0.1:8787/api/v1/chat",
+                  data=json.dumps(body).encode(), headers={"Content-Type":"application/json"})
+    with urlopen(req, timeout=60) as response:
+        result = json.load(response)
+    print(result["message"]["content"])
