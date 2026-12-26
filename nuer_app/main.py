@@ -24,3 +24,11 @@ def arguments(args=None):
 def start():
     torch.set_num_threads(2)
     return Service(load_all())
+def main():
+    args = arguments()
+    with server(start(), args.port) as app:
+        print("Open http://"+app.host, flush=True)
+        try:
+            app.serve_forever()
+        except KeyboardInterrupt:
+            pass
