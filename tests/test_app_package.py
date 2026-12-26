@@ -17,3 +17,5 @@ class DistributionTests(unittest.TestCase):
             self.assertTrue(source(name).is_file())
     def test_databases(self):
         self.assertFalse(any("sqlite" in n for n in CORE+BACK+WEB+SUPPORT+GUIDES))
+    def test_no_transcripts(self):
+        self.assertFalse(any(n.endswith(".jsonl") for n in CORE+BACK+WEB+SUPPORT+GUIDES))
