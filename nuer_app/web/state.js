@@ -20,3 +20,4 @@ export function undo(chat) {
   if (chat.turns.length) chat.draft=chat.turns.pop().text;
 }
 export const recent = (list,chat) => [chat,...list.filter(x=>x!==chat)];
+export const visible = list => list.filter(c=>c.turns.length>0);
