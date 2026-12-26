@@ -1,4 +1,5 @@
 """Read only designated Nuer fields from local UTF-8 exports."""
+
 import csv
 import json
 from pathlib import Path
