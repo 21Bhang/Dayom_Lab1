@@ -14,3 +14,5 @@ class Service:
         self.models = models
         self.generate = generate
         self.lock = Lock()
+    def catalog(self):
+        return [describe(name, pair[0]) for name, pair in self.models.items()]
