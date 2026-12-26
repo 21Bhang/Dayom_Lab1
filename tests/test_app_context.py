@@ -1,0 +1,9 @@
+from nuer_app.context import *
+class Tok:
+    def encode(self, text): return list(range(len(text)))
+import unittest
+
+
+class Tests(unittest.TestCase):
+    def test_subtract_completion_reserve(self):
+        self.assertEqual(budget(256,48),208)
