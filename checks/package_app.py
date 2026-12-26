@@ -21,3 +21,5 @@ def build(out):
             z.write(path,name)
         if z.testzip() is not None:
             raise ValueError("Archive failed verification")
+if __name__=="__main__":
+    build(ROOT/"runs/Dayom_Nuer_App.zip")
