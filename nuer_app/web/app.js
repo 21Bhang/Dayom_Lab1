@@ -8,3 +8,11 @@ const el=id=>document.getElementById(id);
 const field=el("text"), picker=el("model");
 let prefs=settings.defaults, active=state.fresh(), chats=[], controller=null, ready=false;
 const status=text=>{ el("status").textContent=text; };
+function lock() {
+  const busy=!!controller;
+  for (const control of document.querySelectorAll("main button,aside button,main select,textarea"))
+    control.disabled=busy || !ready;
+  el("stop").disabled=false;
+  el("stop").hidden=!busy;
+  el("send").hidden=busy;
+}
