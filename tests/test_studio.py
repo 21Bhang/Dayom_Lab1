@@ -1,0 +1,82 @@
+import http.client
+import json
+from pathlib import Path
+import tempfile
+import threading
+import unittest
+
+from studio_chat import Chats
+from studio_feedback import submit, export, FIELDS
+from studio_server import server
+
+
+def respond(version, turns):
+    return version + " " + turns[-1], False
+
+
+class ReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.chats = Chats(respond)
+        self.first = self.chats.send("blind", "Malɛ!")
+        self.uid = self.first["id"]
+        self.data = dict(id=self.uid, consent=True, choice="B", correction="Ɣän",
+                         ratings=[dict.fromkeys(FIELDS, 4), dict.fromkeys(FIELDS, 3)])
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.db = Path(temp.name)/"reviews.sqlite3"
+
+    def test_separate_histories(self):
+        second = self.chats.send("blind", "ɛŋu?", self.uid)
+        self.assertEqual(set(second), {"id", "outputs"})
+        item = self.chats.get(second["id"])
+        self.assertEqual(sorted(item["order"]), ["v4", "v5"])
+        for version, h in zip(item["order"], item["histories"]):
+            self.assertEqual(h, ["Malɛ!", version+" Malɛ!", "ɛŋu?", version+" ɛŋu?"])
+
+    def test_mode_change(self):
+        with self.assertRaises(ValueError):
+            self.chats.send("v4", "x", self.uid)
+
+    def test_expired(self):
+        self.chats.items.clear()
+        with self.assertRaises(ValueError):
+            submit(self.chats, self.data, self.db)
+
+    def test_opt_in(self):
+        for update in (dict(consent=1), dict(choice="v5"), dict(ratings=[]),
+                       dict(ratings=[dict.fromkeys(FIELDS, 6)]*2)):
+            with self.assertRaises(ValueError):
+                submit(self.chats, {**self.data, **update}, self.db)
+        self.assertFalse(self.db.exists())
+
+    def test_export(self):
+        submit(self.chats, self.data, self.db)
+        with self.assertRaises(ValueError):
+            submit(self.chats, self.data, self.db)
+        dest = self.db.with_suffix(".jsonl")
+        export(dest, self.db)
+        row = json.loads(dest.read_bytes())
+        self.assertEqual(row["correction"], "Ɣän")
+        self.assertEqual(row["order"], self.chats.get(self.uid)["order"])
+        with self.assertRaises(FileExistsError):
+            export(dest, self.db)
+
+    def test_single(self):
+        item = self.chats.send("v5", "ŋ")
+        submit(self.chats, dict(self.data, id=item["id"], ratings=self.data["ratings"][:1]), self.db)
+        self.assertTrue(self.db.exists())
+
+    def test_origin_and_file_boundary(self):
+        with server(respond, 0) as app:
+            threading.Thread(target=app.serve_forever, daemon=True).start()
+            try:
+                for method, path, status in [("GET", "/", 200), ("GET", "/runs/v4/best.pt", 404),
+                                             ("GET", "/../studio_server.py", 404), ("POST", "/clear", 403)]:
+                    conn = http.client.HTTPConnection(app.host, timeout=3)
+                    conn.request(method, path, headers={"Origin":"https://example.com", "Content-Type":"application/json"})
+                    result = conn.getresponse()
+                    result.read()
+                    conn.close()
+                    self.assertEqual(result.status, status)
+            finally:
+                app.shutdown()
