@@ -19,3 +19,9 @@ nav{overflow:auto;flex:1}
 nav button{display:block;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav [aria-current=true]{background:#d9e9e0}
 small{color:var(--mute);font-size:12px;display:block;text-align:center}
+main{flex:1;min-width:0}
+header{padding:14px 26px;border-bottom:1px solid var(--line)}
+#model{font-size:17px;font-weight:650}
+#online{margin-left:auto;font-size:13px;color:var(--green)}
+#settings{border:1px solid var(--line)}
+#close,#menu{display:none}
