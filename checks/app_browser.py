@@ -15,3 +15,7 @@ def check():
         page.get_by_text("● Local",exact=True).wait_for()
         if os.getenv("PREVIEW"):
             page.screenshot(path=os.environ["PREVIEW"])
+        page.click(".cards button")
+        page.click("#send")
+        page.wait_for_selector("article:not(.user)")
+        assert page.inner_text("article b")=="Nuer GPT v4"
