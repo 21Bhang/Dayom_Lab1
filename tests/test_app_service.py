@@ -24,3 +24,6 @@ class Tests(unittest.TestCase):
 
     def test_report_the_selected_checkpoint(self):
         self.assertEqual(fake().complete(DATA)["model"],"v4")
+
+    def test_preserve_finish_reason(self):
+        self.assertEqual(fake().complete(DATA)["finish_reason"],"stop")
