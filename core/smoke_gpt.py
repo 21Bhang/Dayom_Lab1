@@ -1,4 +1,5 @@
 """Verify the default model by fitting a fixed training batch on CPU."""
+
 from itertools import islice
 import json
 from pathlib import Path
