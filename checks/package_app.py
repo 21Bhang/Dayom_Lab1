@@ -2,3 +2,4 @@ from pathlib import Path
 from zipfile import ZipFile
 from nuer_app.config import ROOT
 from nuer_app.weights import verify
+CORE = ["model.py","gpt_io.py","nuer_bpe.py","sft_format.py","studio_chat.py","chat_sft.py"]
