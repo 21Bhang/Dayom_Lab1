@@ -35,3 +35,8 @@ def check():
         page.click("#send")
         page.wait_for_selector("article:not(.user)")
         assert page.inner_text("article b")=="Nuer GPT v5"
+        page.set_viewport_size({"width":375,"height":740})
+        page.click("#menu")
+        page.locator("#recent button").last.click()
+        assert page.locator("article").count()==4
+        assert page.evaluate("document.body.scrollWidth<=innerWidth")
