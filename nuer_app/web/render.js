@@ -10,3 +10,4 @@ export function button(label,action) {
   return b;
 }
 export const label = model => "Nuer GPT "+model;
+export const size = t => t.tokens+" tokens"+(t.reason==="length"?" · Reply limit reached":"");
