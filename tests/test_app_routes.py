@@ -12,3 +12,8 @@ class Tests(unittest.TestCase):
 
     def test_show_installed_service_readiness(self):
         self.assertTrue(health(Mock(models={"v4":1}))["ready"])
+
+    def test_check_catalog_envelope(self):
+        m=Mock()
+        m.catalog.return_value=[]
+        self.assertEqual(catalog(m),{"models":[]})
