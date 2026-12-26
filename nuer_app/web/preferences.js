@@ -8,3 +8,8 @@ export function temperature(value) {
   if (!(n>=0 && n<=1)) throw Error("Choose a temperature from 0 to 1.");
   return n;
 }
+export function tokens(value) {
+  const n=number(value);
+  if (!Number.isInteger(n) || n<1 || n>96) throw Error("Choose 1–96 tokens.");
+  return n;
+}
