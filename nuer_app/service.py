@@ -16,3 +16,11 @@ class Service:
         self.lock = Lock()
     def catalog(self):
         return [describe(name, pair[0]) for name, pair in self.models.items()]
+    def prepare(self, data):
+        name, limit, temp = options.parse(data)
+        turns = messages.parse(data.get("messages"))
+        if name not in self.models:
+            raise ValueError("Unavailable model")
+        model, tok = self.models[name]
+        ids, meta = context.pack(tok, turns, model.cfg.context, limit)
+        return name, meta, (model, tok, ids, limit, temp)
