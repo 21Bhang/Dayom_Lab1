@@ -22,3 +22,6 @@ class Tests(unittest.TestCase):
 
     def test_trim_whole_turns(self):
         self.assertEqual(list(candidates(["a","b","c"]))[-1],(2,["c"]))
+
+    def test_keep_short_prompts_intact(self):
+        self.assertEqual(fit(Tok(),["a"],8)[1],0)
