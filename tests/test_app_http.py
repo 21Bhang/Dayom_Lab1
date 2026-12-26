@@ -18,3 +18,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_null_origins(self):
         self.assertFalse(allowed(H,{"Host":H,"Origin":"null"}))
+
+    def test_require_content_length(self):
+        self.assertRaises(ValueError,size,{})
