@@ -17,3 +17,6 @@ class Tests(unittest.TestCase):
 
     def test_block_embedded_null_characters(self):
         self.assertRaises(ValueError,content,"a\0b")
+
+    def test_reject_extra_role_attributes(self):
+        self.assertRaises(ValueError,message,dict(role="user",content="a",id=4))
