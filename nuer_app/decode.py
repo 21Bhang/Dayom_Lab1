@@ -14,3 +14,6 @@ def suffix(output, length):
     return output[0, length:].tolist()
 def finish(tokens):
     return "stop" if tokens and tokens[-1] == SPECIAL["end"] else "length"
+def text(tok, tokens):
+    value = decode_generated(tok, tokens)
+    return (value.rstrip("�") if finish(tokens) == "length" else value).strip()
