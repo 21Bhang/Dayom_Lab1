@@ -1,4 +1,5 @@
 """Small, dependency-free, lossless byte BPE for Thok Naath."""
+
 from collections import Counter
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def replace_pair(seq, pair, new):
     out = []
     i = 0
     while i < len(seq):
-        if seq[i:i+2] == pair:
+        if seq[i : i + 2] == pair:
             out.append(new)
             i += 2
         else:
@@ -67,7 +68,9 @@ class Tokenizer:
         output = []
         for seq in pieces(text):
             while len(seq) > 1:
-                choices = ((self.ranks[p], p) for p in zip(seq, seq[1:]) if p in self.ranks)
+                choices = (
+                    (self.ranks[p], p) for p in zip(seq, seq[1:]) if p in self.ranks
+                )
                 best = min(choices, default=None)
                 if best is None:
                     break
@@ -76,4 +79,6 @@ class Tokenizer:
         return output
 
     def decode(self, ids):
-        return b"".join(self.vocab[i] for i in ids if i not in SPECIAL.values()).decode("utf-8")
+        return b"".join(self.vocab[i] for i in ids if i not in SPECIAL.values()).decode(
+            "utf-8"
+        )
