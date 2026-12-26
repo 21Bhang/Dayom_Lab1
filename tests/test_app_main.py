@@ -18,3 +18,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_select_default_port(self):
         self.assertEqual(arguments([]).port,8787)
+
+    def test_accept_custom_port(self):
+        self.assertEqual(arguments(["--port","9090"]).port,9090)
