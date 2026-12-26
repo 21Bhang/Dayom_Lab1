@@ -28,3 +28,6 @@ class Tests(unittest.TestCase):
 
     def test_recognize_exhausted_limit(self):
         self.assertEqual(finish([20]),"length")
+
+    def test_decode_nuer_letter(self):
+        self.assertEqual(text(Tok(),[20]),"ŋ")
