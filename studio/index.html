@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayom Lab · Nuer Chat</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/review.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><path d="M6 32 25 8l18 24-18 24z"/><path d="M21 32 39 8l19 24-19 24z"/></g></symbol>
+<symbol id="bubble" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.6-5A9 9 0 1 1 21 11Z"/><path d="M8 11h8m-8 4h5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+</svg>
+<aside id="panel">
+<div class="brand"><svg><use href="#mark"/></svg> Dayom Lab<button id="closeSide" aria-label="Close menu">×</button></div>
+<button id="new"><span>＋</span> New chat</button>
+<h3>This session</h3><nav id="recent"></nav>
+<button id="clear">Clear session</button>
+<footer><b>Thok Naath</b><small>Nuer language research</small></footer>
+</aside>
+<main>
+<header><button id="menu" aria-label="Open menu">☰</button><strong>Nuer GPT</strong>
+<select id="mode" aria-label="Chat mode"><option value="blind">Blind comparison</option><option value="v4">Nuer GPT v4</option><option value="v5">Nuer GPT v5</option></select>
+<span class="local">Local</span></header>
+<div id="scroll">
+<section id="intro">
+<svg class="hero"><use href="#mark"/></svg>
+<h1>Malɛ!</h1>
+<p id="guide"></p>
+<div id="ideas">
+<button data-text="Malɛ! Ji̱n puɔl?"><svg><use href="#bubble"/></svg><b>Greetings</b>Malɛ! Ji̱n puɔl?</button>
+<button data-text="Kä guur?"><span>⌂</span><b>Family</b>Kä guur?</button>
+<button data-text="Ɣän cieŋ kä Juba."><span>◎</span><b>Location</b>Ɣän cieŋ kä Juba.</button>
+</div>
+</section>
+<section id="messages" aria-live="polite"></section>
+</div>
+<div class="dock">
+<div id="status" role="status"></div>
+<form id="composer">
+<textarea id="prompt" maxlength="800" rows="2" placeholder="Write a message in Nuer…" aria-label="Nuer message"></textarea>
+<div class="tools"><div id="letters"></div><button id="send" aria-label="Send message"><svg><use href="#arrow"/></svg></button></div>
+</form>
+<small>Experimental replies may be wrong. Avoid personal details.</small>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+<form id="feedback">
+<button type="button" id="dismiss" aria-label="Close review">×</button>
+<h2 id="heading">Review replies</h2>
+<p>Rate each reply in context. 1 = poor, 5 = excellent.</p>
+<div id="scores"></div>
+<label>Suggested Nuer reply<textarea name="correction" maxlength="1000" placeholder="Optional correction"></textarea></label>
+<label>Dialect or variety<input name="dialect" maxlength="120" placeholder="Optional"></label>
+<label>Notes<textarea name="notes" maxlength="1000" placeholder="What sounded natural or incorrect?"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" required>I agree to save this chat through this turn and my feedback on this device for language evaluation.</label>
+<div id="problem" role="alert"></div><button id="save">Save feedback</button>
+</form>
+</dialog>
+</body></html>
