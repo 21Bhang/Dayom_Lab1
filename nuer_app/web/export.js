@@ -14,3 +14,4 @@ export function serialize(chat,id) {
   if (!chat.turns.length) throw Error("Send a message before exporting.");
   return format(id)==="txt"?plain(chat):json(chat);
 }
+export const mime = id => (format(id)==="txt"?"text/plain":"application/json")+";charset=utf-8";
