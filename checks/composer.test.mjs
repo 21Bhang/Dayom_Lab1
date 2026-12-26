@@ -9,3 +9,4 @@ test("Reject overlong messages",async()=>{ assert.ok(!m.fits("a".repeat(1201)));
 test("Compose vowel marks",async()=>{ assert.equal(m.clean(" ä "),"ä"); });
 test("Keep underlined i",async()=>{ assert.equal(m.clean("i̱"),"i̱"); });
 test("Submit Enter",async()=>{ assert.ok(m.submits({key:"Enter"})); });
+test("Allow Shift Enter newlines",async()=>{ assert.ok(!m.submits({key:"Enter",shiftKey:true})); });
