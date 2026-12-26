@@ -15,3 +15,5 @@ class DistributionTests(unittest.TestCase):
     def test_present(self):
         for name in CORE+WEB+BACK+SUPPORT:
             self.assertTrue(source(name).is_file())
+    def test_databases(self):
+        self.assertFalse(any("sqlite" in n for n in CORE+BACK+WEB+SUPPORT+GUIDES))
