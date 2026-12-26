@@ -15,3 +15,6 @@ class Tests(unittest.TestCase):
 
     def test_deny_unrelated_origin(self):
         self.assertFalse(allowed(H,{"Host":H,"Origin":"https://example.org"}))
+
+    def test_reject_null_origins(self):
+        self.assertFalse(allowed(H,{"Host":H,"Origin":"null"}))
