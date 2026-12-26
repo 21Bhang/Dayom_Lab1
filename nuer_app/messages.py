@@ -13,3 +13,9 @@ def bounded(text):
     if not 1 <= len(text) <= MAX_TEXT:
         raise ValueError("Use 1–1200 characters per turn.")
     return text
+def content(value):
+    text = bounded(canonical(value))
+    text.encode("utf8")
+    if any(ord(c) < 32 and c not in "\t\r\n" for c in text):
+        raise ValueError("Unsupported control character")
+    return text
