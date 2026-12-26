@@ -1,4 +1,5 @@
 """Versioned, counterbalanced local pilot."""
+
 import json
 import random
 from pathlib import Path
