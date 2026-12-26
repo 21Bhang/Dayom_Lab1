@@ -17,3 +17,6 @@ class Tests(unittest.TestCase):
         m=Mock()
         m.catalog.return_value=[]
         self.assertEqual(catalog(m),{"models":[]})
+
+    def test_return_catalog_status(self):
+        self.assertEqual(get(Mock(),CATALOG)[0],200)
