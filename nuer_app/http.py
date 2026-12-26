@@ -9,3 +9,6 @@ def size(headers):
     if not 0 < length <= MAX_BYTES or headers.get("Transfer-Encoding"):
         raise ValueError("Invalid request size")
     return length
+def allowed(host, headers):
+    return (headers.get("Host") == host and
+            headers.get("Origin", "http://"+host) == "http://"+host)
