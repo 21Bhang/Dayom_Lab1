@@ -21,3 +21,4 @@ export function write(temp,limit,prefs) {
   limit.value=String(prefs.max_tokens);
 }
 export const caption = id => "Nuer GPT "+id;
+export const valid = id => ["v4","v5"].includes(id);
