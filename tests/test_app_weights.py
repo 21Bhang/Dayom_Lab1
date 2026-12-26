@@ -20,3 +20,7 @@ class Tests(unittest.TestCase):
 
     def test_prevent_traversal(self):
         self.assertRaises(ValueError,location,"../../x")
+
+    def test_reject_absent_weights(self):
+        with TemporaryDirectory() as d:
+            self.assertRaises(FileNotFoundError,verify,"v5",Path(d))
