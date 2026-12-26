@@ -32,3 +32,8 @@ class Tests(unittest.TestCase):
 
     def test_structure_api_errors(self):
         self.assertEqual(error("x"),{"error":"x"})
+
+    def test_forward_request_exactly_once(self):
+        m=Mock()
+        post(m,CHAT,{"a":2})
+        m.complete.assert_called_once_with({"a":2})
