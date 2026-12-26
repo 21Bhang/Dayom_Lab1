@@ -19,3 +19,12 @@ def check():
         page.click("#send")
         page.wait_for_selector("article:not(.user)")
         assert page.inner_text("article b")=="Nuer GPT v4"
+        page.fill("#text","Kä guur?")
+        page.press("#text","Enter")
+        page.locator("article").nth(3).wait_for()
+        page.click("#settings")
+        page.select_option("#format","json")
+        with page.expect_download() as download:
+            page.click("#download")
+        assert len(json.loads(download.value.path().read_bytes())["messages"])==4
+        page.get_by_text("Done",exact=True).click()
