@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Process JSONL text locally into the Dayom Lab common schema."""
+
 from __future__ import annotations
 
 import argparse
@@ -23,9 +24,13 @@ def load_jsonl(path: Path):
             try:
                 row = json.loads(line)
             except json.JSONDecodeError as exc:
-                raise ValueError(f"{path}:{line_number}: invalid JSON: {exc.msg}") from exc
+                raise ValueError(
+                    f"{path}:{line_number}: invalid JSON: {exc.msg}"
+                ) from exc
             if not isinstance(row, dict):
-                raise ValueError(f"{path}:{line_number}: each JSONL row must be an object")
+                raise ValueError(
+                    f"{path}:{line_number}: each JSONL row must be an object"
+                )
             yield row
 
 
@@ -41,7 +46,11 @@ def same_file(path_a: Path, path_b: Path) -> bool:
 
 def read_config(path: Path, requested_language: str) -> dict[str, Any]:
     if not path.exists():
-        return {"language_code": requested_language, "filter_terms": [], "filter_mode": "mask"}
+        return {
+            "language_code": requested_language,
+            "filter_terms": [],
+            "filter_mode": "mask",
+        }
     try:
         config = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -50,7 +59,9 @@ def read_config(path: Path, requested_language: str) -> dict[str, Any]:
         raise ValueError(f"config {path} must contain a JSON object")
     configured_language = config.get("language_code", requested_language)
     if configured_language != requested_language:
-        raise ValueError(f"config language_code {configured_language!r} does not match --lang {requested_language!r}")
+        raise ValueError(
+            f"config language_code {configured_language!r} does not match --lang {requested_language!r}"
+        )
     terms = config.get("filter_terms", [])
     if not isinstance(terms, list) or not all(isinstance(term, str) for term in terms):
         raise ValueError("config field filter_terms must be an array of strings")
@@ -60,15 +71,37 @@ def read_config(path: Path, requested_language: str) -> dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Normalize and filter local text JSONL data.")
-    parser.add_argument("--lang", required=True, help="ISO 639-3 language code, e.g. nus")
-    parser.add_argument("--input", required=True, type=Path, help="Input JSONL file with text or raw_text")
+    parser = argparse.ArgumentParser(
+        description="Normalize and filter local text JSONL data."
+    )
+    parser.add_argument(
+        "--lang", required=True, help="ISO 639-3 language code, e.g. nus"
+    )
+    parser.add_argument(
+        "--input",
+        required=True,
+        type=Path,
+        help="Input JSONL file with text or raw_text",
+    )
     parser.add_argument("--output", required=True, type=Path, help="Output JSONL file")
-    parser.add_argument("--config", type=Path, help="Language JSON config (defaults to configs/<lang>.json)")
-    parser.add_argument("--filter-mode", choices=("mask", "exclude", "keep"), help="Override configured filter mode")
-    parser.add_argument("--keep-emoji", action="store_true", help="Do not remove Unicode emoji symbols")
-    parser.add_argument("--analyze-sentiment", action="store_true",
-                        help="Use the configured lexicon; no labels are produced if it is empty")
+    parser.add_argument(
+        "--config",
+        type=Path,
+        help="Language JSON config (defaults to configs/<lang>.json)",
+    )
+    parser.add_argument(
+        "--filter-mode",
+        choices=("mask", "exclude", "keep"),
+        help="Override configured filter mode",
+    )
+    parser.add_argument(
+        "--keep-emoji", action="store_true", help="Do not remove Unicode emoji symbols"
+    )
+    parser.add_argument(
+        "--analyze-sentiment",
+        action="store_true",
+        help="Use the configured lexicon; no labels are produced if it is empty",
+    )
     args = parser.parse_args()
 
     if same_file(args.input, args.output):
@@ -102,17 +135,29 @@ def main() -> int:
     try:
         # Write beside the destination, then atomically replace it only after all
         # input rows have been read successfully. Existing output survives errors.
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="\n",
-                                         dir=args.output.parent, prefix=f".{args.output.name}.",
-                                         suffix=".tmp", delete=False) as out:
+        with tempfile.NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            newline="\n",
+            dir=args.output.parent,
+            prefix=f".{args.output.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as out:
             temporary_path = Path(out.name)
             for raw in load_jsonl(args.input):
-                record = make_record(raw, language_code=args.lang,
-                                     source=str(raw.get("source", "local_file")),
-                                     filter_terms=terms, filter_mode=mode,
-                                     remove_emoji=not args.keep_emoji)
+                record = make_record(
+                    raw,
+                    language_code=args.lang,
+                    source=str(raw.get("source", "local_file")),
+                    filter_terms=terms,
+                    filter_mode=mode,
+                    remove_emoji=not args.keep_emoji,
+                )
                 if sentiment_provider is not None:
-                    predictions = analyze_sentiment(record["cleaned_text"], args.lang, sentiment_provider)
+                    predictions = analyze_sentiment(
+                        record["cleaned_text"], args.lang, sentiment_provider
+                    )
                     for key, value in predictions.items():
                         if record["annotations"].get(key) is None:
                             record["annotations"][key] = value
