@@ -13,3 +13,6 @@ class Tests(unittest.TestCase):
 
     def test_use_integer_token_type(self):
         self.assertEqual(tensor([1]).dtype,torch.long)
+
+    def test_treat_tiny_temperatures_as_greedy(self):
+        self.assertEqual(scale(1e-10),0)
