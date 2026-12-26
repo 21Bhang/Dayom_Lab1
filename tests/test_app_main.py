@@ -33,3 +33,6 @@ class Tests(unittest.TestCase):
 
     def test_deny_traversal(self):
         self.assertEqual(fetch("/../README.md").status,404)
+
+    def test_deny_hidden_files(self):
+        self.assertEqual(fetch("/.git/config").status,404)
