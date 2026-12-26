@@ -1,4 +1,5 @@
 """Private operator commands. Stop the browser server before withdrawal."""
+
 import argparse
 import json
 from pathlib import Path
@@ -23,7 +24,7 @@ def main():
     else:
         with args.file.open("x", encoding="utf8") as stream:
             for row in records():
-                stream.write(json.dumps(row, ensure_ascii=False)+"\n")
+                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
