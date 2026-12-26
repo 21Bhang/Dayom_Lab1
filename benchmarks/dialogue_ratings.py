@@ -1,4 +1,5 @@
 """Flag missing or divergent judgments without inventing linguistic scores."""
+
 import argparse
 from collections import Counter
 import csv
@@ -26,18 +27,27 @@ def reconcile(a, b, groups):
         if any(r["valid"].strip().lower() == "no" for r in pair):
             invalid.append(uid)
             continue
-        if any(r["valid"].strip().lower() != "yes" or
-               any(r[d].strip() not in {"1", "2", "3", "4", "5"} for d in DIMENSIONS)
-               for r in pair):
+        if any(
+            r["valid"].strip().lower() != "yes"
+            or any(r[d].strip() not in {"1", "2", "3", "4", "5"} for d in DIMENSIONS)
+            for r in pair
+        ):
             pending.append(uid)
             continue
-        if any(abs(int(a[uid][d])-int(b[uid][d])) >= 2 for d in DIMENSIONS):
+        if any(abs(int(a[uid][d]) - int(b[uid][d])) >= 2 for d in DIMENSIONS):
             disputed.append(uid)
             continue
-        if all(int(a[uid][d])+int(b[uid][d]) >= 8 for d in ("meaning", "naturalness")):
+        if all(
+            int(a[uid][d]) + int(b[uid][d]) >= 8 for d in ("meaning", "naturalness")
+        ):
             passed[group] += 1
-    return dict(pending=pending, disputed=disputed, invalid=invalid,
-                provisional_passes=dict(passed), complete=not (pending or disputed or invalid))
+    return dict(
+        pending=pending,
+        disputed=disputed,
+        invalid=invalid,
+        provisional_passes=dict(passed),
+        complete=not (pending or disputed or invalid),
+    )
 
 
 if __name__ == "__main__":
