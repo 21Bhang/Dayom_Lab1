@@ -28,3 +28,10 @@ export function answer(t,model,status) {
     button("Copy",()=>copy(t.reply,status)));
   return card;
 }
+export function cards(chat,status,edit) {
+  return chat.turns.flatMap((t,i)=>{
+    const reply=answer(t,chat.model,status);
+    if (i===chat.turns.length-1) reply.append(button("Edit last prompt",edit));
+    return [user(t.text),reply];
+  });
+}
