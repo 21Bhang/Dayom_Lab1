@@ -10,3 +10,6 @@ class Tests(unittest.TestCase):
 
     def test_keep_batch_dimension(self):
         self.assertEqual(tuple(tensor([2,3]).shape),(1,2))
+
+    def test_use_integer_token_type(self):
+        self.assertEqual(tensor([1]).dtype,torch.long)
