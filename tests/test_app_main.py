@@ -36,3 +36,6 @@ class Tests(unittest.TestCase):
 
     def test_deny_hidden_files(self):
         self.assertEqual(fetch("/.git/config").status,404)
+
+    def test_keep_unknown_paths_json(self):
+        self.assertEqual(fetch("/unknown").headers.get_content_type(),"application/json")
