@@ -21,3 +21,5 @@ class DistributionTests(unittest.TestCase):
         self.assertFalse(any(n.endswith(".jsonl") for n in CORE+BACK+WEB+SUPPORT+GUIDES))
     def test_directory(self):
         self.assertRaises(ValueError,source,"nuer_app")
+    def test_bpe(self):
+        self.assertIn("data/nus/tokenizer.json",SUPPORT)
