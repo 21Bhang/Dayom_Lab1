@@ -6,10 +6,14 @@ from http.server import ThreadingHTTPServer
 
 from studio_chat import ROOT, Chats, models
 from studio_feedback import submit
+from pilot_session import Pilot
 
 ASSETS = {"/": ("index.html", "text/html"), "/style.css": ("style.css", "text/css"),
           "/app.js": ("app.js", "text/javascript"), "/review.js": ("review.js", "text/javascript")}
 
+
+ASSETS.update({"/pilot": ("pilot.html", "text/html"), "/pilot.js": ("pilot.js", "text/javascript"),
+               "/pilot.css": ("pilot.css", "text/css")})
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -47,7 +51,9 @@ class Handler(BaseHTTPRequestHandler):
             json.dumps(data, ensure_ascii=False).encode()
             with self.server.lock:
                 chats = self.server.chats
-                if self.path == "/chat":
+                if self.path == "/pilot-api":
+                    result = self.server.pilot.handle(data)
+                elif self.path == "/chat":
                     result = chats.send(data.get("mode"), data.get("text"), data.get("parent"))
                 elif self.path == "/review":
                     result = submit(chats, data)
@@ -63,14 +69,18 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(500, {"error": "Local operation failed. Check storage and model files."})
 
 
-def server(respond, port=8765):
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+def server(respond, port=8765, container=False):
+    httpd = ThreadingHTTPServer(("0.0.0.0" if container else "127.0.0.1", port), Handler)
     httpd.host = "127.0.0.1:" + str(httpd.server_port)
     httpd.chats, httpd.lock = Chats(respond), Lock()
+    httpd.pilot = Pilot(respond)
     return httpd
 
 
 if __name__ == "__main__":
-    with server(models()) as app:
+    import argparse
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--container", action="store_true", help="Only with a loopback Docker port mapping")
+    with server(models(), container=cli.parse_args().container) as app:
         print("Open http://" + app.host, flush=True)
         app.serve_forever()

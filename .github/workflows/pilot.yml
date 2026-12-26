@@ -1,0 +1,55 @@
+name: Publish Nuer pilot
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  TAG: pilot-v1.0.0-rc.1
+  IMAGE: ghcr.io/21bhang/dayom_lab1
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest discover -s tests -p 'test_pilot*.py'
+      - run: python -m unittest discover -s tests -p 'test_studio.py'
+  release:
+    needs: verify
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --title "Nuer Chat pilot 1.0.0-rc.1" --notes-file pilot/RELEASE.md
+  container:
+    needs: verify
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$IMAGE:$TAG" .
+      - run: docker run --rm --entrypoint python "$IMAGE:$TAG" -c "import studio_server, pilot_plan; assert len(pilot_plan.TASKS)==10"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$TAG"

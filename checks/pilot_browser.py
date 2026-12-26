@@ -1,0 +1,66 @@
+"""Optional Playwright rehearsal with real weights and a disposable database."""
+import os
+import tempfile
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from pilot_store import records
+from studio_server import models, server
+
+
+def rehearse():
+    with tempfile.TemporaryDirectory() as folder, server(models(), 0) as app, sync_playwright() as pw:
+        app.pilot.db = Path(folder)/"trial.db"
+        threading.Thread(target=app.serve_forever, daemon=True).start()
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROME_BIN"))
+        p = browser.new_page(viewport={"width": 1100, "height": 820})
+        p.set_default_timeout(8000)
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.on("dialog", lambda dialog: dialog.accept())
+        p.goto("http://"+app.host)
+        p.click("a[href='/pilot']")
+
+        def join():
+            p.fill("#code", "P01")
+            p.check("#agree")
+            p.click("#join button")
+            p.wait_for_selector("#visit")
+
+        join()
+        for i in range(10):
+            p.get_by_text(f"Task {i+1} of 10", exact=True).wait_for()
+            if i == 2:
+                p.click("#pause")
+                p.wait_for_selector("#join")
+                join()
+                p.set_viewport_size({"width": 375, "height": 740})
+            if i == 4:
+                p.click("#skip")
+                continue
+            for j in range(2):
+                p.fill("#prompt", ["Ɣän → Ɣän\npuɔ̱ny →" if i == 0 else "Malɛ!", "Kä guur?"][j])
+                p.click("#send")
+                p.locator("article").nth(j*2+1).wait_for()
+                if p.is_visible("#rate"):
+                    break
+            if i == 0 and os.getenv("PREVIEW"):
+                p.screenshot(path=os.environ["PREVIEW"])
+            assert p.evaluate("document.body.scrollWidth<=innerWidth")
+            p.click("#rate")
+            for field in p.locator("#scores select").all():
+                field.select_option(index=2)
+            p.check("input[name=consent]")
+            p.click("#save")
+            p.wait_for_selector("#modal", state="hidden")
+        p.wait_for_selector("#done")
+        rows = records(app.pilot.db)
+        assert len(rows) == 10 and sum(r["status"] == "rate" for r in rows) == 9
+        assert not errors, errors
+        browser.close()
+        app.shutdown()
+        print("Pilot rehearsal passed")
+
+
+if __name__ == "__main__":
+    rehearse()

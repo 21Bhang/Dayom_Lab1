@@ -1,0 +1,16 @@
+**
+!requirements-gpt.txt
+!studio/
+!studio/**
+!studio_*.py
+!pilot_*.py
+!pilot/
+!pilot/tasks.json
+!data/
+!data/nus/
+!data/nus/tokenizer.json
+!model.py
+!gpt_io.py
+!nuer_bpe.py
+!chat_sft.py
+!sft_format.py

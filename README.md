@@ -285,3 +285,7 @@ See [continued dialogue training](V4.md) for the paired exercises, checkpoint se
 ## Nuer Chat
 
 [Run the local review studio](STUDIO.md) to compare v4 and v5 anonymously or chat with either checkpoint. The private model packages supply the weights.
+
+## Fluent-speaker pilot
+
+[Start the guided v4 and v5 pilot](PILOT.md) for five coded visits, paired feedback and private analysis. See the [prerelease notes](pilot/RELEASE.md).

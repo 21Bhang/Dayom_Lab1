@@ -87,3 +87,5 @@ h1{font-size:40px}
 .dock{padding-bottom:8px}
 #letters button{min-width:25px;padding:3px}
 }
+aside a[href="/pilot"]{color:var(--teal);font-size:14px;font-weight:600;text-decoration:none;padding:10px;border:1px solid #bed7ca;border-radius:10px;background:white}
+aside a[href="/pilot"]:hover{background:#dfece5}

@@ -10,7 +10,7 @@ DB = ROOT / "runs" / "studio" / "reviews.sqlite3"
 FIELDS = ("meaning", "grammar", "spelling", "naturalness")
 
 
-def submit(chats, data, db=DB):
+def validated(chats, data):
     uid = data.get("id")
     item = chats.get(uid)
     if data.get("consent") is not True:
@@ -32,6 +32,12 @@ def submit(chats, data, db=DB):
         if not isinstance(value, str) or len(value) > 1000:
             raise ValueError("Shorten your feedback.")
         record[field] = value.strip()
+    return record
+
+
+def submit(chats, data, db=DB):
+    record = validated(chats, data)
+    uid = record["id"]
     db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with sqlite3.connect(db) as conn:
         conn.execute("CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, body TEXT)")
