@@ -23,3 +23,8 @@ def message(row):
     if not isinstance(row, dict) or set(row) != {"role", "content"}:
         raise ValueError("Expected role and content")
     return row["role"], content(row["content"])
+def at(row, index):
+    role, text = message(row)
+    if role != ROLES[index % 2]:
+        raise ValueError("Alternate user and assistant messages")
+    return text
