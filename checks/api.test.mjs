@@ -8,3 +8,4 @@ test("Limit serialized settings",async()=>{ assert.ok(!m.body("v4",[],{private:"
 test("Forward abort signal",async()=>{ const signal=new AbortController().signal;assert.equal(m.options("",signal).signal,signal); });
 test("Post JSON bodies",async()=>{ assert.equal(m.options("").headers["Content-Type"],"application/json"); });
 test("Read success responses",async()=>{ assert.equal(await m.read({ok:true,json:()=>42}),42); });
+test("Propagate server errors",async()=>{ await assert.rejects(m.read({ok:false,json:()=>({error:"retry"})}),/retry/); });
