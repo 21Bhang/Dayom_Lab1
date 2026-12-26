@@ -4,3 +4,4 @@ import * as m from "../nuer_app/web/api.js";
 test("Discover models locally",async()=>{ assert.equal(m.catalog(),"/api/v1/models"); });
 test("Resolve chat path",async()=>{ assert.equal(m.endpoint(),"/api/v1/chat"); });
 test("Serialize Nuer messages",async()=>{ assert.equal(JSON.parse(m.body("v5",["ŋ"],{})).messages[0],"ŋ"); });
+test("Limit serialized settings",async()=>{ assert.ok(!m.body("v4",[],{private:"secret"}).includes("secret")); });
