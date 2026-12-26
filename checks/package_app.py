@@ -9,3 +9,8 @@ WEB = ["nuer_app/web/"+s for s in "app.js api.js composer.js export.js preferenc
 GUIDES = ["NUER_CHAT.md","nuer_app/API.md"]
 def files():
     return CORE+SUPPORT+BACK+WEB+GUIDES+[str(verify(n).relative_to(ROOT).as_posix()) for n in ("v4","v5")]
+def source(name):
+    path=ROOT/name
+    if path.resolve()!=path or not path.is_file():
+        raise ValueError("Missing or unsafe input")
+    return path
