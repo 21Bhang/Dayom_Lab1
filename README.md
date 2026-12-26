@@ -281,3 +281,7 @@ See [continued dialogue training](V4.md) for the paired exercises, checkpoint se
 ## Nuer GPT v5
 
 [Source-based dialogue experiment](V5.md) covers training, pretraining exposure, regression checks and masked review. Speaker verification remains pending.
+
+## Nuer Chat
+
+[Run the local review studio](STUDIO.md) to compare v4 and v5 anonymously or chat with either checkpoint. The private model packages supply the weights.
