@@ -31,3 +31,8 @@ class Tests(unittest.TestCase):
             p.parent.mkdir(parents=True)
             p.write_bytes(b"bad")
             self.assertRaises(ValueError,verify,"v4",Path(d))
+
+    def test_check_catalog_context(self):
+        m=Mock()
+        m.cfg.context=256
+        self.assertEqual(describe("v4",m)["context"],256)
