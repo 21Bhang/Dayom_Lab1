@@ -27,3 +27,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
     def respond(self, code, data):
         self.send(code, json.dumps(data, ensure_ascii=False).encode(), "application/json")
+    def do_GET(self):
+        if not allowed(self.server.host, self.headers):
+            return self.respond(403, routes.error("Local access only"))
+        asset = self.server.assets.get(self.path)
+        if asset:
+            return self.send(200, *asset)
+        self.respond(*routes.get(self.server.service, self.path))
