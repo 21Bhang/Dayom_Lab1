@@ -27,3 +27,15 @@ function render() {
   el("scroll").scrollTop=el("scroll").scrollHeight;
   lock();
 }
+function open(chat) {
+  active=chat;
+  field.value=chat.draft;
+  picker.value=chat.model;
+  el("side").classList.remove("open");
+  status("");
+  render();
+}
+field.oninput=()=>{active.draft=field.value};
+el("new").onclick=picker.onchange=()=>open(state.fresh(picker.value));
+el("menu").onclick=()=>el("side").classList.add("open");
+el("close").onclick=()=>el("side").classList.remove("open");
