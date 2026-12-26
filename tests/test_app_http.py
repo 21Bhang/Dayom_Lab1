@@ -6,3 +6,6 @@ import unittest
 class Tests(unittest.TestCase):
     def test_require_the_configured_host(self):
         self.assertFalse(allowed(H,{}))
+
+    def test_support_local_command_clients(self):
+        self.assertTrue(allowed(H,{"Host":H}))
