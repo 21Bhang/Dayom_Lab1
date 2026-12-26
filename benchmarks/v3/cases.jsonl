@@ -1,0 +1,100 @@
+{"id": "D001", "group": "everyday", "users": ["Malɛ, Nyatuoy!", "Cä wä kä Leer. Ji̱n di̱?"], "task": "open", "target": "", "pair": ""}
+{"id": "D002", "group": "everyday", "users": ["Gatbel, cä bä kɛ mal.", "Gatbel, go̱ri cäy?"], "task": "open", "target": "", "pair": ""}
+{"id": "D003", "group": "everyday", "users": ["Cä ji̱ nɛn, Nyachol!", "Nyachol, gaatku gɔwkɛ?"], "task": "open", "target": "", "pair": ""}
+{"id": "D004", "group": "everyday", "users": ["Ji̱n puɔ̱l, Kuek?", "Kä guur, Kuek?"], "task": "open", "target": "", "pair": ""}
+{"id": "D005", "group": "everyday", "users": ["Nyagai, ɛ cäŋ mi gɔaa!", "Nyagai, bi̱ wä kä Thonyor?"], "task": "open", "target": "", "pair": ""}
+{"id": "D006", "group": "everyday", "users": ["Malɛ kɛ thiaŋ, Wiyual.", "Wiyual, cäŋdu ɛ ŋu?"], "task": "open", "target": "", "pair": ""}
+{"id": "D007", "group": "everyday", "users": ["Määthdä Tut, ji̱n i̱di?", "Tut, kä dhɔaaru?"], "task": "open", "target": "", "pair": ""}
+{"id": "D008", "group": "everyday", "users": ["Nyapuot, baakni̱ kɛ mal.", "Nyapuot, cäykä ku bun?"], "task": "open", "target": "", "pair": ""}
+{"id": "D009", "group": "everyday", "users": ["Gatluoth, ci̱ rɔ lɔ̱ŋ?", "Gatluoth, kä gaatkiɛ?"], "task": "open", "target": "", "pair": ""}
+{"id": "D010", "group": "everyday", "users": ["Tɛ̈thlɔaac, Nyawur!", "Bä ji̱ nɛn kä Bentiu?"], "task": "open", "target": "", "pair": ""}
+{"id": "D011", "group": "everyday", "users": ["Deng, ci̱ cäy mat?", "Kä pi̱, Deng?"], "task": "open", "target": "", "pair": ""}
+{"id": "D012", "group": "everyday", "users": ["Cä ji̱ thiec, Mut.", "Mut, duëëldu tɛ ni nɛ?"], "task": "open", "target": "", "pair": ""}
+{"id": "D013", "group": "everyday", "users": ["Gatkuoth, ja̱ldu gɔaa?", "Kä nɛy ti dhɔɔr, Gatkuoth?"], "task": "open", "target": "", "pair": ""}
+{"id": "D014", "group": "everyday", "users": ["Puɔ̱nydu gɔaa, Nyachiek?", "Nyachiek, ji̱n nhɔki bun?"], "task": "open", "target": "", "pair": ""}
+{"id": "D015", "group": "everyday", "users": ["Ɣän tɛɛth lɔcdä, Biel.", "Biel, la̱tdu gɔaa?"], "task": "open", "target": "", "pair": ""}
+{"id": "D016", "group": "everyday", "users": ["Ciaŋ mi gɔaa, Nyabiel!", "Nyabiel, ta̱yi̱ kɛ gua̱th?"], "task": "open", "target": "", "pair": ""}
+{"id": "D017", "group": "everyday", "users": ["Kɛ mal, Nyagak.", "Nyagak, ci̱ muɔr nɛn?"], "task": "open", "target": "", "pair": ""}
+{"id": "D018", "group": "everyday", "users": ["Gatnyang, ji̱n te ni nɛ?", "Gatnyang, bi̱ ben kɛ kɔrɛ?"], "task": "open", "target": "", "pair": ""}
+{"id": "D019", "group": "everyday", "users": ["Kä ji̱n, Nyakouth, di̱?", "Nyakouth, kɛ mal kä wec?"], "task": "open", "target": "", "pair": ""}
+{"id": "D020", "group": "everyday", "users": ["Ciötdä ɛ Chuol. Malɛ!", "Chuol ɛ ciötdä. Kä duŋdu?"], "task": "open", "target": "", "pair": ""}
+{"id": "D021", "group": "passage", "users": ["Wiyual: Ɣän cieŋ kä Mayom. Wiyual cieŋ ni nɛ?"], "task": "mention", "target": "Mayom", "pair": ""}
+{"id": "D022", "group": "passage", "users": ["Nyakier: Ɣän cieŋ kä Rumbek. Nyakier cieŋ ni nɛ?"], "task": "mention", "target": "Rumbek", "pair": ""}
+{"id": "D023", "group": "passage", "users": ["Kuek: Ɣän cieŋ kä Ulang. Kuek cieŋ ni nɛ?"], "task": "mention", "target": "Ulang", "pair": ""}
+{"id": "D024", "group": "passage", "users": ["Nyapuot: Ɣän cieŋ kä Adok. Nyapuot cieŋ ni nɛ?"], "task": "mention", "target": "Adok", "pair": ""}
+{"id": "D025", "group": "passage", "users": ["Nyagak: Ɣän cieŋ kä Kapoeta. Nyagak cieŋ ni nɛ?"], "task": "mention", "target": "Kapoeta", "pair": ""}
+{"id": "D026", "group": "passage", "users": ["Mut: Ɣän cieŋ kä Guit. Mut cieŋ ni nɛ?"], "task": "mention", "target": "Guit", "pair": ""}
+{"id": "D027", "group": "passage", "users": ["Gatbel: Ɣän cieŋ kä Duk. Gatbel cieŋ ni nɛ?"], "task": "mention", "target": "Duk", "pair": ""}
+{"id": "D028", "group": "passage", "users": ["Nyachol: Ɣän cieŋ kä Maban. Nyachol cieŋ ni nɛ?"], "task": "mention", "target": "Maban", "pair": ""}
+{"id": "D029", "group": "passage", "users": ["Kä Fangak, ciötdä cɔalɛ Nyabiel. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Nyabiel", "pair": ""}
+{"id": "D030", "group": "passage", "users": ["Kä Tor, ciötdä cɔalɛ Biel. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Biel", "pair": ""}
+{"id": "D031", "group": "passage", "users": ["Kä Bella, ciötdä cɔalɛ Tut. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Tut", "pair": ""}
+{"id": "D032", "group": "passage", "users": ["Kä Kodok, ciötdä cɔalɛ Gatnyang. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Gatnyang", "pair": ""}
+{"id": "D033", "group": "passage", "users": ["Kä Pariang, ciötdä cɔalɛ Nyagai. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Nyagai", "pair": ""}
+{"id": "D034", "group": "passage", "users": ["Kä Pochalla, ciötdä cɔalɛ Nyatuoy. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Nyatuoy", "pair": ""}
+{"id": "D035", "group": "passage", "users": ["Kä Panyijiar, ciötdä cɔalɛ Gatluoth. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Gatluoth", "pair": ""}
+{"id": "D036", "group": "passage", "users": ["Kä Rubkona, ciötdä cɔalɛ Nyawur. Cɔal ciötdä i̱di̱?"], "task": "mention", "target": "Nyawur", "pair": ""}
+{"id": "D037", "group": "passage", "users": ["Nyachiek nhɔkɛ cäy. Nyachiek cieŋ ni nɛ?"], "task": "missing", "target": "", "pair": ""}
+{"id": "D038", "group": "passage", "users": ["Koang nhɔkɛ cäy. Koang cieŋ ni nɛ?"], "task": "missing", "target": "", "pair": ""}
+{"id": "D039", "group": "passage", "users": ["Nyamach nhɔkɛ cäy. Nyamach cieŋ ni nɛ?"], "task": "missing", "target": "", "pair": ""}
+{"id": "D040", "group": "passage", "users": ["Thon nhɔkɛ cäy. Thon cieŋ ni nɛ?"], "task": "missing", "target": "", "pair": ""}
+{"id": "D041", "group": "spelling", "users": ["Wiyual → Wiyual\npuɔ̱ny →"], "task": "copy", "target": "puɔ̱ny", "pair": ""}
+{"id": "D042", "group": "spelling", "users": ["Nyakier → Nyakier\nlɔ̱ŋ →"], "task": "copy", "target": "lɔ̱ŋ", "pair": ""}
+{"id": "D043", "group": "spelling", "users": ["Kuek → Kuek\ncäykä →"], "task": "copy", "target": "cäykä", "pair": ""}
+{"id": "D044", "group": "spelling", "users": ["Nyapuot → Nyapuot\nthɔ̱k →"], "task": "copy", "target": "thɔ̱k", "pair": ""}
+{"id": "D045", "group": "spelling", "users": ["Nyagak → Nyagak\nciëŋdä →"], "task": "copy", "target": "ciëŋdä", "pair": ""}
+{"id": "D046", "group": "spelling", "users": ["Mut → Mut\npi̱ɛth →"], "task": "copy", "target": "pi̱ɛth", "pair": ""}
+{"id": "D047", "group": "spelling", "users": ["Gatbel → Gatbel\nla̱tdä →"], "task": "copy", "target": "la̱tdä", "pair": ""}
+{"id": "D048", "group": "spelling", "users": ["Nyachol → Nyachol\ndhɔaaru →"], "task": "copy", "target": "dhɔaaru", "pair": ""}
+{"id": "D049", "group": "spelling", "users": ["Nyabiel → Nyabiel\nciötdɛ →"], "task": "copy", "target": "ciötdɛ", "pair": ""}
+{"id": "D050", "group": "spelling", "users": ["Biel → Biel\nkuɛ̈n →"], "task": "copy", "target": "kuɛ̈n", "pair": ""}
+{"id": "D051", "group": "spelling", "users": ["Tut → Tut\ntɛ̈thlɔaac →"], "task": "copy", "target": "tɛ̈thlɔaac", "pair": ""}
+{"id": "D052", "group": "spelling", "users": ["Gatnyang → Gatnyang\nŋäcdɛ →"], "task": "copy", "target": "ŋäcdɛ", "pair": ""}
+{"id": "D053", "group": "spelling", "users": ["Nyagai → Nyagai\njëk →"], "task": "copy", "target": "jëk", "pair": ""}
+{"id": "D054", "group": "spelling", "users": ["Nyatuoy → Nyatuoy\nmuɔ̱n →"], "task": "copy", "target": "muɔ̱n", "pair": ""}
+{"id": "D055", "group": "spelling", "users": ["Gatluoth → Gatluoth\ngua̱thkä →"], "task": "copy", "target": "gua̱thkä", "pair": ""}
+{"id": "D056", "group": "spelling", "users": ["Nyawur → Nyawur\ngɔ̱rä →"], "task": "copy", "target": "gɔ̱rä", "pair": ""}
+{"id": "D057", "group": "spelling", "users": ["Nyachiek → Nyachiek\nnhɔ̱k →"], "task": "copy", "target": "nhɔ̱k", "pair": ""}
+{"id": "D058", "group": "spelling", "users": ["Koang → Koang\nwäärɛ →"], "task": "copy", "target": "wäärɛ", "pair": ""}
+{"id": "D059", "group": "spelling", "users": ["Nyamach → Nyamach\nnyɔ̱k →"], "task": "copy", "target": "nyɔ̱k", "pair": ""}
+{"id": "D060", "group": "spelling", "users": ["Thon → Thon\nlääri̱dä →"], "task": "copy", "target": "lääri̱dä", "pair": ""}
+{"id": "D061", "group": "variation", "users": ["Wiyual, ji̱n puɔl?"], "task": "variant", "target": "", "pair": "1"}
+{"id": "D062", "group": "variation", "users": ["Wiyual, ji̲n puɔl?"], "task": "variant", "target": "", "pair": "1"}
+{"id": "D063", "group": "variation", "users": ["Nyakier, go̱ri pi̱?"], "task": "variant", "target": "", "pair": "2"}
+{"id": "D064", "group": "variation", "users": ["Nyakier, go̲ri pi̲?"], "task": "variant", "target": "", "pair": "2"}
+{"id": "D065", "group": "variation", "users": ["Kuek, bi̱ ben?"], "task": "variant", "target": "", "pair": "3"}
+{"id": "D066", "group": "variation", "users": ["Kuek, bi̲ ben?"], "task": "variant", "target": "", "pair": "3"}
+{"id": "D067", "group": "variation", "users": ["Nyapuot, ci̱ bɛ̈n?"], "task": "variant", "target": "", "pair": "4"}
+{"id": "D068", "group": "variation", "users": ["Nyapuot, ci̲ bɛ̈n?"], "task": "variant", "target": "", "pair": "4"}
+{"id": "D069", "group": "variation", "users": ["Nyagak, ci̱ ja̱l?"], "task": "variant", "target": "", "pair": "5"}
+{"id": "D070", "group": "variation", "users": ["Nyagak, ci̲ ja̲l?"], "task": "variant", "target": "", "pair": "5"}
+{"id": "D071", "group": "variation", "users": ["Mut, gɔ̱ri cäy?"], "task": "variant", "target": "", "pair": "6"}
+{"id": "D072", "group": "variation", "users": ["Mut, gɔ̲ri cäy?"], "task": "variant", "target": "", "pair": "6"}
+{"id": "D073", "group": "variation", "users": ["Gatbel, tɛ̈th lɔcdä ɛlɔ̱ŋ."], "task": "variant", "target": "", "pair": "7"}
+{"id": "D074", "group": "variation", "users": ["Gatbel, tɛ̈th lɔcdä ɛlɔ̲ŋ."], "task": "variant", "target": "", "pair": "7"}
+{"id": "D075", "group": "variation", "users": ["Nyachol, ba̱ŋ ni nɛ?"], "task": "variant", "target": "", "pair": "8"}
+{"id": "D076", "group": "variation", "users": ["Nyachol, ba̲ŋ ni nɛ?"], "task": "variant", "target": "", "pair": "8"}
+{"id": "D077", "group": "variation", "users": ["Nyabiel, puɔ̱nydu di̱?"], "task": "variant", "target": "", "pair": "9"}
+{"id": "D078", "group": "variation", "users": ["Nyabiel, puɔ̲nydu di̲?"], "task": "variant", "target": "", "pair": "9"}
+{"id": "D079", "group": "variation", "users": ["Biel, la̱tdu mi gɔaa!"], "task": "variant", "target": "", "pair": "10"}
+{"id": "D080", "group": "variation", "users": ["Biel, la̲tdu mi gɔaa!"], "task": "variant", "target": "", "pair": "10"}
+{"id": "D081", "group": "followup", "users": ["Ciötdä ɛ Wiyual, kä Ɣän cieŋ Guit.", "Wiyual cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Guit", "pair": ""}
+{"id": "D082", "group": "followup", "users": ["Ciötdä ɛ Nyakier, kä Ɣän cieŋ Duk.", "Nyakier cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Duk", "pair": ""}
+{"id": "D083", "group": "followup", "users": ["Ciötdä ɛ Kuek, kä Ɣän cieŋ Maban.", "Kuek cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Maban", "pair": ""}
+{"id": "D084", "group": "followup", "users": ["Ciötdä ɛ Nyapuot, kä Ɣän cieŋ Fangak.", "Nyapuot cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Fangak", "pair": ""}
+{"id": "D085", "group": "followup", "users": ["Ciötdä ɛ Nyagak, kä Ɣän cieŋ Tor.", "Nyagak cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Tor", "pair": ""}
+{"id": "D086", "group": "followup", "users": ["Ciötdä ɛ Mut, kä Ɣän cieŋ Bella.", "Mut cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Bella", "pair": ""}
+{"id": "D087", "group": "followup", "users": ["Ciötdä ɛ Gatbel, kä Ɣän cieŋ Kodok.", "Gatbel cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Kodok", "pair": ""}
+{"id": "D088", "group": "followup", "users": ["Ciötdä ɛ Nyachol, kä Ɣän cieŋ Pariang.", "Nyachol cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Pariang", "pair": ""}
+{"id": "D089", "group": "followup", "users": ["Ciötdä ɛ Nyabiel, kä Ɣän cieŋ Pochalla.", "Nyabiel cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Pochalla", "pair": ""}
+{"id": "D090", "group": "followup", "users": ["Ciötdä ɛ Biel, kä Ɣän cieŋ Panyijiar.", "Biel cieŋ ni nɛ mɔ?"], "task": "recall", "target": "Panyijiar", "pair": ""}
+{"id": "D091", "group": "followup", "users": ["Tut, ci̱ ja̱l kä Rubkona kɛ mal?", "Nyɔk jɛ, Tut, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D092", "group": "followup", "users": ["Gatnyang, ci̱ ja̱l kä Lankien kɛ mal?", "Nyɔk jɛ, Gatnyang, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D093", "group": "followup", "users": ["Nyagai, ci̱ ja̱l kä Nyal kɛ mal?", "Nyɔk jɛ, Nyagai, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D094", "group": "followup", "users": ["Nyatuoy, ci̱ ja̱l kä Mankien kɛ mal?", "Nyɔk jɛ, Nyatuoy, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D095", "group": "followup", "users": ["Gatluoth, ci̱ ja̱l kä Ayod kɛ mal?", "Nyɔk jɛ, Gatluoth, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D096", "group": "followup", "users": ["Nyawur, ci̱ ja̱l kä Mayom kɛ mal?", "Nyɔk jɛ, Nyawur, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D097", "group": "followup", "users": ["Nyachiek, ci̱ ja̱l kä Rumbek kɛ mal?", "Nyɔk jɛ, Nyachiek, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D098", "group": "followup", "users": ["Koang, ci̱ ja̱l kä Ulang kɛ mal?", "Nyɔk jɛ, Koang, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D099", "group": "followup", "users": ["Nyamach, ci̱ ja̱l kä Adok kɛ mal?", "Nyɔk jɛ, Nyamach, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
+{"id": "D100", "group": "followup", "users": ["Thon, ci̱ ja̱l kä Kapoeta kɛ mal?", "Nyɔk jɛ, Thon, thiecä ji̱."], "task": "repeat", "target": "", "pair": ""}
