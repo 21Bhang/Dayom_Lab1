@@ -1,0 +1,49 @@
+from pathlib import Path
+import tempfile
+import unittest
+from pilot_session import Pilot
+from pilot_store import records, withdraw
+from studio_feedback import FIELDS
+
+
+class PilotTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.db = Path(tmp.name)/"data.db"
+        self.p = Pilot(lambda v, turns: ("Malɛ", False), self.db)
+        self.s = self.p.start("P01", True)
+
+    def act(self, action, **args):
+        return self.p.handle(dict(action=action, task=self.s["task"]["id"], token=self.s["token"], **args))
+
+    def test_opt_in(self):
+        with self.assertRaises(ValueError):
+            self.p.start("P01", 1)
+        self.assertFalse(self.db.exists())
+
+    def test_resumption(self):
+        self.act("send", text="secret")
+        self.act("skip")
+        self.assertNotIn("secret", str(records(self.db)))
+        self.assertEqual(self.p.start("P01", True)["remaining"], 9)
+        with self.assertRaises(ValueError):
+            self.act("skip")
+
+    def test_cannot_rate_early(self):
+        with self.assertRaises(ValueError):
+            self.act("rate", id=None)
+
+    def test_blind_visit(self):
+        while not self.s.get("finished"):
+            for _ in range(2 if self.s["task"]["follow"] else 1):
+                answer = self.act("send", text="Ɣän")
+                self.assertNotIn("order", answer)
+            self.s = self.act("rate", id=answer["id"], choice="A", consent=True,
+                              ratings=[dict.fromkeys(FIELDS, 3)]*2)
+        rows = records(self.db)
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(sum(r["order"][0]=="v4" for r in rows), 5)
+        self.assertFalse(self.p.chats.items)
+        self.assertEqual(withdraw("P01", self.db), 10)
+        self.assertFalse(records(self.db))
