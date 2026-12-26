@@ -30,3 +30,6 @@ class Tests(unittest.TestCase):
 
     def test_reject_ambiguous_transfer_coding(self):
         self.assertRaises(ValueError,size,{"Content-Length":"10","Transfer-Encoding":"chunked"})
+
+    def test_disallow_browser_caching(self):
+        self.assertEqual(HEADERS["Cache-Control"],"no-store")
