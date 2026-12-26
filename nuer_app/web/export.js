@@ -4,3 +4,4 @@ export function format(id) {
   return id;
 }
 export const filename = (model,id) => "nuer-chat-"+model+"."+format(id);
+export const snapshot = chat => ({model:chat.model,messages:history(chat)});
