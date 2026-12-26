@@ -17,3 +17,8 @@ On Windows, py can replace python. Stop the process with Ctrl+C.
 After installation, both models run offline on CPU. Startup verifies
 the weights and tokenizer. To use another port, add --port 8790 and
 open the printed URL.
+## Choosing a model
+
+Start with v4 as the baseline. V5 is an alternate dialogue experiment.
+Switching creates a separate chat. Both small models can misunderstand
+Nuer, repeat stock phrases or invent details. Speaker validation is pending.
