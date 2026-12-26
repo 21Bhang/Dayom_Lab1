@@ -9,3 +9,6 @@ class Tests(unittest.TestCase):
 
     def test_support_local_command_clients(self):
         self.assertTrue(allowed(H,{"Host":H}))
+
+    def test_permit_exact_same_origin(self):
+        self.assertTrue(allowed(H,{"Host":H,"Origin":"http://"+H}))
