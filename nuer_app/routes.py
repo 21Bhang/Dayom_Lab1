@@ -4,3 +4,5 @@ CATALOG = "/api/v1/models"
 NAME = "Dayom Nuer"
 def error(message):
     return {"error": message}
+def health(service):
+    return {"ready": bool(service.models), "name": NAME}
