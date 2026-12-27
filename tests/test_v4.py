@@ -62,3 +62,7 @@ class ConversationTest(unittest.TestCase):
             for s in ("a", "a\u0308", "ä", "Ä")
         ]
         self.assertEqual(score(rows)["exact"], 2)
+
+    def test_require_unique_speaker_names_and_places_ignoring_case(self):
+        for pool in (NAMES, PLACES):
+            self.assertEqual(len(pool), len({v.casefold() for v in pool}))
