@@ -40,3 +40,12 @@ class DistributionTests(unittest.TestCase):
 
     def test_escape(self):
         self.assertRaises(ValueError, source, "nuer_app/../model.py")
+
+    def test_exclude_pilot_records_and_training_exports_from_the_app_manifest(self):
+        for name in CORE + BACK + SUPPORT + WEB + GUIDES:
+            self.assertFalse(
+                name.startswith(
+                    ("pilot/", "runs/", "data/nus/raw/", "data/nus/splits/")
+                ),
+                name,
+            )
