@@ -1,5 +1,36 @@
 # Dayom Lab · Nuer GPT
 
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-235789)](requirements-gpt.txt)
+[![PyTorch](https://img.shields.io/badge/PyTorch-CPU-c44922)](model.py)
+[![Good first issues](https://img.shields.io/github/issues/21Bhang/Dayom_Lab1/good%20first%20issue)](https://github.com/21Bhang/Dayom_Lab1/contribute)
+[![Stars](https://img.shields.io/github/stars/21Bhang/Dayom_Lab1)](https://github.com/21Bhang/Dayom_Lab1/stargazers)
+
+How does a language model read **Thok Naath (Nuer)**? Dayom Lab built a small decoder-only transformer from scratch to explore that question. Follow a phrase from its UTF-8 bytes through training, generation and evaluation by fluent speakers.
+
+**[Try Nuer GPT in your browser](https://dayom-nuer-gpt.duol-daniel-3746.chatgpt.site)** · [Contribute](CONTRIBUTING.md) · [Installation and releases](demo/README.md)
+
+Try typing **i** and then **i̱**. Compare the token IDs and byte counts. The trained tokenizer runs in your browser. The three paired v4/v5 examples are recorded outputs. For new replies, [local chat](NUER_CHAT.md) needs both private checkpoints. Fluent-speaker validation is pending.
+
+| Local chat | Blind comparison rehearsal |
+| --- | --- |
+| ![Nuer GPT chat with prompt suggestions and Nuer keyboard](demo/chat.png) | ![Rehearsal showing two anonymous replies to a marked vowel task](demo/pilot.png) |
+
+### Try the tokenizer with Python 3.12
+
+From the repository root, run this in Python. No packages or private files are needed.
+
+```python
+from nuer_bpe import Tokenizer
+
+tok = Tokenizer.load("data/nus/tokenizer.json")
+phrase = "Malɛ! Ji̱n puɔl?"
+ids = tok.encode(phrase)
+print(ids)
+assert tok.decode(ids) == phrase
+```
+
+If the project helps your work, star it to find it again or choose **Watch → Custom → Releases** for updates. To contribute, fork the repo and try [punctuation handling](https://github.com/21Bhang/Dayom_Lab1/issues/239) or [keyboard navigation](https://github.com/21Bhang/Dayom_Lab1/issues/240).
+
 ## Start here
 
 | Goal | Open | Run from this folder |
