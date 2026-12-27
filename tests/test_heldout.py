@@ -57,3 +57,8 @@ class QualityTests(unittest.TestCase):
         s = score(EndOnly(), [[258, 1, 258], [258, 2, 3, 258]])
         self.assertEqual((s["targets"], s["text_targets"]), (5, 3))
         self.assertEqual((s["correct"], s["text_correct"]), (2, 0))
+
+    def test_require_perfect_word_agreement_for_identical_nuer_text(self):
+        result = check("Malɛ", " Ɣän ŋɛ", "Ɣän ŋɛ", set())
+        self.assertTrue(result["exact"])
+        self.assertEqual(result["word_f1"], 1)
