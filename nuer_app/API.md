@@ -44,3 +44,7 @@ Use the extracted folder containing nuer_app and the root Python modules.
 If verification fails, restore the matching original model and tokenizer
 files. Do not disable verification. If a port is occupied, pass --port
 with another available local port. Avoid sending prompts to remote APIs.
+
+## Check readiness from a terminal
+
+Run `curl http://127.0.0.1:8787/api/v1/health` on the machine running the default server. Check that `ready` is true, then request [the catalog](http://127.0.0.1:8787/api/v1/models) before choosing a model. A successful health check alone does not exercise generation.
