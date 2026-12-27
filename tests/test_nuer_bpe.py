@@ -66,3 +66,8 @@ class NuerTests(unittest.TestCase):
     def test_deterministic_merges(self):
         samples = ["aaaaa", "baba", "ŋɛ"]
         self.assertEqual(learn(samples, 270), learn(reversed(samples), 270))
+
+    def test_round_trip_mixed_nuer_vowels_and_combining_marks(self):
+        tok = Tokenizer.load(MODEL)
+        text = "I̱i̱ ɛ Ɣän ŋ ɔ Ɛ"
+        self.assertEqual(tok.decode(tok.encode(text)), text)
