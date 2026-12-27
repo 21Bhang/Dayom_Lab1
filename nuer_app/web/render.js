@@ -24,7 +24,9 @@ export function user(text) {
 }
 export function answer(t,model,status) {
   const card=node("article");
-  card.append(node("b",label(model)),node("div",t.reply),node("small",details(t)),
+  const reply=node("div",t.reply);
+  reply.lang="nus";
+  card.append(node("b",label(model)),reply,node("small",details(t)),
     button("Copy",()=>copy(t.reply,status)));
   return card;
 }
