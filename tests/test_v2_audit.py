@@ -34,3 +34,8 @@ class AuditTests(unittest.TestCase):
         (self.out / "extra.jsonl").write_bytes(b"")
         with self.assertRaises(ValueError):
             audit(self.out, [self.pairs])
+
+    def test_avoid_exposing_source_text_in_audit_statistics(self):
+        out = json.dumps(audit(self.out, [self.pairs]), ensure_ascii=False)
+        self.assertNotIn("fixture-001", out)
+        self.assertNotIn("Test words only", out)
