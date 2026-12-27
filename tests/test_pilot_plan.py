@@ -14,3 +14,12 @@ class PlanTests(unittest.TestCase):
     def test_rejects_identity(self):
         with self.assertRaises(ValueError):
             plan("real name")
+
+    def test_prevent_mutation_of_a_returned_task_order_from_affecting_later_visits(
+        self,
+    ):
+        code = CODES[0]
+        visit = plan(code)
+        expected = list(visit)
+        visit.clear()
+        self.assertEqual(list(plan(code)), expected)
