@@ -222,3 +222,7 @@ Flag dialect alternatives, mistranslation, private information and unsupported
 claims. Discuss disagreements after both reviews. Collect new consented,
 de-identified, speaker-authored conversations with distinct speakers across
 splits before a release decision. Keep the current baseline available.
+
+## Select a reproducible training starting point
+
+For the original course baseline, use the [v1 experiment](../experiments/V1.md). For the expanded corpus, follow the [v2 comparison plan](../experiments/V2.md). Record `git rev-parse HEAD` beside the private run before starting. Resume from that revision so the source fingerprint matches.
