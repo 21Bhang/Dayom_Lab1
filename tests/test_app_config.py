@@ -32,3 +32,7 @@ class Tests(unittest.TestCase):
 
     def test_keep_browser_assets_under_application_root(self):
         self.assertTrue(WEB.is_relative_to(ROOT))
+
+    def test_reject_noninteger_port_values(self):
+        for value in (1.0, "8787", None):
+            self.assertRaises(ValueError, port, value)
