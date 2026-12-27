@@ -37,3 +37,8 @@ class Tests(unittest.TestCase):
         m = Mock()
         post(m, CHAT, {"a": 2})
         m.complete.assert_called_once_with({"a": 2})
+
+    def test_avoid_invoking_generation_for_a_misdirected_request(self):
+        service = Mock()
+        self.assertEqual(post(service, CATALOG, {})[0], 404)
+        service.complete.assert_not_called()
