@@ -35,3 +35,7 @@ context. Preserve the originals, discuss differences of two or more points
 and flag English drift or unsupported claims. Leave invalid and unscorable
 dimensions blank. An unanswered valid case cannot pass. Apply pilot gates
 only after complete review. Reserve a new set for subsequent releases.
+
+## Check turn history before interpreting scores
+
+Follow the [run guide](README.md). Inspect a two-turn example in the private output and confirm the second prompt uses the generated first answer. Keep the raw exchange private. See [the conversation runner](../dialogue_run.py) for the history construction.
