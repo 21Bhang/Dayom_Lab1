@@ -34,10 +34,22 @@ class DialogueTest(unittest.TestCase):
         self.assertEqual(len(converse(["one", "two"], lambda _: ("", False))), 1)
 
     def test_word_boundary_and_copy(self):
-        rows = [dict(task="copy", target="i̱", users=["q"], pair="",
-                     replies=[dict(text="i", capped=False)]),
-                dict(task="recall", target="Bor", users=["q"], pair="",
-                     replies=[dict(text="born", capped=False)])]
+        rows = [
+            dict(
+                task="copy",
+                target="i̱",
+                users=["q"],
+                pair="",
+                replies=[dict(text="i", capped=False)],
+            ),
+            dict(
+                task="recall",
+                target="Bor",
+                users=["q"],
+                pair="",
+                replies=[dict(text="born", capped=False)],
+            ),
+        ]
         result = summarize(rows, {"born"})
         self.assertEqual(result["tasks"]["copy"]["exact_copy"], 0)
         self.assertEqual(result["tasks"]["recall"]["target_word"], 0)
