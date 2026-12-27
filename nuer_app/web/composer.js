@@ -12,6 +12,7 @@ export function keyButton(key,field) {
   const button=document.createElement("button");
   button.type="button";
   button.textContent=key;
+  if (key === "◌̱") button.setAttribute("aria-label","Add an underline to the preceding letter");
   button.onclick=()=>insert(field,key);
   return button;
 }
