@@ -34,3 +34,7 @@ class SummaryTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 validate({**self.run_data, **changes}, self.inventory)
+
+    def test_reject_unrecorded_best_validation_scores(self):
+        self.run_data["best"] = dict(self.run_data["best"], validation=0.001)
+        self.assertRaises(ValueError, validate, self.run_data, self.inventory)
