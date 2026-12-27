@@ -48,3 +48,7 @@ class Tests(unittest.TestCase):
 
     def test_pass_explicit_reply_length(self):
         self.assertEqual(fake().prepare(dict(DATA, max_tokens=12))[2][-2], 12)
+
+    def test_reject_nonalternating_history_before_decoding(self):
+        bad = {"messages": [{"role": "user", "content": "a"}] * 3}
+        self.assertRaises(ValueError, fake().complete, bad)
