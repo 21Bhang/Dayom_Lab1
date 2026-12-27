@@ -58,3 +58,7 @@ The database and exports are unencrypted. Restrict device access. Keep them
 under ignored runs/ and outside shared drives. To erase all submitted feedback,
 stop the server and remove the database, its sidecars and any exported copies.
 Clearing chat alone keeps submitted reviews. The local UI has no export route.
+
+## Choose a review workflow
+
+Use [local chat](NUER_CHAT.md) for informal exploration. For a scheduled blind comparison, follow the [pilot setup](PILOT.md) and [facilitator guide](pilot/GUIDE.md) before showing a volunteer any named model responses.
