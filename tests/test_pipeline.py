@@ -35,6 +35,9 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(translate_text("text", "nus", "eng"))
         self.assertIsNone(analyze_sentiment("text", "nus")["sentiment"])
 
+    def test_preserve_nuer_letters_through_text_cleanup(self):
+        self.assertEqual(clean_text("  Ɣän   i̱ ŋɛ ɔ  "), "Ɣän i̱ ŋɛ ɔ")
+
 
 if __name__ == "__main__":
     unittest.main()
