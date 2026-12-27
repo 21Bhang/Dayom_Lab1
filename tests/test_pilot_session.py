@@ -56,3 +56,11 @@ class PilotTests(unittest.TestCase):
         self.assertFalse(self.p.chats.items)
         self.assertEqual(withdraw("P01", self.db), 10)
         self.assertFalse(records(self.db))
+
+    def test_prevent_recording_a_task_with_the_wrong_session_token(self):
+        self.assertRaises(
+            ValueError,
+            self.p.handle,
+            dict(action="skip", task=self.s["task"]["id"], token="invalid"),
+        )
+        self.assertFalse(self.db.exists())
