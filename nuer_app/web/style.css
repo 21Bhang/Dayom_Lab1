@@ -78,3 +78,8 @@ h1{font-size:42px}
 p{margin-bottom:14px}
 #keys button{padding:4px 6px}
 }
+
+:where(button, select, input, textarea):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
