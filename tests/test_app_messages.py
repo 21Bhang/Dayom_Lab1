@@ -35,3 +35,7 @@ class Tests(unittest.TestCase):
             parse([dict(role=r, content=r) for r in ["user", "assistant", "user"]]),
             ["user", "assistant", "user"],
         )
+
+    def test_apply_character_limits_after_nuer_normalization(self):
+        self.assertEqual(content("a\u0308" * 1200), "ä" * 1200)
+        self.assertRaises(ValueError, content, "a\u0308" * 1201)
