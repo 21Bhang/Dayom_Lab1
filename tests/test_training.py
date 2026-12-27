@@ -67,3 +67,11 @@ class TrainingTests(unittest.TestCase):
             ]
             for name in expected:
                 self.assertTrue(torch.equal(expected[name], actual[name]), name)
+
+    def test_verify_deterministic_minibatch_order_with_fixed_seed(self):
+        rows = [[258, i, 258] for i in range(32)]
+
+        def order():
+            return [y.tolist() for _, y in batches(rows, 4, seed=42)]
+
+        self.assertEqual(order(), order())
