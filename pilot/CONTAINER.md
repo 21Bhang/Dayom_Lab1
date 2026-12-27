@@ -24,3 +24,9 @@ same named volume and replace P03 with the requested code.
 For a local build use the same image name.
 
     docker build -t ghcr.io/21bhang/dayom_lab1:pilot-v1.0.0-rc.1 .
+
+## Check the local checkpoint mounts
+
+From the directory used for the Docker command, run the following before starting a visit. This checks file presence only. Let the application verify the weights during startup.
+
+    python -c "from pathlib import Path; print({v: Path('runs', v, 'best.pt').is_file() for v in ('v4', 'v5')})"
