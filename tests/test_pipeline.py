@@ -7,7 +7,10 @@ from core.translation_engine import translate_text
 
 class PipelineTests(unittest.TestCase):
     def test_preserves_nuer_orthography_and_cleans_social_noise(self):
-        self.assertEqual(clean_text(" @user  ä ö ɛ ɔ https://example.org 🙂 #hello "), "ä ö ɛ ɔ hello")
+        self.assertEqual(
+            clean_text(" @user  ä ö ɛ ɔ https://example.org 🙂 #hello "),
+            "ä ö ɛ ɔ hello",
+        )
 
     def test_mask_matches_whole_terms_case_insensitively(self):
         result = apply_filter_terms("Badword badwordish", ["Badword"], "mask")
