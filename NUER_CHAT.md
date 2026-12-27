@@ -40,3 +40,7 @@ run python -m unittest discover -s tests and node --test checks/*.test.mjs
 with Node 24. For browser checks install Playwright and Chromium and run
 python -m checks.app_browser. To rebuild the private ZIP with both
 verified checkpoints run python -m checks.package_app.
+
+## Check the local chat installation
+
+Open [the model catalog](http://127.0.0.1:8787/api/v1/models) after starting the default server. Confirm both v4 and v5 appear. Send `Malɛ!` to each model in a separate chat. A reply confirms connectivity. Ask a fluent reader to assess the wording.
