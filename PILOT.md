@@ -45,3 +45,7 @@ and its Chromium browser, then run python -m checks.pilot_browser.
 Set CHROME_BIN if using a system Chromium executable. Test ratings are
 written only to a temporary database. Do not rehearse using real seat codes
 in the production database.
+
+## Find the operator materials
+
+Start with the [facilitator run sheet](pilot/GUIDE.md). For a packaged station, use the [container instructions](pilot/CONTAINER.md). Check the [release description](pilot/RELEASE.md) before comparing results across versions.
