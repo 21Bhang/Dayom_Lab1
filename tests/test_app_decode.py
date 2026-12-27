@@ -38,3 +38,6 @@ class Tests(unittest.TestCase):
 
     def test_discard_trailing_partial_character(self):
         self.assertEqual(result(Tok(), [20, 21]), ("ŋ", 2, "length"))
+
+    def test_count_the_stop_token_without_rendering_it(self):
+        self.assertEqual(result(Tok(), [20, SPECIAL["end"]]), ("ŋ", 2, "stop"))
