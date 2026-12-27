@@ -15,14 +15,18 @@ class NuerTests(unittest.TestCase):
         manifest = json.loads((OUT / "manifest.json").read_bytes())
         files = manifest.pop("files")
         self.assertEqual(metadata, manifest)
-        source = {f"elb-{r['topic_id']}-{r['item_number']}": r for r in read_course(SOURCE)}
+        source = {
+            f"elb-{r['topic_id']}-{r['item_number']}": r for r in read_course(SOURCE)
+        }
         ids = set(metadata["excluded"])
         texts, english, families, topics = set(), set(), set(), set()
         for name, rows in splits.items():
             data, saved = read_split(name)
             self.assertEqual(rows, saved)
             self.assertEqual(sha256(data).hexdigest(), files[name]["sha256"])
-            self.assertEqual(len(rows), {"train": 2768, "validation": 154, "test": 154}[name])
+            self.assertEqual(
+                len(rows), {"train": 2768, "validation": 154, "test": 154}[name]
+            )
             for seen, values in [
                 (english, {key(r["english"]) for r in rows} - {""}),
                 (families, {family(source[r["id"]]["lesson_title"]) for r in rows}),
