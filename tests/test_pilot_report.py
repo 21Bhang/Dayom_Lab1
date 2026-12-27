@@ -9,9 +9,15 @@ class ReportTests(unittest.TestCase):
         self.assertIsNone(result["overall"]["reader_means"]["v4"]["meaning"])
 
     def test_mapping_and_weighting(self):
-        a = dict(code="P01", status="rate", order=["v5","v4"], choice="B",
-                 ratings=[dict.fromkeys(FIELDS, 5), dict.fromkeys(FIELDS, 1)], notes="private")
-        b = dict(a, code="P02", order=["v4","v5"], choice="tie")
+        a = dict(
+            code="P01",
+            status="rate",
+            order=["v5", "v4"],
+            choice="B",
+            ratings=[dict.fromkeys(FIELDS, 5), dict.fromkeys(FIELDS, 1)],
+            notes="private",
+        )
+        b = dict(a, code="P02", order=["v4", "v5"], choice="tie")
         out = summary([a, a, b, dict(status="skip")])
         self.assertEqual(out["reader_means"]["v4"]["grammar"], 3)
         self.assertEqual(out["preferences"]["v4"], 2)
