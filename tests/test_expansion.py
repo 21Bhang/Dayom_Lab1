@@ -69,3 +69,13 @@ class ExpansionTests(unittest.TestCase):
                 f.write(b'{"text":"other text example"}\n')
             with self.assertRaises(ValueError):
                 load_extra(out, tok, 256)
+
+    def test_reject_expansion_output_in_an_existing_directory(self):
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            p = root / "example.json"
+            p.write_text(
+                '[{"english":"Only","nus":"Ɣän ŋɛ fixture-001"}]', encoding="utf8"
+            )
+            self.assertRaises(FileExistsError, prepare, [p], root)
+            self.assertTrue(p.exists())
