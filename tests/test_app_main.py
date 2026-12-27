@@ -53,3 +53,10 @@ class Tests(unittest.TestCase):
 
     def test_enable_mime_protection(self):
         self.assertEqual(fetch("/").getheader("X-Content-Type-Options"), "nosniff")
+
+    def test_verify_all_browser_assets_resolve_with_declared_mime_types(self):
+        bundle = assets()
+        for name, mime in FILES.items():
+            data, actual = bundle["/" if name == "index.html" else "/" + name]
+            self.assertTrue(data)
+            self.assertEqual(actual, mime)
