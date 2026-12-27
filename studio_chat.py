@@ -1,4 +1,5 @@
 """In-memory conversation branches for a single local review station."""
+
 from collections import OrderedDict
 from hashlib import sha256
 from pathlib import Path
@@ -17,6 +18,7 @@ VERSIONS = {
 
 def models():
     import torch
+
     torch.set_num_threads(2)
     loaded = {}
     for version, digest in VERSIONS.items():
@@ -29,6 +31,7 @@ def models():
         model, tok = loaded[version]
         encode(tok, turns, model.cfg.context - 48, prompt=True)
         return reply(model, tok, turns)
+
     return respond
 
 
@@ -43,10 +46,18 @@ class Chats:
         return self.items[uid]
 
     def send(self, mode, text, parent=None, *, blind_order=None):
-        if mode not in ("blind", "v4", "v5") or not isinstance(text, str) or not 1 <= len(text.strip()) <= 800:
+        if (
+            mode not in ("blind", "v4", "v5")
+            or not isinstance(text, str)
+            or not 1 <= len(text.strip()) <= 800
+        ):
             raise ValueError("Choose a model and enter 1–800 characters.")
         if parent is None:
-            order = [mode] if mode != "blind" else blind_order or secrets.choice([["v4", "v5"], ["v5", "v4"]])
+            order = (
+                [mode]
+                if mode != "blind"
+                else blind_order or secrets.choice([["v4", "v5"], ["v5", "v4"]])
+            )
             histories = [[] for _ in order]
         else:
             old = self.get(parent)
@@ -59,11 +70,15 @@ class Chats:
             try:
                 answer, capped = self.respond(version, turns)
             except ValueError as exc:
-                raise ValueError("Context full. Shorten the message or start a new chat.") from exc
+                raise ValueError(
+                    "Context full. Shorten the message or start a new chat."
+                ) from exc
             outputs.append(dict(text=answer, capped=capped))
             updated.append(turns + [answer])
         uid = secrets.token_hex(16)
-        self.items[uid] = dict(mode=mode, order=order, histories=updated, outputs=outputs)
+        self.items[uid] = dict(
+            mode=mode, order=order, histories=updated, outputs=outputs
+        )
         if len(self.items) > 256:
             self.items.popitem(last=False)
         return dict(id=uid, outputs=outputs)
