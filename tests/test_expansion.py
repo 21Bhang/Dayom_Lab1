@@ -12,7 +12,9 @@ class ExpansionTests(unittest.TestCase):
     def test_fields(self):
         with TemporaryDirectory() as tmp:
             p = Path(tmp) / "a.json"
-            p.write_text('{"data":[{"translation":{"en":"I","nus":"Ɣän"}}]}', encoding="utf8")
+            p.write_text(
+                '{"data":[{"translation":{"en":"I","nus":"Ɣän"}}]}', encoding="utf8"
+            )
             self.assertEqual(list(read_source(p)), ["Ɣän"])
             p = p.with_suffix(".csv")
             p.write_text("english,Nuer\nI,Ɣän\n", encoding="utf-8-sig")
@@ -48,7 +50,9 @@ class ExpansionTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             p = Path(tmp) / "source.txt"
             sample = "Ɣän ŋɛ testfixture123"
-            p.write_text("\n".join([sample, sample, frozen("test")[0]]), encoding="utf8")
+            p.write_text(
+                "\n".join([sample, sample, frozen("test")[0]]), encoding="utf8"
+            )
             out = p.parent / "prepared"
             info = prepare([p], out)
             self.assertEqual(info["stats"]["accepted"], 1)
@@ -56,6 +60,7 @@ class ExpansionTests(unittest.TestCase):
             self.assertEqual(info["stats"]["duplicate"], 1)
             self.assertEqual(info["train_words"], 11992)
             from unittest.mock import patch
+
             with patch("core.train_gpt.corpus", return_value=[[258, 5, 258]]):
                 result = run(p.parent / "trial", epochs=1, threads=1, expansion=out)
             self.assertEqual(result["train_rows"], 2)
