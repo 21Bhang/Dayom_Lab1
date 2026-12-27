@@ -37,3 +37,7 @@ trigram Jaccard at or above 0.85 for strings of at least 20 characters.
 These checks cannot detect all paraphrases. Do not count related templates
 as independent observations for population estimates. Freeze before any
 generation. After evaluation, reserve a different set for future releases.
+
+## Verify the diagnostic file before scoring
+
+From the repository root run `python -m unittest discover -s tests -p "test_independent.py" -v` with PyTorch installed. Confirm the frozen balance test runs and passes. It compares [the cases](cases.jsonl) with the [recorded digest](cases.sha256).
