@@ -63,3 +63,8 @@ class SFTTests(unittest.TestCase):
         x, y = next(batches(data, 2))
         self.assertTrue((y[0, 5:] == -100).all())
         self.assertEqual(int((y != -100).sum()), 6)
+
+    def test_test_the_exact_context_boundary_of_a_one_letter_prompt(self):
+        expected = [SPECIAL["user"], 97, SPECIAL["end"], SPECIAL["assistant"]]
+        self.assertEqual(encode(self.tok, ["a"], 4, True), expected)
+        self.assertRaises(ValueError, encode, self.tok, ["a"], 3, True)
