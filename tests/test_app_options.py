@@ -32,3 +32,8 @@ class Tests(unittest.TestCase):
 
     def test_accept_single_token_budget(self):
         self.assertEqual(limit(1), 1)
+
+    def test_accept_maximum_sampling_and_token_settings_together(self):
+        self.assertEqual(
+            parse(dict(temperature=1, max_tokens=96, model="v5")), ("v5", 96, 1.0)
+        )
