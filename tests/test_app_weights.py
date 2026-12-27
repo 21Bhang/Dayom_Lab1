@@ -44,3 +44,11 @@ class Tests(unittest.TestCase):
         with patch("nuer_app.weights.load") as fn:
             load_all()
             self.assertEqual(fn.call_count, 2)
+
+    def test_stop_loading_when_verification_fails(self):
+        with (
+            patch("nuer_app.weights.verify", side_effect=ValueError("bad digest")),
+            patch("nuer_app.weights.load_weights") as loader,
+        ):
+            self.assertRaises(ValueError, load_all)
+            loader.assert_not_called()
