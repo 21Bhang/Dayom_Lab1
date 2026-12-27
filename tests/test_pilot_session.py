@@ -10,12 +10,16 @@ class PilotTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.db = Path(tmp.name)/"data.db"
+        self.db = Path(tmp.name) / "data.db"
         self.p = Pilot(lambda v, turns: ("Malɛ", False), self.db)
         self.s = self.p.start("P01", True)
 
     def act(self, action, **args):
-        return self.p.handle(dict(action=action, task=self.s["task"]["id"], token=self.s["token"], **args))
+        return self.p.handle(
+            dict(
+                action=action, task=self.s["task"]["id"], token=self.s["token"], **args
+            )
+        )
 
     def test_opt_in(self):
         with self.assertRaises(ValueError):
@@ -39,11 +43,16 @@ class PilotTests(unittest.TestCase):
             for _ in range(2 if self.s["task"]["follow"] else 1):
                 answer = self.act("send", text="Ɣän")
                 self.assertNotIn("order", answer)
-            self.s = self.act("rate", id=answer["id"], choice="A", consent=True,
-                              ratings=[dict.fromkeys(FIELDS, 3)]*2)
+            self.s = self.act(
+                "rate",
+                id=answer["id"],
+                choice="A",
+                consent=True,
+                ratings=[dict.fromkeys(FIELDS, 3)] * 2,
+            )
         rows = records(self.db)
         self.assertEqual(len(rows), 10)
-        self.assertEqual(sum(r["order"][0]=="v4" for r in rows), 5)
+        self.assertEqual(sum(r["order"][0] == "v4" for r in rows), 5)
         self.assertFalse(self.p.chats.items)
         self.assertEqual(withdraw("P01", self.db), 10)
         self.assertFalse(records(self.db))
