@@ -16,9 +16,12 @@ class ReportTests(unittest.TestCase):
     def test_unmatched_population_cannot_publish_comparison(self):
         scores = dict(rows=3, targets=12, text_targets=9)
         pair = dict(v1=scores, v2={**scores, "targets": 13})
-        with TemporaryDirectory() as work, patch.object(report_v2, "audit", return_value={}), \
-                patch.object(report_v2, "export", return_value={}), \
-                patch.object(report_v2, "compare", return_value=pair):
+        with (
+            TemporaryDirectory() as work,
+            patch.object(report_v2, "audit", return_value={}),
+            patch.object(report_v2, "export", return_value={}),
+            patch.object(report_v2, "compare", return_value=pair),
+        ):
             root = Path(work)
             args = (root / "old", root / "new", root / "data", [])
             with self.assertRaisesRegex(ValueError, "population"):
