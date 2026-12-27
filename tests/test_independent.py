@@ -40,3 +40,7 @@ class BenchmarkTests(unittest.TestCase):
         )
         self.assertEqual(data["both_empty"], 1)
         self.assertEqual(data["total"]["no_letters"], 2)
+
+    def test_check_anchor_recognition_across_nuer_punctuation(self):
+        self.assertTrue(flags(row("«Ɣän!»", target="Ɣän"), set())["anchor"])
+        self.assertFalse(flags(row("Ɣäna", target="Ɣän"), set())["anchor"])
