@@ -45,3 +45,14 @@ class SourceTests(unittest.TestCase):
             dict(users=["q"], target="secret", outputs=[dict(text="reply")])
         )
         self.assertNotIn("secret", shown)
+
+    def test_keep_multiple_hidden_references_out_of_speaker_transcripts(self):
+        shown = transcript(
+            dict(
+                users=["A", "B"],
+                target="private-reference",
+                outputs=[dict(text="first"), dict(text="second")],
+            )
+        )
+        self.assertNotIn("private-reference", shown)
+        self.assertIn("second", shown)
