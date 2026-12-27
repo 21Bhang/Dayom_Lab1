@@ -12,8 +12,14 @@ except ModuleNotFoundError as exc:
 
 from model import GPTConfig
 from nuer_bpe import SPECIAL
-from gpt_io import (BPE, decode_generated, from_tokenizer, load_weights,
-                    save_weights, text_batch)
+from gpt_io import (
+    BPE,
+    decode_generated,
+    from_tokenizer,
+    load_weights,
+    save_weights,
+    text_batch,
+)
 
 
 class GPTTests(unittest.TestCase):
@@ -51,12 +57,14 @@ class GPTTests(unittest.TestCase):
     def test_shift_and_padding(self):
         x, y = text_batch(self.tok, ["Ɣän", "Ɣän ŋ ɛ ɔ"])
         ids = self.tok.encode("Ɣän")
-        self.assertEqual(x[0, :len(ids)].tolist(), ids)
-        self.assertEqual(y[0, :len(ids)].tolist(), ids[1:] + [SPECIAL["end"]])
-        self.assertTrue((y[0, len(ids):] == -100).all())
+        self.assertEqual(x[0, : len(ids)].tolist(), ids)
+        self.assertEqual(y[0, : len(ids)].tolist(), ids[1:] + [SPECIAL["end"]])
+        self.assertTrue((y[0, len(ids) :] == -100).all())
         logits, loss = self.model(x, y)
         use = y != -100
-        torch.testing.assert_close(loss, torch.nn.functional.cross_entropy(logits[use], y[use]))
+        torch.testing.assert_close(
+            loss, torch.nn.functional.cross_entropy(logits[use], y[use])
+        )
         loss.backward()
         for name, param in self.model.named_parameters():
             self.assertIsNotNone(param.grad, name)
@@ -86,4 +94,4 @@ class GPTTests(unittest.TestCase):
         with patch.object(self.model, "forward", return_value=(scores, None)):
             out = self.model.generate(prompt, 5, temperature=1.0)
         self.assertEqual(out[0, 18:].tolist(), [SPECIAL["end"]])
-        self.assertEqual(decode_generated(self.tok, [0xc3]), "�")
+        self.assertEqual(decode_generated(self.tok, [0xC3]), "�")
