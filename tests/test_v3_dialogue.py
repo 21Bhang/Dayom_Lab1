@@ -64,3 +64,7 @@ class DialogueTest(unittest.TestCase):
         self.assertEqual(reconcile(a, b, groups)["disputed"], ["T"])
         b["T"]["spelling"] = "4"
         self.assertEqual(reconcile(a, b, groups)["provisional_passes"], {"passage": 1})
+
+    def test_ensure_conversation_identifiers_are_unique(self):
+        ids = [r["id"] for r in cases()]
+        self.assertEqual(len(ids), len(set(ids)))
