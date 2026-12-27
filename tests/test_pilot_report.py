@@ -24,3 +24,9 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(out["preferences"]["tie"], 1)
         self.assertEqual(out["skipped"], 1)
         self.assertNotIn("private", str(out))
+
+    def test_exclude_skipped_private_text_from_summary_results(self):
+        result = summary([dict(status="skip", notes="private text")])
+        self.assertEqual(result["skipped"], 1)
+        self.assertEqual(result["rated"], 0)
+        self.assertNotIn("private text", str(result))
