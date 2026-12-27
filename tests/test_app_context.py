@@ -39,3 +39,12 @@ class Tests(unittest.TestCase):
 
     def test_detect_whitespace_before_trimming(self):
         self.assertRaises(ValueError, check_text, [" "])
+
+    def test_propagate_unexpected_tokenizer_errors(self):
+        from unittest.mock import patch
+
+        with patch(
+            "nuer_app.context.prompt", side_effect=ValueError("Invalid vocabulary")
+        ):
+            with self.assertRaisesRegex(ValueError, "Invalid vocabulary"):
+                fit(Tok(), ["a", "b", "c"], 128)
