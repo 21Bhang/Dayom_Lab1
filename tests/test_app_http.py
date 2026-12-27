@@ -36,3 +36,7 @@ class Tests(unittest.TestCase):
 
     def test_disallow_browser_caching(self):
         self.assertEqual(HEADERS["Cache-Control"], "no-store")
+
+    def test_check_both_sides_of_the_payload_ceiling(self):
+        self.assertEqual(size({"Content-Length": str(MAX_BYTES)}), MAX_BYTES)
+        self.assertRaises(ValueError, size, {"Content-Length": str(MAX_BYTES + 1)})
