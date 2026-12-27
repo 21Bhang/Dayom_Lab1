@@ -19,7 +19,7 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(result["word_f1"], 0)
         result = check("A", " b b b b", "b", set())
         self.assertTrue(result["repeated_trigram"])
-        self.assertAlmostEqual(result["word_f1"], .4)
+        self.assertAlmostEqual(result["word_f1"], 0.4)
 
     def test_deduplicate(self):
         row = dict(prompt="A", generated=" b")
