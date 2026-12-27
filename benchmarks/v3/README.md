@@ -48,3 +48,7 @@ Check the complete text when an answer misses an anchor. Identical answers
 on variant pairs do not demonstrate dialect competence. Compare repetition
 on requested and unrequested turns. Whole-answer matches with training data
 are a reuse indicator, not proof of memorization.
+
+## Rehearse the dialogue checks without model weights
+
+With PyTorch installed, run `python -m unittest discover -s tests -p "test_v3_dialogue.py" -v` from the repository root. Check that the frozen case count and history tests pass. Read the [evaluation protocol](protocol.md) before generating any replies.
