@@ -18,23 +18,35 @@ class CourseTests(unittest.TestCase):
         self.assertEqual(len(rows), 4253)
         self.assertEqual(len({r["topic_id"] for r in rows}), 350)
         lessons = {(r["category"], r["topic_id"]) for r in rows}
-        self.assertEqual(Counter(c for c, _ in lessons), {
-            "Learn to Build Sentences": 248, "Learn Everyday Phrases": 26,
-            "Learn Essential Words": 25, "Learn Spoken Grammar": 51})
+        self.assertEqual(
+            Counter(c for c, _ in lessons),
+            {
+                "Learn to Build Sentences": 248,
+                "Learn Everyday Phrases": 26,
+                "Learn Essential Words": 25,
+                "Learn Spoken Grammar": 51,
+            },
+        )
 
     def test_reject_invalid_inputs(self):
         header = "topic_id,category,lesson_title,item_number,english,nuer\n"
         item = "1,A,B,1,I,Ɣän\n"
         with TemporaryDirectory() as folder:
             path = Path(folder) / "test.csv"
-            for content in ["wrong", header, header + item * 2,
-                            header + "1,A,B,1,I,\n", header + "1,A,B\n"]:
+            for content in [
+                "wrong",
+                header,
+                header + item * 2,
+                header + "1,A,B,1,I,\n",
+                header + "1,A,B\n",
+            ]:
                 path.write_text(content, encoding="utf-8")
                 with self.assertRaises(ValueError):
                     list(read_course(path))
 
     def test_export(self):
         import json
+
         with TemporaryDirectory() as folder:
             dest = Path(folder) / "out"
             export_course(CSV, dest)
@@ -48,5 +60,7 @@ class CourseTests(unittest.TestCase):
             self.assertEqual(len(pairs), 4206)
             self.assertEqual(len(blanks), 47)
             self.assertEqual(blanks, [r for r in rows if not r["nuer"].strip()])
-            self.assertEqual([(p["text"], p["english_translation"]) for p in pairs],
-                             [(r["nuer"], r["english"]) for r in rows if r["nuer"].strip()])
+            self.assertEqual(
+                [(p["text"], p["english_translation"]) for p in pairs],
+                [(r["nuer"], r["english"]) for r in rows if r["nuer"].strip()],
+            )
