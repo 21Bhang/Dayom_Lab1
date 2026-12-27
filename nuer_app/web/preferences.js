@@ -1,7 +1,9 @@
 export const defaults = Object.freeze({temperature:0,max_tokens:48});
 export function number(value) {
   if (typeof value!=="string" || !value.trim()) throw Error("Enter a number.");
-  return Number(value);
+  const parsed=Number(value);
+  if (!Number.isFinite(parsed)) throw Error("Enter a finite number.");
+  return parsed;
 }
 export function temperature(value) {
   const n=number(value);
