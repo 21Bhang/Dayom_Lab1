@@ -106,3 +106,8 @@ class ReviewTests(unittest.TestCase):
                     self.assertEqual(result.status, status)
             finally:
                 app.shutdown()
+
+    def test_keep_blind_outputs_free_of_model_metadata(self):
+        for output in self.first["outputs"]:
+            self.assertNotIn("model", output)
+            self.assertNotIn("version", output)
