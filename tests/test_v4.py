@@ -12,12 +12,18 @@ class ConversationTest(unittest.TestCase):
     def test_split_counts(self):
         counts = Counter((s, r["kind"]) for s, r in examples())
         for kind in ("name", "place", "copy", "recall"):
-            self.assertEqual([counts[s, kind] for s in ("train", "validation", "test")],
-                             [528, 24, 24])
+            self.assertEqual(
+                [counts[s, kind] for s in ("train", "validation", "test")],
+                [528, 24, 24],
+            )
 
     def test_group_separation_and_prior_screen(self):
-        check({s: [r for p, r in examples() if p == s]
-               for s in ("train", "validation", "test")})
+        check(
+            {
+                s: [r for p, r in examples() if p == s]
+                for s in ("train", "validation", "test")
+            }
+        )
 
     def test_rejects_changed_group_with_same_history(self):
         r = next(examples())[1]
@@ -39,8 +45,11 @@ class ConversationTest(unittest.TestCase):
 
     def test_balanced_targets(self):
         for kind, vocab in (("name", NAMES), ("copy", WORDS), ("recall", PLACES)):
-            answers = [r["turns"][-1] for s, r in examples()
-                       if s == "test" and r["kind"] == kind]
+            answers = [
+                r["turns"][-1]
+                for s, r in examples()
+                if s == "test" and r["kind"] == kind
+            ]
             self.assertCountEqual(answers, vocab)
 
     def test_no_credit_for_blocked_followup(self):
@@ -48,6 +57,8 @@ class ConversationTest(unittest.TestCase):
         self.assertEqual(score([row]), dict(n=1, exact=0, empty=1, capped=0))
 
     def test_preserve_marks_allow_canonical_equivalence(self):
-        rows = [dict(users=["a"], target="ä", outputs=[dict(text=s, capped=False)])
-                for s in ("a", "a\u0308", "ä", "Ä")]
+        rows = [
+            dict(users=["a"], target="ä", outputs=[dict(text=s, capped=False)])
+            for s in ("a", "a\u0308", "ä", "Ä")
+        ]
         self.assertEqual(score(rows)["exact"], 2)
