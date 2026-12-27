@@ -93,3 +93,7 @@ prompts. Do not claim population accuracy or inter-rater agreement.
    If both answers often fail, collect new consented training material in
    a different study. No automatic model promotion or deployment follows
    this pilot, regardless of preference counts.
+
+## Prepare a handoff between facilitators
+
+Record the station version and whether setup is complete. Leave names, responses and corrections out of handoff notes. Close the previous visit before opening the next one. See the [operator instructions](../PILOT.md) for session administration.
