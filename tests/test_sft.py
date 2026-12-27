@@ -10,13 +10,17 @@ from core.prepare_sft import partition
 
 class SFTTests(unittest.TestCase):
     def setUp(self):
-        self.tok = Tokenizer.load(Path(__file__).resolve().parents[1] / "data/nus/tokenizer.json")
+        self.tok = Tokenizer.load(
+            Path(__file__).resolve().parents[1] / "data/nus/tokenizer.json"
+        )
 
     def test_reply_mask(self):
         turns = ["a", "b", "c", "d"]
         x, y = encode(self.tok, turns, 256)
         self.assertEqual(x, [256, 97, 258, 257, 98, 258, 256, 99, 258, 257, 100])
-        self.assertEqual(y, [-100, -100, -100, 98, 258, -100, -100, -100, -100, 100, 258])
+        self.assertEqual(
+            y, [-100, -100, -100, 98, 258, -100, -100, -100, -100, 100, 258]
+        )
         self.assertEqual(encode(self.tok, turns[:-1], 256, True), x[:-1])
 
     def test_invalid(self):
@@ -25,13 +29,17 @@ class SFTTests(unittest.TestCase):
                 encode(self.tok, turns, 4)
 
     def test_quoted_only(self):
-        valid = dict(english='"Question?" said "Answer."', nus='“Ji̱n?” Cuɛ wee, “Ɣän gɔaaä.”')
+        valid = dict(
+            english='"Question?" said "Answer."', nus="“Ji̱n?” Cuɛ wee, “Ɣän gɔaaä.”"
+        )
         single = dict(english='"Question?"', nus='"Ji̱n?"')
-        self.assertEqual(list(quoted([valid, single]))[0]["turns"], ["Ji̱n?", "Ɣän gɔaaä."])
+        self.assertEqual(
+            list(quoted([valid, single]))[0]["turns"], ["Ji̱n?", "Ɣän gɔaaä."]
+        )
         self.assertEqual(list(quoted([single])), [])
 
     def test_spelling_ambiguity(self):
-        words = [{"nus":"hëllo hello hëllo"}, {"nus":"wäär wäär"}]
+        words = [{"nus": "hëllo hello hëllo"}, {"nus": "wäär wäär"}]
         self.assertEqual([r["turns"][1] for r in spelling(words)], ["wäär"])
 
     def test_groups(self):
@@ -46,6 +54,7 @@ class SFTTests(unittest.TestCase):
                 self.skipTest("Install PyTorch")
             raise
         from sft_format import batches
+
         turns = ["a", "b", "c"]
         self.assertEqual(prefix(self.tok, turns, 6, 2), [SPECIAL["user"], 99, 258, 257])
         with self.assertRaises(ValueError):
