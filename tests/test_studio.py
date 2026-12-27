@@ -19,11 +19,16 @@ class ReviewTests(unittest.TestCase):
         self.chats = Chats(respond)
         self.first = self.chats.send("blind", "Malɛ!")
         self.uid = self.first["id"]
-        self.data = dict(id=self.uid, consent=True, choice="B", correction="Ɣän",
-                         ratings=[dict.fromkeys(FIELDS, 4), dict.fromkeys(FIELDS, 3)])
+        self.data = dict(
+            id=self.uid,
+            consent=True,
+            choice="B",
+            correction="Ɣän",
+            ratings=[dict.fromkeys(FIELDS, 4), dict.fromkeys(FIELDS, 3)],
+        )
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.db = Path(temp.name)/"reviews.sqlite3"
+        self.db = Path(temp.name) / "reviews.sqlite3"
 
     def test_separate_histories(self):
         second = self.chats.send("blind", "ɛŋu?", self.uid)
@@ -31,7 +36,9 @@ class ReviewTests(unittest.TestCase):
         item = self.chats.get(second["id"])
         self.assertEqual(sorted(item["order"]), ["v4", "v5"])
         for version, h in zip(item["order"], item["histories"]):
-            self.assertEqual(h, ["Malɛ!", version+" Malɛ!", "ɛŋu?", version+" ɛŋu?"])
+            self.assertEqual(
+                h, ["Malɛ!", version + " Malɛ!", "ɛŋu?", version + " ɛŋu?"]
+            )
 
     def test_mode_change(self):
         with self.assertRaises(ValueError):
@@ -43,8 +50,12 @@ class ReviewTests(unittest.TestCase):
             submit(self.chats, self.data, self.db)
 
     def test_opt_in(self):
-        for update in (dict(consent=1), dict(choice="v5"), dict(ratings=[]),
-                       dict(ratings=[dict.fromkeys(FIELDS, 6)]*2)):
+        for update in (
+            dict(consent=1),
+            dict(choice="v5"),
+            dict(ratings=[]),
+            dict(ratings=[dict.fromkeys(FIELDS, 6)] * 2),
+        ):
             with self.assertRaises(ValueError):
                 submit(self.chats, {**self.data, **update}, self.db)
         self.assertFalse(self.db.exists())
@@ -63,17 +74,32 @@ class ReviewTests(unittest.TestCase):
 
     def test_single(self):
         item = self.chats.send("v5", "ŋ")
-        submit(self.chats, dict(self.data, id=item["id"], ratings=self.data["ratings"][:1]), self.db)
+        submit(
+            self.chats,
+            dict(self.data, id=item["id"], ratings=self.data["ratings"][:1]),
+            self.db,
+        )
         self.assertTrue(self.db.exists())
 
     def test_origin_and_file_boundary(self):
         with server(respond, 0) as app:
             threading.Thread(target=app.serve_forever, daemon=True).start()
             try:
-                for method, path, status in [("GET", "/", 200), ("GET", "/runs/v4/best.pt", 404),
-                                             ("GET", "/../studio_server.py", 404), ("POST", "/clear", 403)]:
+                for method, path, status in [
+                    ("GET", "/", 200),
+                    ("GET", "/runs/v4/best.pt", 404),
+                    ("GET", "/../studio_server.py", 404),
+                    ("POST", "/clear", 403),
+                ]:
                     conn = http.client.HTTPConnection(app.host, timeout=3)
-                    conn.request(method, path, headers={"Origin":"https://example.com", "Content-Type":"application/json"})
+                    conn.request(
+                        method,
+                        path,
+                        headers={
+                            "Origin": "https://example.com",
+                            "Content-Type": "application/json",
+                        },
+                    )
                     result = conn.getresponse()
                     result.read()
                     conn.close()
