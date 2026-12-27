@@ -64,3 +64,8 @@ class CourseTests(unittest.TestCase):
                 [(p["text"], p["english_translation"]) for p in pairs],
                 [(r["nuer"], r["english"]) for r in rows if r["nuer"].strip()],
             )
+
+    def test_check_the_number_of_untranslated_exercises(self):
+        rows = [r for r in read_course(CSV) if not r["nuer"]]
+        self.assertEqual(len(rows), 47)
+        self.assertTrue(all("Exercise" in r["lesson_title"] for r in rows))
