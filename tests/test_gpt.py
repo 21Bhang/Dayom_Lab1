@@ -95,3 +95,9 @@ class GPTTests(unittest.TestCase):
             out = self.model.generate(prompt, 5, temperature=1.0)
         self.assertEqual(out[0, 18:].tolist(), [SPECIAL["end"]])
         self.assertEqual(decode_generated(self.tok, [0xC3]), "�")
+
+    def test_reject_a_nondivisible_attention_width(self):
+        import dataclasses
+
+        cfg = GPTConfig()
+        self.assertRaises(ValueError, dataclasses.replace, cfg, width=127)
