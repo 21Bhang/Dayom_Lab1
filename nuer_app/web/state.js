@@ -1,5 +1,9 @@
 export const fresh = (model="v4") => ({model,turns:[],draft:""});
-export const title = chat => chat.turns[0]?.text || "New chat";
+export function title(chat) {
+  const text=chat.turns[0]?.text?.trim().replace(/\s+/gu," ") || "New chat";
+  const chars=Array.from(text);
+  return chars.length>64 ? chars.slice(0,63).join("")+"…" : text;
+}
 export function history(chat) {
   return chat.turns.flatMap(t=>[{role:"user",content:t.text},{role:"assistant",content:t.reply}]);
 }
