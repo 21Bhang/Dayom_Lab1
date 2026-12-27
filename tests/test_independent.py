@@ -16,7 +16,9 @@ def row(output, group="passage", target="Bor", pair=""):
 class BenchmarkTests(unittest.TestCase):
     def test_frozen_balance(self):
         self.assertEqual(len(read_cases()), 100)
-        self.assertEqual(digest(CASES), CASES.with_suffix(".sha256").read_text().split()[0])
+        self.assertEqual(
+            digest(CASES), CASES.with_suffix(".sha256").read_text().split()[0]
+        )
 
     def test_whole_word(self):
         self.assertEqual(flags(row("BOR!"), set())["anchor"], 1)
@@ -33,6 +35,8 @@ class BenchmarkTests(unittest.TestCase):
         self.assertFalse(flags(row("a b c a b"), set())["repeated"])
 
     def test_blank_pair_is_not_evidence_of_robustness(self):
-        data = summarize([row("", "variation", "", "1"), row(" ", "variation", "", "1")], set())
+        data = summarize(
+            [row("", "variation", "", "1"), row(" ", "variation", "", "1")], set()
+        )
         self.assertEqual(data["both_empty"], 1)
         self.assertEqual(data["total"]["no_letters"], 2)
