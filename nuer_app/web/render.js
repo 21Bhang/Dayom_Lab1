@@ -22,17 +22,18 @@ export function user(text) {
   card.append(node("div",text));
   return card;
 }
-export function answer(t,model,status) {
+export function answer(t,model,status,number=1) {
   const card=node("article");
   const reply=node("div",t.reply);
   reply.lang="nus";
-  card.append(node("b",label(model)),reply,node("small",details(t)),
-    button("Copy",()=>copy(t.reply,status)));
+  const copyButton = button("Copy", () => copy(t.reply,status));
+  copyButton.setAttribute("aria-label", "Copy " + label(model) + " reply " + number);
+  card.append(node("b",label(model)),reply,node("small",details(t)),copyButton);
   return card;
 }
 export function cards(chat,status,edit) {
   return chat.turns.flatMap((t,i)=>{
-    const reply=answer(t,chat.model,status);
+    const reply=answer(t,chat.model,status,i+1);
     if (i===chat.turns.length-1) reply.append(button("Edit last prompt",edit));
     return [user(t.text),reply];
   });

@@ -104,3 +104,22 @@ test("Only append responses with usable assistant metadata", () => {
     {...valid, usage: {completion_tokens: 1, omitted_messages: "2"}}
   ]) assert.throws(() => apiTests.validate(invalid, "v4"), /Unexpected model response/);
 });
+
+test("Give each copy control a turn number and keep the visible label", () => {
+  const previous = globalThis.document;
+  try {
+    globalThis.document = {createElement: () => ({
+      children: [],
+      append(...nodes) { this.children.push(...nodes); },
+      setAttribute(key, value) { this[key] = value; }
+    })};
+    const turn = {text: "Malɛ!", reply: "ŋ", tokens: 1};
+    const cards = renderTests.cards({model: "v4", turns: [turn, turn]});
+    for (const i of [0, 1]) {
+      const copy = cards[2*i + 1].children.find(b => b.textContent === "Copy");
+      assert.equal(copy["aria-label"], "Copy Nuer GPT v4 reply " + (i+1));
+    }
+  } finally {
+    globalThis.document = previous;
+  }
+});
