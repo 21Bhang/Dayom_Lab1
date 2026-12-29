@@ -11,8 +11,16 @@ HEADERS = {
 
 
 def size(headers):
-    length = int(headers.get("Content-Length", "0"))
-    if not 0 < length <= MAX_BYTES or headers.get("Transfer-Encoding"):
+    lengths = (headers.get_all("Content-Length", []) if hasattr(headers, "get_all")
+               else [headers.get("Content-Length", "")])
+    if len(lengths) != 1 or "Transfer-Encoding" in headers:
+        raise ValueError("Invalid request size")
+    value = lengths[0].strip(" \t")
+    digits = value.lstrip("0")
+    if not digits.isascii() or not digits.isdecimal() or len(digits) > len(str(MAX_BYTES)):
+        raise ValueError("Invalid request size")
+    length = int(digits)
+    if length > MAX_BYTES:
         raise ValueError("Invalid request size")
     return length
 

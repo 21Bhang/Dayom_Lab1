@@ -40,3 +40,16 @@ class Tests(unittest.TestCase):
     def test_check_both_sides_of_the_payload_ceiling(self):
         self.assertEqual(size({"Content-Length": str(MAX_BYTES)}), MAX_BYTES)
         self.assertRaises(ValueError, size, {"Content-Length": str(MAX_BYTES + 1)})
+
+    def test_require_one_decimal_length(self):
+        from http.client import HTTPMessage
+
+        for length in ("+9", "1_0", "٣", "x" * 80):
+            with self.assertRaisesRegex(ValueError, "^Invalid request size$"):
+                size({"Content-Length": length})
+        headers = HTTPMessage()
+        headers["Content-Length"] = "3"
+        headers["content-length"] = "3"
+        self.assertRaises(ValueError, size, headers)
+        self.assertRaises(ValueError, size, {"Content-Length": "3", "Transfer-Encoding": ""})
+        self.assertEqual(size({"Content-Length": " 003\t"}), 3)
