@@ -53,3 +53,26 @@ class Tests(unittest.TestCase):
         self.assertRaises(ValueError, size, headers)
         self.assertRaises(ValueError, size, {"Content-Length": "3", "Transfer-Encoding": ""})
         self.assertEqual(size({"Content-Length": " 003\t"}), 3)
+
+    def test_reject_ambiguous_json_before_generation(self):
+        from io import BytesIO
+        from unittest.mock import Mock
+
+        for body in (b'{"model":"v4","model":"v5"}',
+                     b'{"messages":[{"content":"a","content":"b"}]}',
+                     b'{"temperature":NaN}', b'{"temperature":Infinity}'):
+            handler = Mock(path=routes.CHAT, rfile=BytesIO(body))
+            handler.headers = {"Content-Length": str(len(body))}
+            Handler.complete(handler)
+            handler.server.service.complete.assert_not_called()
+            handler.respond.assert_called_once_with(400, routes.error("Invalid JSON text"))
+
+    def test_valid_json_reaches_service_unchanged(self):
+        from io import BytesIO
+        from unittest.mock import Mock
+
+        body = '{"messages":[{"role":"user","content":"ŋi̱"}]}'.encode()
+        handler = Mock(path=routes.CHAT, rfile=BytesIO(body))
+        handler.headers = {"Content-Length": str(len(body))}
+        Handler.complete(handler)
+        handler.server.service.complete.assert_called_once_with(json.loads(body))
