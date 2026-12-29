@@ -39,6 +39,13 @@ def check():
         assert page.inner_text("article b") == "Nuer GPT v5"
         page.set_viewport_size({"width": 375, "height": 740})
         page.click("#menu")
+        assert page.get_attribute("#menu", "aria-expanded") == "true"
+        assert page.evaluate("document.activeElement.id") == "close"
+        page.keyboard.press("Escape")
+        assert page.is_hidden("#side")
+        assert page.evaluate("document.activeElement.id") == "menu"
+        assert page.get_attribute("#menu", "aria-expanded") == "false"
+        page.click("#menu")
         page.locator("#recent button").last.click()
         assert page.locator("article").count() == 4
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
