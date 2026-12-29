@@ -78,3 +78,15 @@ test("Count dropped pairs",async()=>{ assert.equal(stateTests.omitted({turns:Arr
 test("Block empty replies",async()=>{ assert.throws(()=>stateTests.append(stateTests.fresh(),"x",{message:{content:" "}}),/Empty/); });
 test("Restore editable prompt",async()=>{ const c={turns:[{text:"x"}]};stateTests.undo(c);assert.equal(c.draft,"x"); });
 test("Deduplicate recent chats",async()=>{ const c=stateTests.fresh();assert.equal(stateTests.recent([c],c).length,1); });
+
+test("Submit only plain Enter and leave composition and newlines alone", () => {
+  const events = [];
+  const form = {requestSubmit: () => events.push("submit")};
+  const key = {key: "Enter", preventDefault: () => events.push("prevent")};
+  composerTests.keyboard({...key, shiftKey: true}, form);
+  composerTests.keyboard({...key, isComposing: true}, form);
+  composerTests.keyboard({...key, key: "ŋ"}, form);
+  assert.deepEqual(events, []);
+  composerTests.keyboard(key, form);
+  assert.deepEqual(events, ["prevent", "submit"]);
+});

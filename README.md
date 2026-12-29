@@ -29,7 +29,7 @@ print(ids)
 assert tok.decode(ids) == phrase
 ```
 
-If the project helps your work, star it to find it again or choose **Watch → Custom → Releases** for updates. To contribute, fork the repo and try [punctuation handling](https://github.com/21Bhang/Dayom_Lab1/issues/239) or [keyboard navigation](https://github.com/21Bhang/Dayom_Lab1/issues/240).
+If the project helps your work, star it to find it again or choose **Watch → Custom → Releases** for updates. To contribute, fork the repo and [browse open issues](https://github.com/21Bhang/Dayom_Lab1/issues?q=is%3Aissue+is%3Aopen).
 
 ## Start here
 
