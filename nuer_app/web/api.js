@@ -20,7 +20,11 @@ export async function discover() {
   return available(await read(await fetch(catalog())));
 }
 export function validate(data,model) {
-  if (data.model!==model || typeof data.message?.content!=="string" || !data.usage)
+  const count = n => Number.isSafeInteger(n) && n >= 0;
+  if (data?.model !== model || data?.message?.role !== "assistant" ||
+      typeof data.message.content !== "string" ||
+      !["stop", "length"].includes(data.finish_reason) ||
+      !count(data.usage?.completion_tokens) || !count(data.usage?.omitted_messages))
     throw Error("Unexpected model response.");
   return data;
 }
