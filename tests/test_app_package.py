@@ -49,3 +49,13 @@ class DistributionTests(unittest.TestCase):
                 ),
                 name,
             )
+
+    def test_reject_absolute_archive_sources(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as folder:
+            outside = Path(folder).resolve() / "unrelated.txt"
+            outside.write_text("fixture", encoding="utf-8")
+            self.assertRaises(ValueError, source, str(outside))
+            self.assertRaises(ValueError, source, str(source("model.py")))
