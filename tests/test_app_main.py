@@ -60,3 +60,36 @@ class Tests(unittest.TestCase):
             data, actual = bundle["/" if name == "index.html" else "/" + name]
             self.assertTrue(data)
             self.assertEqual(actual, mime)
+
+    def test_nuer_chat_http_round_trip(self):
+        import json
+        from threading import Thread
+        from nuer_bpe import Tokenizer
+
+        tok = Tokenizer.load(config.ROOT / "data/nus/tokenizer.json")
+        model = Mock()
+        model.cfg.context = 256
+        generate = Mock(return_value=("Ɣän ŋɛ", 4, "stop"))
+        service = Service({"v5": (model, tok)}, generate)
+        request = {"model": "v5", "messages": [{"role": "user", "content": "  Ji̱n a\u0308  "}]}
+        payload = json.dumps(request, ensure_ascii=False).encode("utf-8")
+        with server(service, 0, {}) as app:
+            Thread(target=app.handle_request, daemon=True).start()
+            client = HTTPConnection(app.host, timeout=3)
+            try:
+                client.request("POST", "/api/v1/chat", payload, {"Content-Type": "application/json"})
+                response = client.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.headers.get_content_charset(), "utf-8")
+                body = response.read()
+                self.assertEqual(int(response.getheader("Content-Length")), len(body))
+            finally:
+                client.close()
+
+        generate.assert_called_once()
+        ids = generate.call_args.args[2]
+        self.assertEqual(tok.decode(ids), "Ji̱n ä")
+        data = json.loads(body.decode("utf-8"))
+        self.assertEqual(data["model"], "v5")
+        self.assertEqual(data["message"], {"role": "assistant", "content": "Ɣän ŋɛ"})
+        self.assertEqual(data["usage"]["total_tokens"], len(ids) + 4)
