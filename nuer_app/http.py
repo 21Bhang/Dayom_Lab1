@@ -32,6 +32,17 @@ def allowed(host, headers):
     )
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Invalid JSON text")
+    return result
+
+
+def reject_constant(_):
+    raise ValueError("Invalid JSON text")
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 30
 
@@ -69,7 +80,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def complete(self):
         try:
-            data = json.loads(self.rfile.read(size(self.headers)).decode())
+            data = json.loads(
+                self.rfile.read(size(self.headers)).decode(),
+                object_pairs_hook=unique_object,
+                parse_constant=reject_constant,
+            )
             result = routes.post(self.server.service, self.path, data)
         except (UnicodeError, json.JSONDecodeError, RecursionError):
             result = 400, routes.error("Invalid JSON text")

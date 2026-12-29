@@ -21,6 +21,9 @@ POST /chat accepts UTF-8 JSON. Example using the Python standard library
     with urlopen(req, timeout=60) as response:
         result = json.load(response)
     print(result["message"]["content"])
+
+Use unique keys in every JSON object. Duplicate keys, NaN and Infinity return HTTP 400.
+
 The endpoint is stateless. Start with user and alternate assistant and
 user. Append the returned message and the next user message when continuing.
 Use only role and content for each item. No server-side conversation ID
