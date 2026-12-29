@@ -27,18 +27,32 @@ function render() {
   el("scroll").scrollTop=el("scroll").scrollHeight;
   lock();
 }
+const narrow = matchMedia("(max-width: 760px)");
+function sidebar(show) {
+  el("side").classList.toggle("open", show);
+  el("menu").setAttribute("aria-expanded", String(show));
+  document.querySelector("main").inert = show;
+  if (show) el("close").focus();
+  else if (narrow.matches) el("menu").focus();
+}
+narrow.addEventListener("change", () => {
+  if (!narrow.matches || el("side").contains(document.activeElement)) sidebar(false);
+});
+el("side").onkeydown = event => {
+  if (event.key === "Escape" && narrow.matches) sidebar(false);
+};
 function open(chat) {
   active=chat;
   field.value=chat.draft;
   picker.value=chat.model;
-  el("side").classList.remove("open");
+  if (el("side").classList.contains("open")) sidebar(false);
   status("");
   render();
 }
 field.oninput=()=>{active.draft=field.value};
 el("new").onclick=picker.onchange=()=>open(state.fresh(picker.value));
-el("menu").onclick=()=>el("side").classList.add("open");
-el("close").onclick=()=>el("side").classList.remove("open");
+el("menu").onclick=()=>sidebar(true);
+el("close").onclick=()=>sidebar(false);
 el("clear").onclick=()=>{
   if (confirm("Clear all conversations in this tab?")) {
     chats=[];
