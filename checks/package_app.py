@@ -35,7 +35,10 @@ def files():
 
 
 def source(name):
-    path = ROOT / name
+    relative = Path(name)
+    if relative.anchor or ".." in relative.parts:
+        raise ValueError("Missing or unsafe input")
+    path = ROOT / relative
     if path.resolve() != path or not path.is_file():
         raise ValueError("Missing or unsafe input")
     return path
