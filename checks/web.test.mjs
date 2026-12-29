@@ -123,3 +123,38 @@ test("Give each copy control a turn number and keep the visible label", () => {
     globalThis.document = previous;
   }
 });
+
+test("Keep combining underlines attached at the sidebar title limit", () => {
+  const prefix = "a".repeat(62) + "i̱";
+  const chat = {turns: [{text: prefix + "ŋɛ"}]};
+  assert.equal(stateTests.title(chat), prefix + "…");
+  assert.equal(chat.turns[0].text, prefix + "ŋɛ");
+  assert.equal(stateTests.title({turns: [{text: prefix + "ŋ"}]}), prefix + "ŋ");
+});
+
+test("Keep first drafts discoverable without exporting unsent text", () => {
+  const chat = stateTests.fresh();
+  chat.draft = "  Ji̱n puɔl?  ";
+  assert.deepEqual(stateTests.visible([chat, stateTests.fresh()]), [chat]);
+  assert.equal(stateTests.title(chat), "Draft · Ji̱n puɔl?");
+  assert.deepEqual(exportTests.snapshot(chat).messages, []);
+  chat.draft = "  ";
+  assert.deepEqual(stateTests.visible([chat]), []);
+});
+
+test("Build requests from only the latest 15 pairs but export the entire chat", () => {
+  const chat = stateTests.fresh();
+  let reads = 0;
+  chat.turns.push({get text() { reads++; return "first"; }, reply: "old"});
+  for (let i=1; i<=15; i++) chat.turns.push({text: "q"+i, reply: "a"+i});
+  const payload = stateTests.messages(chat, "ŋ");
+  assert.equal(reads, 0);
+  assert.equal(payload.length, 31);
+  assert.deepEqual(payload[0], {role: "user", content: "q1"});
+  assert.deepEqual(payload.at(-2), {role: "assistant", content: "a15"});
+  assert.deepEqual(payload.at(-1), {role: "user", content: "ŋ"});
+  assert.equal(stateTests.omitted(chat), 2);
+  const transcript = exportTests.snapshot(chat).messages;
+  assert.equal(transcript.length, 32);
+  assert.equal(transcript[0].content, "first");
+});

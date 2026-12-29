@@ -42,6 +42,11 @@ el("side").onkeydown = event => {
   if (event.key === "Escape" && narrow.matches) sidebar(false);
 };
 function open(chat) {
+  // Retain unfinished first prompts only in the current tab.
+  if (active !== chat && !active.turns.length && active.draft.trim()) {
+    chats=state.recent(chats,active);
+  }
+  chats=state.visible(chats);
   active=chat;
   field.value=chat.draft;
   picker.value=chat.model;
@@ -55,6 +60,7 @@ el("menu").onclick=()=>sidebar(true);
 el("close").onclick=()=>sidebar(false);
 el("clear").onclick=()=>{
   if (confirm("Clear all conversations in this tab?")) {
+    active.draft="";
     chats=[];
     open(state.fresh(picker.value));
   }
