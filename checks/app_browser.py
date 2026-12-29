@@ -17,6 +17,11 @@ def check():
         page.get_by_text("● Local", exact=True).wait_for()
         if os.getenv("PREVIEW"):
             page.screenshot(path=os.environ["PREVIEW"])
+        page.fill("#text", "Ji̱n puɔl?")
+        page.select_option("#model", "v5")
+        page.get_by_role("button", name="Draft · Ji̱n puɔl?").click()
+        assert page.input_value("#model") == "v4"
+        assert page.input_value("#text") == "Ji̱n puɔl?"
         page.click(".cards button")
         page.click("#send")
         page.wait_for_selector("article:not(.user)")
