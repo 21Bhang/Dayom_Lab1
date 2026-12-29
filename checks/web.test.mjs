@@ -90,3 +90,17 @@ test("Submit only plain Enter and leave composition and newlines alone", () => {
   composerTests.keyboard(key, form);
   assert.deepEqual(events, ["prevent", "submit"]);
 });
+
+test("Only append responses with usable assistant metadata", () => {
+  const valid = {
+    model: "v4", message: {role: "assistant", content: "Ɣän"},
+    finish_reason: "stop", usage: {completion_tokens: 2, omitted_messages: 0}
+  };
+  assert.equal(apiTests.validate(valid, "v4"), valid);
+  for (const invalid of [
+    null, {...valid, model: "v5"}, {...valid, message: {role: "user", content: "ŋ"}},
+    {...valid, finish_reason: "unknown"}, {...valid, usage: {}},
+    {...valid, usage: {completion_tokens: -1, omitted_messages: 0}},
+    {...valid, usage: {completion_tokens: 1, omitted_messages: "2"}}
+  ]) assert.throws(() => apiTests.validate(invalid, "v4"), /Unexpected model response/);
+});
