@@ -71,3 +71,10 @@ class NuerTests(unittest.TestCase):
         tok = Tokenizer.load(MODEL)
         text = "I̱i̱ ɛ Ɣän ŋ ɔ Ɛ"
         self.assertEqual(tok.decode(tok.encode(text)), text)
+
+    def test_punctuation_and_spacing_survive_round_trip(self):
+        tok = Tokenizer.load(MODEL)
+        text = "  “ŋi̱?”  ‘Ɣän!’ …  "
+        ids = tok.encode(text)
+        self.assertFalse(set(ids).intersection(SPECIAL.values()))
+        self.assertEqual(tok.decode(ids), text)
