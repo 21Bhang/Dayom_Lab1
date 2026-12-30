@@ -1,5 +1,5 @@
 "use strict";
-let state, last, pending = false;
+let state, last, previous, pending = false;
 const input = el("prompt");
 function request(action, data={}) {
   return post("/pilot-api", {action, token:state?.token, task:state?.task?.id, ...data});
@@ -22,6 +22,7 @@ async function run(fn) {
 function advance(next) {
   state = next;
   last = null;
+  previous = [];
   input.value = "";
   el("thread").replaceChildren();
   el("join").reset();
@@ -51,7 +52,7 @@ el("pause").onclick = () => {
   }
 };
 el("reset").onclick = () => location.reload();
-el("rate").onclick = () => review(last);
+el("rate").onclick = () => review(last, previous);
 window.pilotRate = async data => advance(await request("rate", data));
 for (const key of ["ɛ","ɔ","ŋ","ɣ","ä","ë","ö","i̱","◌̱"]) {
   const button = node("button",key);
@@ -75,6 +76,7 @@ el("composer").onsubmit = e => {
   run(async () => {
     const first = !last;
     const result = await request("send",{text});
+    if (last) previous.push(last);
     last = {...result, text, labels:["Reply A","Reply B"]};
     const answers = node("div",undefined,"answers");
     result.outputs.forEach((output,i) => {

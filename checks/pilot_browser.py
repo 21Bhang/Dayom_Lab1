@@ -56,6 +56,15 @@ def rehearse():
                 p.screenshot(path=os.environ["PREVIEW"])
             assert p.evaluate("document.body.scrollWidth<=innerWidth")
             p.click("#rate")
+            assert p.locator("#scores select").count() == 9
+            assert p.locator("#scores details").count() == j
+            if j:
+                assert p.locator("#scores details .reply").all_text_contents() == (
+                    p.locator("#thread .reply").all_text_contents()[:2]
+                )
+                assert p.locator("#scores details b").all_text_contents() == [
+                    "Reply A", "Reply B"
+                ]
             for field in p.locator("#scores select").all():
                 field.select_option(index=2)
             p.check("input[name=consent]")

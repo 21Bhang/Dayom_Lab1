@@ -27,11 +27,25 @@ function dropdown(parent, title, name, options) {
   label.append(select);
   parent.append(label);
 }
-function review(turn) {
+function review(turn, previous = []) {
   selected = turn;
   form.reset();
   el("problem").textContent = "";
-  el("scores").replaceChildren(node("div", turn.text, "user"));
+  const scores = el("scores");
+  scores.replaceChildren();
+  if (previous.length) {
+    const context = node("details");
+    context.open = true;
+    context.append(node("summary", "Earlier messages for context"));
+    for (const prior of previous) {
+      context.append(node("div", prior.text, "user"));
+      prior.outputs.forEach((response, i) => {
+        context.append(node("b", prior.labels[i]), node("div", response.text || "[No reply]", "reply"));
+      });
+    }
+    scores.append(context, node("h3", "Replies to rate"));
+  }
+  scores.append(node("div", turn.text, "user"));
   turn.outputs.forEach((result, i) => {
     const box = node("fieldset");
     box.append(node("legend", turn.labels[i]), node("div", result.text || "[No reply]", "reply"));
