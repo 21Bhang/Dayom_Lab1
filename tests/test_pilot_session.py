@@ -64,3 +64,14 @@ class PilotTests(unittest.TestCase):
             dict(action="skip", task=self.s["task"]["id"], token="invalid"),
         )
         self.assertFalse(self.db.exists())
+
+    def test_unbalanced_history_cannot_replace_active_visit(self):
+        from pilot_plan import TASKS, VERSION
+        from pilot_store import save
+
+        for task in TASKS[:6]:
+            save(dict(code="P02", task=task["id"], version=VERSION,
+                      status="skip", order=["v4", "v5"]), self.db)
+        with self.assertRaisesRegex(ValueError, "balanced"):
+            self.p.start("P02", True)
+        self.assertEqual(self.s, self.p.state())

@@ -47,3 +47,15 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["tasks"][task]["rated"], 2)
         self.assertIn(task, result["under_reviewed_tasks"])
         self.assertEqual(report(rows)["under_reviewed_tasks"], [t["id"] for t in TASKS[1:]])
+
+    def test_reject_impossible_assignments(self):
+        from pilot_plan import TASKS, VERSION
+
+        row = dict(code="P01", task=TASKS[0]["id"], version=VERSION,
+                   status="skip", order=["v4", "v5"])
+        for invalid in (dict(code="unknown"), dict(task="unknown"), dict(status=""),
+                        dict(order=[]), dict(order=["v5", "v5"]), dict(version="old")):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                report([dict(row, **invalid)])
+        with self.assertRaises(ValueError):
+            report([row, row])

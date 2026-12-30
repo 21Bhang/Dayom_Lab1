@@ -2,7 +2,7 @@
 
 from collections import Counter
 from statistics import mean
-from pilot_plan import CODES, TASKS, VERSION
+from pilot_plan import CODES, TASKS, VERSION, validate_assignments
 from studio_feedback import FIELDS
 
 
@@ -40,8 +40,7 @@ def summary(rows):
 
 
 def report(rows):
-    if any(r["version"] != VERSION for r in rows):
-        raise ValueError("Mixed pilot versions")
+    validate_assignments(rows)
     counts = Counter(r["code"] for r in rows)
     tasks = {
         t["id"]: summary([r for r in rows if r["task"] == t["id"]]) for t in TASKS
