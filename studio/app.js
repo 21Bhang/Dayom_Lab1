@@ -69,16 +69,7 @@ el("clear").onclick = async () => {
   }
 };
 input.oninput = () => { active.draft = input.value; };
-for (const key of ["ɛ","ɔ","ŋ","ɣ","ä","ë","ö","i̱","◌̱"]) {
-  const button = node("button", key);
-  button.type = "button";
-  button.onclick = () => {
-    input.setRangeText(key.replace("◌",""), input.selectionStart, input.selectionEnd, "end");
-    input.oninput();
-    input.focus();
-  };
-  el("letters").append(button);
-}
+installLetters(input);
 for (const button of document.querySelectorAll("#ideas button")) {
   button.onclick = () => {
     input.value = button.dataset.text;

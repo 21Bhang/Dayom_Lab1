@@ -90,3 +90,28 @@ el("modal").onclose = () => {
   form.reset();
   el("scores").replaceChildren();
 };
+
+function installLetters(input) {
+  const status = el("status");
+  const warning = "Shorten your message to insert this letter or mark.";
+  input.addEventListener("input", () => {
+    if (status.textContent === warning) status.textContent = "";
+  });
+  for (const key of ["ɛ","ɔ","ŋ","ɣ","ä","ë","ö","i̱","◌̱"]) {
+    const button = node("button", key);
+    button.type = "button";
+    const value = key.replace("◌", "");
+    if (value !== key) button.setAttribute("aria-label", "Add a combining underline");
+    button.onclick = () => {
+      const start = input.selectionStart, end = input.selectionEnd;
+      if (input.value.length - (end - start) + value.length > input.maxLength) {
+        status.textContent = warning;
+      } else {
+        input.setRangeText(value, start, end, "end");
+        input.dispatchEvent(new Event("input", {bubbles: true}));
+      }
+      input.focus();
+    };
+    el("letters").append(button);
+  }
+}
