@@ -127,3 +127,20 @@ class ReviewTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             export(dest, self.db)
         self.assertEqual(dest.read_bytes(), b"existing")
+
+    def test_canonical_nuer_reaches_both_models_and_history(self):
+        text = " Ɣa\u0308n\ni\u0331 ŋɔ "
+        result = self.chats.send("blind", text)
+        for history in self.chats.get(result["id"])["histories"]:
+            self.assertEqual(history[0], "Ɣän\ni̱ ŋɔ")
+            self.assertTrue(history[1].endswith(history[0]))
+        self.chats.send("v5", "a\u0308" * 800)
+        with self.assertRaises(ValueError):
+            self.chats.send("v5", "ä" * 801)
+
+    def test_invalid_prompt_never_reaches_inference(self):
+        chats = Chats(lambda *_: self.fail("unexpected inference"))
+        for text in ("ŋ\x00", "\x0bä", "\ud800"):
+            with self.assertRaises(ValueError):
+                chats.send("blind", text)
+        self.assertFalse(chats.items)

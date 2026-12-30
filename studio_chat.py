@@ -4,6 +4,7 @@ from collections import OrderedDict
 from hashlib import sha256
 from pathlib import Path
 import secrets
+from unicodedata import category, normalize
 
 from chat_sft import reply
 from gpt_io import load_weights
@@ -46,11 +47,12 @@ class Chats:
         return self.items[uid]
 
     def send(self, mode, text, parent=None, *, blind_order=None):
-        if (
-            mode not in ("blind", "v4", "v5")
-            or not isinstance(text, str)
-            or not 1 <= len(text.strip()) <= 800
-        ):
+        if not isinstance(text, str) or mode not in ("blind", "v4", "v5"):
+            raise ValueError("Choose a model and enter 1–800 characters.")
+        if any(category(c) in ("Cc", "Cs") and c not in "\r\n\t" for c in text):
+            raise ValueError("Unsupported character in message.")
+        text = normalize("NFC", text.strip())
+        if not 1 <= len(text) <= 800:
             raise ValueError("Choose a model and enter 1–800 characters.")
         if parent is None:
             order = (
@@ -66,7 +68,7 @@ class Chats:
             order, histories = old["order"], old["histories"]
         outputs, updated = [], []
         for version, history in zip(order, histories):
-            turns = history + [text.strip()]
+            turns = history + [text]
             try:
                 answer, capped = self.respond(version, turns)
             except ValueError as exc:
