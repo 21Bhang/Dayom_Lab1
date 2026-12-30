@@ -1,5 +1,6 @@
 """Store only explicit submissions. Export locally without a web endpoint."""
 
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -49,7 +50,7 @@ def submit(chats, data, db=DB):
     record = validated(chats, data)
     uid = record["id"]
     db.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with sqlite3.connect(db) as conn:
+    with closing(sqlite3.connect(db)) as conn, conn:
         conn.execute(
             "CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, body TEXT)"
         )
@@ -62,19 +63,26 @@ def submit(chats, data, db=DB):
     return {"saved": True}
 
 
+def write_export(path, rows):
+    """Remove incomplete exports without touching an existing destination."""
+    stream = path.open("x", encoding="utf8")
+    try:
+        with stream:
+            for row in rows:
+                stream.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+
+
 def export(path, db=DB):
     if not db.exists():
         raise ValueError("No reviews saved yet.")
-    with sqlite3.connect(db) as conn, path.open("x", encoding="utf8") as out:
-        for created, body in conn.execute(
-            "SELECT created,body FROM reviews ORDER BY rowid"
-        ):
-            out.write(
-                json.dumps(
-                    dict(created_utc=created, **json.loads(body)), ensure_ascii=False
-                )
-                + "\n"
-            )
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
+        rows = conn.execute("SELECT created,body FROM reviews ORDER BY rowid")
+        write_export(path, (
+            dict(created_utc=created, **json.loads(body)) for created, body in rows
+        ))
 
 
 if __name__ == "__main__":
