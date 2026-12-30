@@ -30,3 +30,20 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["skipped"], 1)
         self.assertEqual(result["rated"], 0)
         self.assertNotIn("private text", str(result))
+
+    def test_coverage_counts_skips_only_as_attempts(self):
+        from pilot_plan import CODES, TASKS, VERSION
+
+        task = TASKS[0]["id"]
+        rows = [
+            dict(code=code, task=task, version=VERSION, order=["v4", "v5"],
+                 status="rate", choice="tie", ratings=[dict.fromkeys(FIELDS, 4)] * 2)
+            for code in CODES[:3]
+        ]
+        rows.append(dict(code=CODES[3], task=task, version=VERSION,
+                         order=["v5", "v4"], status="skip"))
+        result = report(rows[1:])
+        self.assertEqual(result["overall"]["attempted"], 3)
+        self.assertEqual(result["tasks"][task]["rated"], 2)
+        self.assertIn(task, result["under_reviewed_tasks"])
+        self.assertEqual(report(rows)["under_reviewed_tasks"], [t["id"] for t in TASKS[1:]])

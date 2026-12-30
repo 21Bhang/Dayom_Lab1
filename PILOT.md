@@ -26,6 +26,10 @@ ordinary chat ratings. To see counts and scores without exporting text run
 
     python pilot_admin.py report
 
+Each attempted task is either rated or skipped. The report lists task IDs
+with fewer than three ratings in `under_reviewed_tasks`. Check this list
+even when visits are complete, since a completed visit can include skips.
+
 For authorized private analysis only, use a fresh filename for the raw
 export. It includes the model mapping. Keep it away from reviewers.
 
