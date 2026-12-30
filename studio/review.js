@@ -62,10 +62,14 @@ el("dismiss").onclick = () => el("modal").close();
 el("modal").oncancel = event => { if (el("save").disabled) event.preventDefault(); };
 form.onsubmit = async event => {
   event.preventDefault();
+  if (form.hasAttribute("aria-busy")) return;
   const values = new FormData(form);
   const ratings = selected.outputs.map((_, i) =>
     Object.fromEntries(dimensions.map(k => [k, Number(values.get(k+i))])));
-  el("save").disabled = el("dismiss").disabled = true;
+  const controls = [...form.elements].filter(control => !control.disabled);
+  form.setAttribute("aria-busy", "true");
+  el("problem").textContent = "";
+  for (const control of controls) control.disabled = true;
   try {
     const payload = {id:selected.id, ratings, choice:values.get("choice"),
       consent:values.has("consent"), dialect:values.get("dialect"),
@@ -82,7 +86,9 @@ form.onsubmit = async event => {
   } catch (err) {
     el("problem").textContent = err.message;
   } finally {
-    el("save").disabled = el("dismiss").disabled = false;
+    for (const control of controls) control.disabled = false;
+    form.removeAttribute("aria-busy");
+    if (el("modal").open) el("save").focus();
   }
 };
 el("modal").onclose = () => {

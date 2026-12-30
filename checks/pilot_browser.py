@@ -24,6 +24,7 @@ def rehearse():
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.on("dialog", lambda dialog: dialog.accept())
         p.goto("http://" + app.host)
+
         def check_letters():
             p.fill("#prompt", "ŋ" * 799)
             letter = p.get_by_role("button", name="i̱", exact=True)
@@ -90,6 +91,23 @@ def rehearse():
             for field in p.locator("#scores select").all():
                 field.select_option(index=2)
             p.check("input[name=consent]")
+            if i == 0:
+                # Hold a single save, then simulate a recoverable storage failure.
+                held = []
+                p.route("**/pilot-api", lambda route: held.append(route), times=1)
+                p.fill("textarea[name=correction]", "Ɣän")
+                with p.expect_request("**/pilot-api"):
+                    p.click("#save")
+                p.wait_for_selector("#feedback[aria-busy=true]")
+                assert p.locator("#feedback :enabled").count() == 0
+                p.keyboard.press("Escape")
+                assert p.is_visible("#modal")
+                p.wait_for_function("document.querySelector('#save').disabled")
+                held[0].fulfill(status=500, json={"error": "Retry save"})
+                p.get_by_text("Retry save", exact=True).wait_for()
+                assert p.input_value("textarea[name=correction]") == "Ɣän"
+                assert p.is_checked("input[name=consent]")
+                p.wait_for_selector("#save:focus")
             p.click("#save")
             p.wait_for_selector("#modal", state="hidden")
         p.wait_for_selector("#done")
