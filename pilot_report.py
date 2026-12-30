@@ -29,6 +29,7 @@ def summary(rows):
                     by_reader.append(mean(values))
             scores[model][field] = round(mean(by_reader), 3) if by_reader else None
     return dict(
+        attempted=len(rows),
         rated=len(rated),
         skipped=len(rows) - len(rated),
         speakers=len({r["code"] for r in rated}),
@@ -42,12 +43,14 @@ def report(rows):
     if any(r["version"] != VERSION for r in rows):
         raise ValueError("Mixed pilot versions")
     counts = Counter(r["code"] for r in rows)
+    tasks = {
+        t["id"]: summary([r for r in rows if r["task"] == t["id"]]) for t in TASKS
+    }
     return dict(
         version=VERSION,
         planned=len(CODES) * len(TASKS),
         completed_visits=sum(n == len(TASKS) for n in counts.values()),
         overall=summary(rows),
-        tasks={
-            t["id"]: summary([r for r in rows if r["task"] == t["id"]]) for t in TASKS
-        },
+        tasks=tasks,
+        under_reviewed_tasks=[key for key, result in tasks.items() if result["rated"] < 3],
     )
