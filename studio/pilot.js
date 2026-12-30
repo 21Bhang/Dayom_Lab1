@@ -4,6 +4,12 @@ const input = el("prompt");
 function request(action, data={}) {
   return post("/pilot-api", {action, token:state?.token, task:state?.task?.id, ...data});
 }
+function focusVisit() {
+  if (!state) return el("code").focus();
+  if (state.finished) return el("reset").focus();
+  (el("rate").hidden ? input : el("rate")).focus();
+}
+el("modal").addEventListener("close", focusVisit);
 async function run(fn) {
   if (pending) return;
   pending = true;
@@ -17,6 +23,7 @@ async function run(fn) {
   } finally {
     pending = false;
     document.querySelector("main").inert = false;
+    focusVisit();
   }
 }
 function advance(next) {

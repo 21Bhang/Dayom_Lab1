@@ -35,6 +35,8 @@ def rehearse():
         join()
         for i in range(10):
             p.get_by_text(f"Task {i + 1} of 10", exact=True).wait_for()
+            p.wait_for_selector("#prompt:focus")
+            assert p.get_by_role("progressbar", name=f"Task {i + 1} of 10").count() == 1
             if i == 2:
                 p.click("#pause")
                 p.wait_for_selector("#join")
@@ -51,7 +53,9 @@ def rehearse():
                 p.click("#send")
                 p.locator("article").nth(j * 2 + 1).wait_for()
                 if p.is_visible("#rate"):
+                    p.wait_for_selector("#rate:focus")
                     break
+                p.wait_for_selector("#prompt:focus")
             if i == 0 and os.getenv("PREVIEW"):
                 p.screenshot(path=os.environ["PREVIEW"])
             assert p.evaluate("document.body.scrollWidth<=innerWidth")
@@ -71,6 +75,7 @@ def rehearse():
             p.click("#save")
             p.wait_for_selector("#modal", state="hidden")
         p.wait_for_selector("#done")
+        p.wait_for_selector("#reset:focus")
         rows = records(app.pilot.db)
         assert len(rows) == 10 and sum(r["status"] == "rate" for r in rows) == 9
         assert not errors, errors
