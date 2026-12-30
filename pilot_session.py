@@ -1,7 +1,7 @@
 """Single-station pilot. Never expose the mapping to browser clients."""
 
 import secrets
-from pilot_plan import plan, VERSION
+from pilot_plan import plan, validate_assignments, VERSION
 from pilot_store import DB, records, save
 from studio_chat import Chats
 from studio_feedback import validated
@@ -23,9 +23,9 @@ class Pilot:
         if consent is not True:
             raise ValueError("Voluntary consent required.")
         tasks = plan(code)
-        previous = [r for r in records(self.db) if r["code"] == code]
-        if any(r["version"] != VERSION for r in previous):
-            raise ValueError("Archive the previous pilot before changing versions.")
+        rows = records(self.db)
+        validate_assignments(rows)
+        previous = [r for r in rows if r["code"] == code]
         self.stop()
         self.code, self.token = code, secrets.token_hex(16)
         done = {r["task"] for r in previous}
