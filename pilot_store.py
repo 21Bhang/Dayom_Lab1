@@ -2,7 +2,7 @@
 
 import json
 import sqlite3
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 DB = Path(__file__).parent / "runs/pilot/pilot.sqlite3"
@@ -24,7 +24,7 @@ def connect(db):
 def records(db=DB):
     if not db.exists():
         return []
-    with connect(db) as conn:
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)) as conn:
         return [
             json.loads(row[0])
             for row in conn.execute("SELECT body FROM pilot ORDER BY rowid")
@@ -43,5 +43,7 @@ def save(row, db=DB):
 
 
 def withdraw(code, db=DB):
-    with connect(db) as conn:
+    if not db.exists():
+        raise FileNotFoundError("Pilot database missing. Check the station before withdrawal.")
+    with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=rw", uri=True)) as conn, conn:
         return conn.execute("DELETE FROM pilot WHERE code=?", (code,)).rowcount

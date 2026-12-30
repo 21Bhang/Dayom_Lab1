@@ -75,3 +75,19 @@ class PilotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "balanced"):
             self.p.start("P02", True)
         self.assertEqual(self.s, self.p.state())
+
+    def test_missing_withdrawal_does_not_create_storage(self):
+        path = self.db.parent / "missing" / "pilot.sqlite3"
+        with self.assertRaises(FileNotFoundError):
+            withdraw("P01", path)
+        self.assertFalse(path.parent.exists())
+
+    def test_wrong_database_is_never_initialized_by_admin_operations(self):
+        import sqlite3
+
+        path = self.db.with_name("other #1.db")
+        path.touch()
+        for operation in (lambda: records(path), lambda: withdraw("P01", path)):
+            with self.assertRaises(sqlite3.OperationalError):
+                operation()
+            self.assertEqual(path.stat().st_size, 0)

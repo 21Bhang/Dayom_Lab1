@@ -36,7 +36,9 @@ export. It includes the model mapping. Keep it away from reviewers.
     python pilot_admin.py export runs/pilot/private.jsonl
 
 For a requested withdrawal stop the server and replace P03 with the
-actual code. This permanently removes that code's rows. Remove any prior
+actual code. If the database is missing, check the station and path before
+retrying. A missing database cannot confirm a withdrawal. A successful
+withdrawal permanently removes that code's rows. Remove any prior
 exports separately. Saved reviews do not grant training permission.
 
     python pilot_admin.py withdraw P03 --confirm DELETE
