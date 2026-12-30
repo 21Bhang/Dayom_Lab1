@@ -29,7 +29,7 @@ function render() {
     : "Chat with Nuer GPT " + active.mode + " and review its replies.";
   const list = el("messages");
   list.replaceChildren();
-  for (const turn of active.turns) {
+  for (const [index, turn] of active.turns.entries()) {
     const answers = node("div", undefined, "answers");
     turn.outputs.forEach((result, i) => {
       const card = node("article");
@@ -39,7 +39,7 @@ function render() {
     });
     const button = node("button", turn.saved ? "✓ Feedback saved" : "Rate replies", "rate");
     button.disabled = !!turn.saved || busy;
-    button.onclick = () => review(turn);
+    button.onclick = () => review(turn, active.turns.slice(0, index));
     list.append(node("div", turn.text, "user"), answers, button);
   }
   el("scroll").scrollTop = el("scroll").scrollHeight;
