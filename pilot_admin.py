@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from studio_feedback import write_export
 from pilot_plan import CODES
 from pilot_report import report
 from pilot_store import records, withdraw
@@ -22,9 +23,7 @@ def main():
     elif args.action == "report":
         print(json.dumps(report(records()), indent=2))
     else:
-        with args.file.open("x", encoding="utf8") as stream:
-            for row in records():
-                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+        write_export(args.file, records())
 
 
 if __name__ == "__main__":

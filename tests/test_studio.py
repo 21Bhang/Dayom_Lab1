@@ -111,3 +111,19 @@ class ReviewTests(unittest.TestCase):
         for output in self.first["outputs"]:
             self.assertNotIn("model", output)
             self.assertNotIn("version", output)
+
+    def test_failed_export_removes_partial_file_and_preserves_existing_files(self):
+        from contextlib import closing
+        import sqlite3
+
+        submit(self.chats, self.data, self.db)
+        with closing(sqlite3.connect(self.db)) as conn, conn:
+            conn.execute("INSERT INTO reviews(id,body) VALUES ('bad','{')")
+        dest = self.db.with_suffix(".jsonl")
+        with self.assertRaises(json.JSONDecodeError):
+            export(dest, self.db)
+        self.assertFalse(dest.exists())
+        dest.write_bytes(b"existing")
+        with self.assertRaises(FileExistsError):
+            export(dest, self.db)
+        self.assertEqual(dest.read_bytes(), b"existing")
