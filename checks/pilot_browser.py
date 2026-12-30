@@ -24,6 +24,23 @@ def rehearse():
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.on("dialog", lambda dialog: dialog.accept())
         p.goto("http://" + app.host)
+        def check_letters():
+            p.fill("#prompt", "ŋ" * 799)
+            letter = p.get_by_role("button", name="i̱", exact=True)
+            letter.click()
+            assert p.input_value("#prompt") == "ŋ" * 799
+            assert "Shorten" in p.inner_text("#status")
+            p.locator("#prompt").evaluate("t => t.setSelectionRange(798, 799)")
+            letter.click()
+            assert p.input_value("#prompt") == "ŋ" * 798 + "i̱"
+            assert not p.inner_text("#status")
+            p.wait_for_selector("#prompt:focus")
+            p.fill("#prompt", "ɛ")
+            p.get_by_role("button", name="Add a combining underline").click()
+            assert p.input_value("#prompt") == "ɛ̱"
+            p.fill("#prompt", "")
+
+        check_letters()
         p.click("a[href='/pilot']")
 
         def join():
@@ -33,6 +50,7 @@ def rehearse():
             p.wait_for_selector("#visit")
 
         join()
+        check_letters()
         for i in range(10):
             p.get_by_text(f"Task {i + 1} of 10", exact=True).wait_for()
             p.wait_for_selector("#prompt:focus")

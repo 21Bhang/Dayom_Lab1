@@ -61,15 +61,7 @@ el("pause").onclick = () => {
 el("reset").onclick = () => location.reload();
 el("rate").onclick = () => review(last, previous);
 window.pilotRate = async data => advance(await request("rate", data));
-for (const key of ["ɛ","ɔ","ŋ","ɣ","ä","ë","ö","i̱","◌̱"]) {
-  const button = node("button",key);
-  button.type = "button";
-  button.onclick = () => {
-    input.setRangeText(key.replace("◌",""),input.selectionStart,input.selectionEnd,"end");
-    input.focus();
-  };
-  el("letters").append(button);
-}
+installLetters(input);
 input.onkeydown = e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
     e.preventDefault();
