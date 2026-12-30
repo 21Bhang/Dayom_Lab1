@@ -30,16 +30,16 @@
 </section>
 <section id="visit" hidden>
 <div class="rail"><strong id="step"></strong><button id="pause">Pause &amp; exit</button></div>
-<progress id="progress" max="10" value="0"></progress>
+<progress aria-labelledby="step" id="progress" max="10" value="0"></progress>
 <div class="task"><h2 id="title"></h2><div id="instruction"></div></div>
 <div id="thread" aria-live="polite"></div>
 </section>
-<section id="done" hidden><h1>Thank you</h1><p>You’ve reached the end. Please give the device back to the facilitator.</p><button id="reset" class="primary">Close session</button></section>
+<section id="done" hidden><h1>Thank you</h1><p id="done-message">You’ve reached the end. Please give the device back to the facilitator.</p><button id="reset" aria-describedby="done-message" class="primary">Close session</button></section>
 </div>
 <div id="status" role="status"></div>
 <div class="dock" hidden id="dock">
 <form id="composer" autocomplete="off">
-<textarea lang="nus" spellcheck="false" id="prompt" maxlength="800" rows="2" placeholder="Write a message in Nuer…" aria-label="Nuer message"></textarea>
+<textarea lang="nus" spellcheck="false" id="prompt" aria-describedby="step title instruction" maxlength="800" rows="2" placeholder="Write a message in Nuer…" aria-label="Nuer message"></textarea>
 <div class="tools"><div id="letters"></div><button id="send" aria-label="Send message"><svg><use href="#arrow"/></svg></button></div>
 </form>
 <div class="rail"><button id="skip">Skip task</button><button id="rate" class="primary" hidden>Review A and B</button></div>
