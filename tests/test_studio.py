@@ -144,3 +144,33 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 chats.send("blind", text)
         self.assertFalse(chats.items)
+
+    def test_pilot_http_refuses_ambiguous_consent_and_malformed_bodies(self):
+        with server(respond, 0) as app:
+            app.pilot.db = self.db
+            threading.Thread(target=app.serve_forever, daemon=True).start()
+
+            def start(extra, mime="application/json", length=None):
+                body = ('{"action":"start","code":"P01",' + extra + ',"consent":true}').encode()
+                conn = http.client.HTTPConnection(app.host, timeout=3)
+                try:
+                    conn.request("POST", "/pilot-api", body, {
+                        "Content-Type": mime, "Origin": "http://" + app.host,
+                        "Content-Length": length or str(len(body)),
+                    })
+                    result = conn.getresponse()
+                    result.read()
+                    return result.status
+                finally:
+                    conn.close()
+
+            try:
+                for field in ('"consent":false', '"meta":{"a":1,"a":2}',
+                              '"n":NaN', '"n":Infinity', '"n":1e999'):
+                    self.assertEqual(start(field), 400)
+                self.assertEqual(start('"x":1', length="+3"), 400)
+                self.assertEqual(start('"x":1', "application/json; charset=utf-16"), 403)
+                self.assertIsNone(app.pilot.token)
+                self.assertEqual(start('"x":"ŋ"', "application/json; charset=UTF-8"), 200)
+            finally:
+                app.shutdown()

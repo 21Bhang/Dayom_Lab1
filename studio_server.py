@@ -26,6 +26,17 @@ ASSETS.update(
 )
 
 
+def unique_object(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return result
+
+
+def invalid_number(_):
+    raise ValueError("Invalid JSON number")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -54,17 +65,30 @@ class Handler(BaseHTTPRequestHandler):
         if (
             self.headers.get("Host") != self.server.host
             or self.headers.get("Origin") != "http://" + self.server.host
-            or self.headers.get("Content-Type") != "application/json"
+            or len(self.headers.get_all("Content-Type", [])) != 1
+            or self.headers.get_content_type() != "application/json"
+            or self.headers.get_content_charset("utf-8") != "utf-8"
         ):
             return self.respond(403, {})
         try:
-            size = int(self.headers.get("Content-Length", "0"))
+            lengths = self.headers.get_all("Content-Length", [])
+            if (len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit()
+                    or "Transfer-Encoding" in self.headers):
+                return self.respond(400, {"error": "Expected one decimal body length."})
+            size = int(lengths[0])
             if not 0 < size <= 32000:
                 return self.respond(413, {})
-            data = json.loads(self.rfile.read(size))
+            body = self.rfile.read(size)
+            if len(body) != size:
+                raise ValueError("Incomplete body")
+            data = json.loads(body.decode("utf-8"), object_pairs_hook=unique_object,
+                              parse_constant=invalid_number)
             if not isinstance(data, dict):
-                return self.respond(400, {})
-            json.dumps(data, ensure_ascii=False).encode()
+                raise ValueError("Expected object")
+            json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
+        except (ValueError, RecursionError):
+            return self.respond(400, {"error": "Expected a valid UTF-8 JSON object."})
+        try:
             with self.server.lock:
                 chats = self.server.chats
                 if self.path == "/pilot-api":
