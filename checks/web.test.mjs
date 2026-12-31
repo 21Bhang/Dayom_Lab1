@@ -166,3 +166,14 @@ test("Handle non-JSON and null responses while preserving cancellation", async (
   const abort = new DOMException("Stopped","AbortError");
   await assert.rejects(read(()=>{throw abort}), e=>e===abort);
 });
+
+test("Keep unique supported options in discovery order", () => {
+  const original = globalThis.Option;
+  try {
+    globalThis.Option = class { constructor(label,id){ this.value=id; } };
+    const select = {replaceChildren(...items){ this.items=items; }};
+    preferencesTests.populate(select,[null,{id:"v5"},{id:"v5"},{id:"other"}]);
+    assert.deepEqual(select.items.map(item=>item.value),["v5"]);
+    assert.throws(()=>preferencesTests.populate(select,[null,{}]),/supported/);
+  } finally { globalThis.Option=original; }
+});
