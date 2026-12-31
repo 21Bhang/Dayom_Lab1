@@ -5,6 +5,7 @@ from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unicodedata
 
 from core.corpus_chunks import chunker
@@ -23,6 +24,19 @@ def digest(path):
 
 
 def prepare(paths, out, column=None, context=256):
+    if out.exists():
+        raise FileExistsError(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent, prefix=".prepare-") as folder:
+        stage = Path(folder) / "prepared"
+        info = _build(paths, stage, column, context)
+        if out.exists():
+            raise FileExistsError(out)
+        stage.rename(out)
+        return info
+
+
+def _build(paths, out, column, context):
     tokenizer = ROOT / "tokenizer.json"
     split = chunker(Tokenizer.load(tokenizer), context)
     train = frozen("train")
