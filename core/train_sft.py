@@ -9,7 +9,7 @@ import torch
 from gpt_io import load_weights, save_weights
 from sft_format import batches, encode
 from core.train_metrics import evaluate
-from core.train_state import rate, save_state, restore
+from core.train_state import rate, save_state, restore, write_metrics
 
 
 def read_split(folder, name):
@@ -87,6 +87,7 @@ def train(
         state = restore(latest, model, optimizer, config)
         if not (out / "best.pt").is_file():
             raise FileNotFoundError("Missing best.pt")
+        write_metrics(out, state)
     else:
         out.mkdir(parents=True, exist_ok=False)
         state = dict(
@@ -138,7 +139,7 @@ def train(
         else:
             state["stale"] += 1
         save_state(latest, model, optimizer, state, device)
-        (out / "metrics.json").write_text(json.dumps(state, indent=2), encoding="utf8")
+        write_metrics(out, state)
     return state
 
 

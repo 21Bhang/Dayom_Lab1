@@ -2,7 +2,6 @@
 
 import argparse
 from hashlib import sha256
-import json
 import math
 from pathlib import Path
 import time
@@ -12,7 +11,7 @@ import torch
 from gpt_io import BPE, DATA, from_tokenizer, save_weights
 from core.train_data import corpus, batches
 from core.train_metrics import bigram_loss, evaluate
-from core.train_state import rate, restore, save_state
+from core.train_state import rate, restore, save_state, write_metrics
 
 
 def run(
@@ -106,6 +105,7 @@ def run(
         p = restore(latest, model, optimizer, config)
         if not best.exists():
             raise FileNotFoundError(best)
+        write_metrics(out, p)
     else:
         out.mkdir(parents=True, exist_ok=False)
         p = dict(
@@ -171,9 +171,7 @@ def run(
                 p["stale"] += 1
             p["seconds"] = elapsed + time.monotonic() - start
             save_state(latest, model, optimizer, p, device)
-            (out / "metrics.json").write_text(
-                json.dumps(p, indent=2) + "\n", encoding="utf-8"
-            )
+            write_metrics(out, p)
     return p
 
 
