@@ -48,3 +48,18 @@ class Tests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "Invalid vocabulary"):
                 fit(Tok(), ["a", "b", "c"], 128)
+
+    def test_preserve_longest_suffix_and_avoid_repeated_tokenization(self):
+        from unittest.mock import Mock
+
+        turns = ["x", "y"] * 13 + ["oversized", "reply", "Ɣän", "i̱", "ŋ"]
+        tok = Mock(wraps=Tok())
+        expected = prompt(Tok(), turns[-3:], 256)
+        self.assertEqual(fit(tok, turns, len(expected)), (expected, 28))
+        self.assertEqual(tok.encode.call_count, 5)
+        for limit in range(4, 120):
+            for offset, suffix in candidates(turns):
+                reference = attempt(Tok(), suffix, limit)
+                if reference is not None:
+                    self.assertEqual(fit(Tok(), turns, limit), (reference, offset))
+                    break

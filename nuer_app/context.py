@@ -1,4 +1,4 @@
-from sft_format import encode
+from sft_format import encode, turn_ids
 
 
 def budget(context, limit):
@@ -32,11 +32,25 @@ def attempt(tok, turns, available):
 
 
 def fit(tok, turns, available):
-    for offset, suffix in candidates(turns):
-        ids = attempt(tok, suffix, available)
-        if ids is not None:
-            return ids, offset
-    raise ValueError("Shorten the latest message or lower the reply limit.")
+    validate(turns)
+    check_text(turns)
+    offset = len(turns) - 1
+    latest = attempt(tok, turns[offset:], available)
+    if latest is None:
+        raise ValueError("Shorten the latest message or lower the reply limit.")
+    # Only contiguous pairs can precede the latest prompt. Stop at the first
+    # pair that would overflow, without re-encoding any newer turns.
+    parts = [latest]
+    remaining = available - len(latest)
+    while offset:
+        pair = turn_ids(tok, turns[offset - 2], "user")
+        pair.extend(turn_ids(tok, turns[offset - 1], "assistant"))
+        if len(pair) > remaining:
+            break
+        parts.append(pair)
+        remaining -= len(pair)
+        offset -= 2
+    return [token for part in reversed(parts) for token in part], offset
 
 
 def usage(ids, offset):
@@ -49,6 +63,5 @@ def check_text(turns):
 
 
 def pack(tok, turns, context, limit):
-    check_text(turns)
     ids, offset = fit(tok, turns, budget(context, limit))
     return ids, usage(ids, offset)

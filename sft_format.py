@@ -5,20 +5,21 @@ import unicodedata
 from nuer_bpe import SPECIAL
 
 
+def turn_ids(tokenizer, text, role):
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Empty turn")
+    body = tokenizer.encode(unicodedata.normalize("NFC", text.strip()))
+    return [SPECIAL[role], *body, SPECIAL["end"]]
+
+
 def encode(tokenizer, turns, context, prompt=False):
     if not turns or len(turns) % 2 != int(prompt):
         raise ValueError("Expected alternating user and assistant turns")
     ids, labels = [], []
     for i, text in enumerate(turns):
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError("Empty turn")
-        role = "assistant" if i % 2 else "user"
-        body = tokenizer.encode(unicodedata.normalize("NFC", text.strip())) + [
-            SPECIAL["end"]
-        ]
-        ids.extend([SPECIAL[role], *body])
-        labels.append(-100)
-        labels.extend(body if i % 2 else [-100] * len(body))
+        turn = turn_ids(tokenizer, text, "assistant" if i % 2 else "user")
+        ids.extend(turn)
+        labels.extend([-100, *turn[1:]] if i % 2 else [-100] * len(turn))
     if prompt:
         ids.append(SPECIAL["assistant"])
         if len(ids) > context:
