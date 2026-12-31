@@ -210,3 +210,12 @@ test("Changing a displayed token cannot corrupt later encodings", async () => {
   assert.deepEqual(tokens[1].bytes,[201,155]);
   assert.deepEqual(encode("ɛ")[0].bytes,[201,155]);
 });
+
+test("Reject inconsistent usage before rendering context warnings", () => {
+  const response={model:"v5",message:{role:"assistant",content:"ŋ"},finish_reason:"stop",
+    usage:{prompt_tokens:6,completion_tokens:2,total_tokens:8,omitted_messages:2}};
+  assert.equal(apiTests.validate(response,"v5"),response);
+  for (const change of [{omitted_messages:1},{omitted_messages:32},{total_tokens:7}]) {
+    assert.throws(()=>apiTests.validate({...response,usage:{...response.usage,...change}},"v5"));
+  }
+});
