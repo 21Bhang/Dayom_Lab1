@@ -124,7 +124,9 @@ class NuerGPT(nn.Module):
             ids = prompt
             for _ in range(max_new_tokens):
                 logits, _ = self(ids[:, -self.cfg.context :])
-                scores = logits[:, -1, :]
+                scores = logits[:, -1, :].clone()
+                if not torch.isfinite(scores).all():
+                    raise FloatingPointError("Non-finite next-token scores")
                 scores[:, [SPECIAL["user"], SPECIAL["assistant"]]] = -torch.inf
                 if temperature == 0:
                     token = scores.argmax(dim=-1, keepdim=True)

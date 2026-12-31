@@ -101,3 +101,17 @@ class GPTTests(unittest.TestCase):
 
         cfg = GPTConfig()
         self.assertRaises(ValueError, dataclasses.replace, cfg, width=127)
+
+    def test_generation_stops_on_nonfinite_scores_before_sampling(self):
+        prompt = torch.tensor([[97]])
+        for temp in (0.0, 0.6):
+            for invalid in (float("nan"), float("inf"), -float("inf")):
+                scores = torch.zeros(1, 1, self.tok.size)
+                scores[..., 97] = invalid
+                with self.subTest(temp=temp, invalid=invalid), patch.object(
+                    self.model, "forward", return_value=(scores, None)
+                ):
+                    with self.assertRaisesRegex(FloatingPointError, "next-token"):
+                        self.model.generate(prompt, 1, temperature=temp)
+                    self.assertTrue(self.model.training)
+                    self.assertEqual(scores[0, 0, SPECIAL["user"]].item(), 0)
