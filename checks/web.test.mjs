@@ -177,3 +177,17 @@ test("Keep unique supported options in discovery order", () => {
     assert.throws(()=>preferencesTests.populate(select,[null,{}]),/supported/);
   } finally { globalThis.Option=original; }
 });
+
+test("Insert complete Nuer keypad glyphs within the native limit", () => {
+  const field = {value:"ŋɛ",maxLength:3,selectionStart:2,selectionEnd:2,
+    focus(){}, setCustomValidity(s){this.error=s;}, reportValidity(){assert.ok(this.error);},
+    setRangeText(v,i,j){this.value=this.value.slice(0,i)+v+this.value.slice(j);},
+    dispatchEvent(){this.changed=true;}};
+  composerTests.insert(field,"i̱");
+  assert.equal(field.value,"ŋɛ");
+  assert.equal(field.error,"");
+  field.selectionStart=1;
+  composerTests.insert(field,"i̱");
+  assert.equal(field.value,"ŋi̱");
+  assert.ok(field.changed);
+});
