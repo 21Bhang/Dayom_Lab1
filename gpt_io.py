@@ -1,5 +1,6 @@
 """Bridge between Dayom byte BPE, text batches and inference checkpoints."""
 
+from codecs import getincrementaldecoder
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
@@ -38,12 +39,15 @@ def text_batch(tokenizer, texts, context=256):
     return inputs, targets
 
 
-def decode_generated(tokenizer, ids):
+def decode_generated(tokenizer, ids, *, final=True):
     """A sampled sequence may end mid-character or contain invalid UTF-8."""
     raw = b"".join(
         tokenizer.vocab[int(i)] for i in ids if int(i) not in SPECIAL.values()
     )
-    return raw.decode("utf-8", errors="replace")
+    # At a token cap, withhold only the unfinished byte prefix. Complete
+    # characters (even a literal U+FFFD) and invalid bytes are still visible.
+    decoder = getincrementaldecoder("utf-8")(errors="replace")
+    return decoder.decode(raw, final=final)
 
 
 def save_weights(path, model, tokenizer_path=BPE):
