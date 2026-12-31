@@ -191,3 +191,13 @@ test("Insert complete Nuer keypad glyphs within the native limit", () => {
   assert.equal(field.value,"ŋi̱");
   assert.ok(field.changed);
 });
+
+test("Keep unusable replies out of subsequent requests", () => {
+  const chat=stateTests.fresh();
+  chat.draft="ŋ";
+  for (const content of ["a\0b","\ud800","ɛ".repeat(1201)]) {
+    assert.throws(()=>stateTests.append(chat,"ŋ",{message:{content}}),/history/);
+    assert.equal(chat.draft,"ŋ");
+    assert.equal(chat.turns.length,0);
+  }
+});
