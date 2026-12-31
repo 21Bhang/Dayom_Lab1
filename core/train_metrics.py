@@ -19,13 +19,21 @@ def bigram_loss(train, valid, vocab, alpha=0.01):
 
 @torch.no_grad()
 def evaluate(model, batches, device):
+    training = model.training
     model.eval()
-    total = tokens = 0
-    for x, y in batches:
-        n = int((y != -100).sum())
-        loss = model(x.to(device), y.to(device))[1].item()
-        if not math.isfinite(loss):
-            raise FloatingPointError("Non-finite validation loss")
-        total += n * loss
-        tokens += n
-    return total / tokens
+    try:
+        total = tokens = 0
+        for x, y in batches:
+            n = int((y != -100).sum())
+            if not n:
+                continue
+            loss = model(x.to(device), y.to(device))[1].item()
+            if not math.isfinite(loss):
+                raise FloatingPointError("Non-finite validation loss")
+            total += n * loss
+            tokens += n
+        if not tokens:
+            raise ValueError("Validation requires at least one scored token")
+        return total / tokens
+    finally:
+        model.train(training)
