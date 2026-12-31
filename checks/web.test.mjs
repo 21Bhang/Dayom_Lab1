@@ -253,3 +253,26 @@ test("Fallback title truncation keeps joined characters intact", () => {
     }
   } finally { Intl.Segmenter=original; }
 });
+
+test("Report only the newest copy attempt for each status area", async () => {
+  const previous=Object.getOwnPropertyDescriptor(globalThis,"navigator");
+  let reject;
+  const messages=[], status=value=>messages.push(value);
+  try {
+    Object.defineProperty(globalThis,"navigator",{configurable:true,value:{clipboard:{
+      writeText:text=>text==="ŋ" ? Promise.resolve() : new Promise((_,fail)=>{reject=fail;})
+    }}});
+    const first=renderTests.copy("ɛ",status);
+    await renderTests.copy("ŋ",status);
+    reject(Error("denied"));
+    await first;
+    assert.deepEqual(messages,["Copied."]);
+    const last=renderTests.copy("ɛ",status);
+    reject(Error("denied"));
+    await last;
+    assert.match(messages[1],/manually/);
+  } finally {
+    if (previous) Object.defineProperty(globalThis,"navigator",previous);
+    else delete globalThis.navigator;
+  }
+});
