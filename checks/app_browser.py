@@ -28,6 +28,22 @@ def check():
         page.once("dialog", lambda d: d.accept())
         page.click(".cards button")
         assert page.input_value("#text") == "Malɛ! Ji̱n puɔl?"
+        # Hold the request so even a fast local model cannot race cancellation.
+        held = []
+        page.route("**/api/v1/chat", lambda route: held.append(route))
+        for key in ("Escape", "Enter"):
+            with page.expect_request("**/api/v1/chat"):
+                page.click("#send")
+            page.wait_for_selector("#stop:focus")
+            assert page.get_attribute("#messages", "aria-busy") == "true"
+            page.keyboard.press(key)
+            page.wait_for_selector("#text:focus")
+            assert page.get_attribute("#messages", "aria-busy") == "false"
+            assert page.input_value("#text") == "Malɛ! Ji̱n puɔl?"
+            assert page.locator("article").count() == 0
+            assert "preserved" in page.inner_text("#status")
+            held.pop().abort()
+        page.unroute("**/api/v1/chat")
         page.click("#send")
         page.wait_for_selector("article:not(.user)")
         assert page.inner_text("article b") == "Nuer GPT v4"

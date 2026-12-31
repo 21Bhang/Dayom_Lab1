@@ -41,6 +41,14 @@ Errors carry an error string. For 400 check message order and length or
 reduce max_tokens. For 403 use the printed loopback address. For 404
 check the route. For 415 send application/json. For 500 restart the
 local process and check both weight files.
+
+## Stop waiting for a reply
+
+In the browser, press Escape or activate Stop while a reply is pending.
+The draft stays in the composer and the canceled answer stays out of the
+transcript. Canceling the HTTP request can leave the local model finishing
+the current generation, so a retry may briefly wait for it.
+
 ## Startup troubleshooting
 
 Use the extracted folder containing nuer_app and the root Python modules.
