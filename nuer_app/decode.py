@@ -29,8 +29,7 @@ def finish(tokens):
 
 
 def text(tok, tokens):
-    value = decode_generated(tok, tokens)
-    return (value.rstrip("�") if finish(tokens) == "length" else value).strip()
+    return decode_generated(tok, tokens, final=finish(tokens) == "stop").strip()
 
 
 def result(tok, tokens):

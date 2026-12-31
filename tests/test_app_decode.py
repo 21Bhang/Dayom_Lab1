@@ -41,3 +41,16 @@ class Tests(unittest.TestCase):
 
     def test_count_the_stop_token_without_rendering_it(self):
         self.assertEqual(result(Tok(), [20, SPECIAL["end"]]), ("ŋ", 2, "stop"))
+
+    def test_cap_withholds_only_an_unfinished_utf8_sequence(self):
+        from nuer_bpe import Tokenizer
+
+        tok = Tokenizer([])
+        prefix = list("Ɣän i̱�".encode())
+        for char in ("ɛ", "̱", "…", "🦁"):
+            raw = list(char.encode())
+            for length in range(1, len(raw)):
+                self.assertEqual(text(tok, prefix + raw[:length]), "Ɣän i̱�")
+            self.assertEqual(text(tok, prefix + raw), "Ɣän i̱�" + char)
+        self.assertEqual(text(tok, [97, 255]), "a�")
+        self.assertEqual(text(tok, [97, 201, SPECIAL["end"]]), "a�")
