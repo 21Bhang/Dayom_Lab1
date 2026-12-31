@@ -230,3 +230,15 @@ test("Release a transcript URL when the browser rejects download", t => {
     assert.match(revoke.mock.calls[0].arguments[0],/^blob:/);
   } finally { globalThis.document=original; }
 });
+
+test("Configure Nuer text entry without English autocorrection", () => {
+  const previous=globalThis.document;
+  try {
+    globalThis.document={createElement:()=>({setAttribute(){}}),querySelectorAll:()=>[]};
+    const field={setAttribute(k,v){this[k]=v;}};
+    composerTests.bind(field,{}, {replaceChildren(){}});
+    assert.equal(field.lang,"nus");
+    assert.equal(field.spellcheck,false);
+    assert.equal(field.autocorrect,"off");
+  } finally { globalThis.document=previous; }
+});

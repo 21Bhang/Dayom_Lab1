@@ -43,6 +43,9 @@ export function keyboard(e,form) {
   }
 }
 export function bind(field,form,keys) {
+  field.lang="nus";
+  field.spellcheck=false;
+  field.setAttribute("autocorrect","off");
   keys.replaceChildren(...letters.map(key=>keyButton(key,field)));
   field.onkeydown=e=>keyboard(e,form);
   for (const card of document.querySelectorAll("[data-seed]"))
