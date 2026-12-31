@@ -5,6 +5,14 @@ import json
 from pathlib import Path
 
 
+def unique_fields(pairs):
+    # Field selection ignores surrounding whitespace and case. Check before
+    # constructing a dict so even exact duplicates remain visible.
+    if len({name.strip().casefold() for name, _ in pairs}) != len(pairs):
+        raise ValueError("Duplicate JSON fields in corpus source")
+    return dict(pairs)
+
+
 def nuer_fields(obj, column):
     if isinstance(obj, list):
         for child in obj:
@@ -38,9 +46,12 @@ def read_source(path, column=None):
             if len({s.strip().casefold() for s in fields}) != len(fields):
                 raise ValueError("Duplicate CSV columns")
         elif suffix == ".jsonl":
-            records = (json.loads(line) for line in stream if line.strip())
+            records = (
+                json.loads(line, object_pairs_hook=unique_fields)
+                for line in stream if line.strip()
+            )
         elif suffix == ".json":
-            records = [json.load(stream)]
+            records = [json.load(stream, object_pairs_hook=unique_fields)]
         else:
             raise ValueError("Expected CSV, JSON, JSONL or Nuer-only TXT")
         for i, record in enumerate(records, 1):
