@@ -52,7 +52,17 @@ class Tokenizer:
     def __init__(self, merges):
         self.vocab = {i: bytes([i]) for i in range(256)}
         self.ranks = {}
-        for token, (a, b) in enumerate(merges, FIRST):
+        if not isinstance(merges, (list, tuple)):
+            raise ValueError("Expected a sequence of BPE merges")
+        for token, pair in enumerate(merges, FIRST):
+            if (
+                not isinstance(pair, (list, tuple))
+                or len(pair) != 2
+                or any(type(i) is not int or i not in self.vocab for i in pair)
+                or tuple(pair) in self.ranks
+            ):
+                raise ValueError(f"Invalid BPE merge at token {token}")
+            a, b = pair
             self.vocab[token] = self.vocab[a] + self.vocab[b]
             self.ranks[a, b] = token
         self.size = FIRST + len(merges)
@@ -60,9 +70,14 @@ class Tokenizer:
     @classmethod
     def load(cls, path):
         data = json.loads(Path(path).read_text(encoding="utf-8"))
-        if data["special"] != SPECIAL or data["version"] != 1:
+        if (
+            not isinstance(data, dict)
+            or data.get("special") != SPECIAL
+            or type(data.get("version")) is not int
+            or data["version"] != 1
+        ):
             raise ValueError("Incompatible tokenizer")
-        return cls(data["merges"])
+        return cls(data.get("merges"))
 
     def encode(self, text):
         output = []
