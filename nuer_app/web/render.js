@@ -12,9 +12,17 @@ export function button(label,action) {
 export const label = model => "Nuer GPT "+model;
 export const size = t => t.tokens+" tokens"+(t.reason==="length"?" · Reply limit reached":"");
 export const details = t => size(t)+(t.dropped?" · "+t.dropped+" older messages omitted":"");
+const latestCopy = new WeakMap();
 export async function copy(text,status) {
-  try { await navigator.clipboard.writeText(text); status("Copied."); }
-  catch { status("Select the reply and copy it manually."); }
+  const request = {};
+  latestCopy.set(status,request);
+  let message="Copied.";
+  try { await navigator.clipboard.writeText(text); }
+  catch { message="Select the reply and copy it manually."; }
+  if (latestCopy.get(status) === request) {
+    latestCopy.delete(status);
+    status(message);
+  }
 }
 export function user(text) {
   const card=node("article");
