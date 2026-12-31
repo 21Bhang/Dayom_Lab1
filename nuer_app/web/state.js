@@ -24,6 +24,10 @@ export function turn(chat,text,result) {
 }
 export function append(chat,text,result) {
   if (!result.message.content.trim()) throw Error("Empty reply. Try a different prompt.");
+  const reply=result.message.content;
+  if (/[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]/u.test(reply) ||
+      Array.from(reply.trim().normalize("NFC")).length > 1200)
+    throw Error("Reply cannot be used in conversation history. Try again.");
   chat.turns.push(turn(chat,text,result));
   chat.draft="";
 }
