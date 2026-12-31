@@ -242,3 +242,14 @@ test("Configure Nuer text entry without English autocorrection", () => {
     assert.equal(field.autocorrect,"off");
   } finally { globalThis.document=previous; }
 });
+
+test("Fallback title truncation keeps joined characters intact", () => {
+  const original=Intl.Segmenter;
+  try {
+    Intl.Segmenter=undefined;
+    for (const unit of ["👩🏾‍💻","🇸🇸","i̱"]) {
+      const prefix="ŋ".repeat(62)+unit;
+      assert.equal(stateTests.title({turns:[{text:prefix+"abc"}]}),prefix+"…");
+    }
+  } finally { Intl.Segmenter=original; }
+});

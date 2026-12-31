@@ -4,7 +4,7 @@ export function title(chat) {
   const text=label?.trim().replace(/\s+/gu," ") || "New chat";
   const chars = typeof Intl.Segmenter === "function"
     ? Array.from(new Intl.Segmenter("nus").segment(text), part => part.segment)
-    : text.match(/.\p{M}*/gu);
+    : text.match(/(?:\p{Regional_Indicator}{2}|.)(?:\p{M}|\p{Emoji_Modifier}|\u200d.)*/gu);
   return chars.length>64 ? chars.slice(0,63).join("")+"…" : text;
 }
 const maxPairs = 15; // Reserve the final slot of the API's 31 messages for the new prompt.
