@@ -22,7 +22,12 @@ def check():
         page.get_by_role("button", name="Draft · Ji̱n puɔl?").click()
         assert page.input_value("#model") == "v4"
         assert page.input_value("#text") == "Ji̱n puɔl?"
+        page.once("dialog", lambda d: d.dismiss())
         page.click(".cards button")
+        assert page.input_value("#text") == "Ji̱n puɔl?"
+        page.once("dialog", lambda d: d.accept())
+        page.click(".cards button")
+        assert page.input_value("#text") == "Malɛ! Ji̱n puɔl?"
         page.click("#send")
         page.wait_for_selector("article:not(.user)")
         assert page.inner_text("article b") == "Nuer GPT v4"
@@ -54,8 +59,16 @@ def check():
         page.locator("#recent button").last.click()
         assert page.locator("article").count() == 4
         assert page.evaluate("document.body.scrollWidth<=innerWidth")
+        page.fill("#text", "Ɣän i̱")
+        page.once("dialog", lambda d: d.dismiss())
+        page.get_by_text("Edit last prompt").click()
+        assert page.input_value("#text") == "Ɣän i̱"
+        assert page.locator("article").count() == 4
+        page.once("dialog", lambda d: d.accept())
         page.get_by_text("Edit last prompt").click()
         assert page.input_value("#text") == "Kä guur?"
+        assert page.locator("article").count() == 2
+        assert page.evaluate("document.activeElement.id") == "text"
         page.on("dialog", lambda d: d.accept())
         page.click("#menu")
         page.click("#clear")
