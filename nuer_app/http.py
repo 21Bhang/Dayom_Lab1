@@ -92,4 +92,8 @@ class Handler(BaseHTTPRequestHandler):
             result = 400, routes.error(str(exc))
         except Exception:
             result = 500, routes.error("Generation failed")
-        self.respond(*result)
+        try:
+            self.respond(*result)
+        except (BrokenPipeError, ConnectionResetError):
+            # Stop can disconnect the browser before local generation returns.
+            self.close_connection = True

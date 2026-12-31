@@ -76,3 +76,18 @@ class Tests(unittest.TestCase):
         handler.headers = {"Content-Length": str(len(body))}
         Handler.complete(handler)
         handler.server.service.complete.assert_called_once_with(json.loads(body))
+
+    def test_client_cancellation_during_response_is_not_a_generation_failure(self):
+        from io import BytesIO
+        from unittest.mock import Mock
+
+        for error in (BrokenPipeError, ConnectionResetError, OSError):
+            handler = Mock(path=routes.CHAT, rfile=BytesIO(b"{}"))
+            handler.headers = {"Content-Length": "2"}
+            handler.respond.side_effect = error
+            if error is OSError:
+                self.assertRaises(OSError, Handler.complete, handler)
+            else:
+                Handler.complete(handler)
+                self.assertIs(handler.close_connection, True)
+            handler.respond.assert_called_once()

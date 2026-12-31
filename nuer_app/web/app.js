@@ -12,6 +12,7 @@ function lock() {
   const busy=!!controller;
   for (const control of document.querySelectorAll("main button,aside button,main select,textarea"))
     control.disabled=busy || !ready;
+  el("messages").setAttribute("aria-busy", String(busy));
   el("stop").disabled=false;
   el("stop").hidden=!busy;
   el("send").hidden=busy;
@@ -77,7 +78,8 @@ el("download").onclick=()=>download(active,el("format").value);
 async function send(text) {
   controller=new AbortController();
   lock();
-  status("Generating locally…");
+  el("stop").focus();
+  status("Generating locally… Press Escape to stop waiting.");
   try {
     const result=await api.complete(active.model,state.messages(active,text),prefs,controller.signal);
     if (controller.signal.aborted) return;
@@ -95,6 +97,12 @@ async function send(text) {
 }
 composer.bind(field,el("compose"),el("keys"));
 el("stop").onclick=()=>controller?.abort();
+document.addEventListener("keydown", event => {
+  if (controller && event.key === "Escape" && !event.isComposing) {
+    event.preventDefault();
+    controller.abort();
+  }
+});
 el("compose").onsubmit=event=>{
   event.preventDefault();
   const text=composer.clean(field.value);
