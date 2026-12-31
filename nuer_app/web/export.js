@@ -19,7 +19,12 @@ export function download(chat,id) {
   const data=new Blob([serialize(chat,id)],{type:mime(id)});
   const link=document.createElement("a");
   link.href=URL.createObjectURL(data);
-  link.download=filename(chat.model,id);
-  link.click();
+  try {
+    link.download=filename(chat.model,id);
+    link.click();
+  } catch (error) {
+    URL.revokeObjectURL(link.href);
+    throw error;
+  }
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
