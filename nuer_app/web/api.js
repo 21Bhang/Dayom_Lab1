@@ -31,7 +31,12 @@ export function validate(data,model) {
   if (data?.model !== model || data?.message?.role !== "assistant" ||
       typeof data.message.content !== "string" ||
       !["stop", "length"].includes(data.finish_reason) ||
-      !count(data.usage?.completion_tokens) || !count(data.usage?.omitted_messages))
+      !count(data.usage?.completion_tokens) || !count(data.usage?.omitted_messages) ||
+      data.usage.omitted_messages % 2 !== 0 ||
+      data.usage.omitted_messages > 30 ||
+      (data.usage.total_tokens !== undefined &&
+        (!count(data.usage.prompt_tokens) || !count(data.usage.total_tokens) ||
+         data.usage.total_tokens !== data.usage.prompt_tokens + data.usage.completion_tokens)))
     throw Error("Unexpected model response.");
   return data;
 }
