@@ -79,3 +79,15 @@ class ExpansionTests(unittest.TestCase):
             )
             self.assertRaises(FileExistsError, prepare, [p], root)
             self.assertTrue(p.exists())
+
+    def test_duplicate_json_fields_cannot_silently_replace_nuer(self):
+        with TemporaryDirectory() as tmp:
+            for suffix in (".json", ".jsonl"):
+                path = Path(tmp) / ("source" + suffix)
+                for body in ('{"nus":"Ɣän","nus":"ŋ"}',
+                             '{"row":{" Nus ":"ɛ","nus":"ɔ"}}'):
+                    path.write_text(body, encoding="utf8")
+                    with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
+                        list(read_source(path, "nus"))
+                path.write_text('{"nus":"ɛ","nuer":"ɔ"}', encoding="utf8")
+                self.assertEqual(list(read_source(path, "nus")), ["ɛ"])
