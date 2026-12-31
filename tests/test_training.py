@@ -100,3 +100,22 @@ class TrainingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "scored token"):
                 evaluate(model, data, "cpu")
             self.assertFalse(model.training)
+
+    def test_resume_repairs_metrics_after_final_checkpoint(self):
+        import json
+        from core.train_state import write_metrics
+
+        with tempfile.TemporaryDirectory() as folder, patch.object(
+            train_gpt, "corpus", return_value=[[258, 3, 258]]
+        ):
+            out = Path(folder) / "trial"
+            with patch.object(train_gpt, "write_metrics", side_effect=InterruptedError):
+                with self.assertRaises(InterruptedError):
+                    train_gpt.run(out, epochs=1)
+            metrics = out / "metrics.json"
+            self.assertFalse(metrics.exists())
+            resumed = train_gpt.run(out, epochs=1, resume=True)
+            self.assertEqual(json.loads(metrics.read_bytes()), resumed)
+            with self.assertRaises(ValueError):
+                write_metrics(out, {"loss": float("nan")})
+            self.assertEqual(json.loads(metrics.read_bytes()), resumed)

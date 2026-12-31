@@ -1,6 +1,9 @@
 """Atomic local training state and learning-rate schedule."""
 
+import json
 import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import torch
 
 
@@ -38,3 +41,11 @@ def restore(path, model, optimizer, config):
     if state["cuda"] is not None:
         torch.cuda.set_rng_state(state["cuda"])
     return progress
+
+
+def write_metrics(out, progress):
+    """Publish a complete JSON snapshot of the committed checkpoint."""
+    with TemporaryDirectory(dir=out) as folder:
+        tmp = Path(folder) / "metrics.json"
+        tmp.write_text(json.dumps(progress, indent=2, allow_nan=False) + "\n", encoding="utf8")
+        tmp.replace(out / "metrics.json")
