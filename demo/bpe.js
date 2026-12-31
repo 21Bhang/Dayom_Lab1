@@ -31,7 +31,7 @@ function makeEncoder(merges) {
         }
         seq = next;
       }
-      return seq.map(id => ({id, bytes: vocab[id]}));
+      return seq.map(id => ({id, bytes: vocab[id].slice()}));
     });
   };
 }

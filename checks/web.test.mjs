@@ -201,3 +201,12 @@ test("Keep unusable replies out of subsequent requests", () => {
     assert.equal(chat.turns.length,0);
   }
 });
+
+test("Changing a displayed token cannot corrupt later encodings", async () => {
+  const {default:makeEncoder}=await import("../demo/bpe.js");
+  const encode=makeEncoder([[201,155]]);
+  const tokens=encode("ɛɛ");
+  tokens[0].bytes[0]=0;
+  assert.deepEqual(tokens[1].bytes,[201,155]);
+  assert.deepEqual(encode("ɛ")[0].bytes,[201,155]);
+});
