@@ -219,3 +219,14 @@ test("Reject inconsistent usage before rendering context warnings", () => {
     assert.throws(()=>apiTests.validate({...response,usage:{...response.usage,...change}},"v5"));
   }
 });
+
+test("Release a transcript URL when the browser rejects download", t => {
+  const original=globalThis.document;
+  const revoke=t.mock.method(URL,"revokeObjectURL",()=>{});
+  try {
+    globalThis.document={createElement:()=>({click(){throw Error("blocked");}})};
+    assert.throws(()=>exportTests.download({model:"v4",turns:[{text:"ɛ",reply:"ŋ"}]},"txt"),/blocked/);
+    assert.equal(revoke.mock.callCount(),1);
+    assert.match(revoke.mock.calls[0].arguments[0],/^blob:/);
+  } finally { globalThis.document=original; }
+});
