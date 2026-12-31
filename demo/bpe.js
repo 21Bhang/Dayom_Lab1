@@ -2,7 +2,14 @@
 function makeEncoder(merges) {
   const ranks = new Map();
   const vocab = Array.from({length: 256}, (_, i) => [i]);
-  merges.forEach(([a, b], i) => {
+  if (!Array.isArray(merges)) throw Error("Expected an array of BPE merges");
+  merges.forEach((pair, i) => {
+    if (!Array.isArray(pair) || pair.length !== 2 ||
+        !pair.every(id => Number.isInteger(id) && Array.isArray(vocab[id])) ||
+        ranks.has(pair.join(","))) {
+      throw Error("Invalid BPE merge at token " + (259 + i));
+    }
+    const [a, b] = pair;
     ranks.set(a + "," + b, 259 + i);
     vocab[259 + i] = vocab[a].concat(vocab[b]);
   });

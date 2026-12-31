@@ -78,3 +78,10 @@ class NuerTests(unittest.TestCase):
         ids = tok.encode(text)
         self.assertFalse(set(ids).intersection(SPECIAL.values()))
         self.assertEqual(tok.decode(ids), text)
+
+    def test_invalid_merges_cannot_replace_ranks_or_reference_controls(self):
+        for pair in ([1, 2], [258, 3], [260, 4], [False, 1], [-1, 2], [1]):
+            with self.subTest(pair=pair), self.assertRaisesRegex(ValueError, "260"):
+                Tokenizer([[1, 2], pair])
+        tok = Tokenizer([[1, 2], [259, 3]])
+        self.assertEqual(tok.vocab[260], bytes([1, 2, 3]))
