@@ -158,3 +158,11 @@ test("Build requests from only the latest 15 pairs but export the entire chat", 
   assert.equal(transcript.length, 32);
   assert.equal(transcript[0].content, "first");
 });
+
+test("Handle non-JSON and null responses while preserving cancellation", async () => {
+  const read = json => apiTests.read({ok:false,status:502,json});
+  await assert.rejects(read(()=>JSON.parse("<html>")), /HTTP 502/);
+  await assert.rejects(read(()=>null), /Local request failed/);
+  const abort = new DOMException("Stopped","AbortError");
+  await assert.rejects(read(()=>{throw abort}), e=>e===abort);
+});

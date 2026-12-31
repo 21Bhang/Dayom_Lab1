@@ -8,8 +8,15 @@ export function options(payload,signal) {
   return {method:"POST",headers:{"Content-Type":"application/json"},body:payload,signal};
 }
 export async function read(response) {
-  const data=await response.json();
-  if (!response.ok) throw Error(data.error || "Local request failed.");
+  let data;
+  try {
+    data=await response.json();
+  } catch (error) {
+    if (error.name === "AbortError") throw error;
+    throw Error("Unreadable local response (HTTP "+response.status+"). Check the server.");
+  }
+  if (!response.ok) throw Error(typeof data?.error === "string" && data.error
+    ? data.error : "Local request failed.");
   return data;
 }
 export function available(data) {
