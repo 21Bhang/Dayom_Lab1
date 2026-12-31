@@ -19,8 +19,10 @@ function lock() {
 function render() {
   el("intro").hidden=!!active.turns.length;
   el("messages").replaceChildren(...view.cards(active,status,()=>{
+    if (!composer.canReplaceDraft(field)) return;
     state.undo(active);
     open(active);
+    field.focus();
   }));
   el("recent").replaceChildren(...state.visible(chats).map(c=>
     view.link(state.title(c),active===c,()=>open(c))));

@@ -16,7 +16,13 @@ export function keyButton(key,field) {
   button.onclick=()=>insert(field,key);
   return button;
 }
+export function canReplaceDraft(field) {
+  if (!field.value.trim() || confirm("Replace your unsent message?")) return true;
+  field.focus();
+  return false;
+}
 export function seed(field,text) {
+  if (field.value === text || !canReplaceDraft(field)) return;
   field.value=text;
   field.focus();
   field.dispatchEvent(new Event("input"));
