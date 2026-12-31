@@ -91,3 +91,19 @@ class ExpansionTests(unittest.TestCase):
                         list(read_source(path, "nus"))
                 path.write_text('{"nus":"ɛ","nuer":"ɔ"}', encoding="utf8")
                 self.assertEqual(list(read_source(path, "nus")), ["ɛ"])
+
+    def test_partial_import_can_be_retried_without_leaving_private_rows(self):
+        with TemporaryDirectory() as tmp:
+            source = Path(tmp) / "input.jsonl"
+            out = Path(tmp) / "expansion"
+            row = '{"nus":"Ɣän ŋɛ testfixture123"}\n'
+            source.write_text(row + "{", encoding="utf8")
+            with self.assertRaises(ValueError):
+                prepare([source], out)
+            self.assertEqual(list(Path(tmp).iterdir()), [source])
+            source.write_text(row, encoding="utf8")
+            self.assertEqual(prepare([source], out)["stats"]["accepted"], 1)
+            saved = (out / "extra.jsonl").read_bytes()
+            with self.assertRaises(FileExistsError):
+                prepare([source], out)
+            self.assertEqual((out / "extra.jsonl").read_bytes(), saved)
