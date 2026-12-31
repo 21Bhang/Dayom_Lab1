@@ -75,3 +75,28 @@ class TrainingTests(unittest.TestCase):
             return [y.tolist() for _, y in batches(rows, 4, seed=42)]
 
         self.assertEqual(order(), order())
+
+    def test_validation_restores_mode_even_on_error(self):
+        from core.train_metrics import evaluate
+
+        model = torch.nn.Dropout()
+        x = torch.tensor([[1, 2]])
+        masked = (x, torch.full_like(x, -100))
+        with patch.object(model, "forward") as forward:
+            def loss(inputs, targets):
+                self.assertFalse(model.training)
+                return None, torch.tensor(2.0)
+
+            forward.side_effect = loss
+            self.assertEqual(evaluate(model, [masked, (x, x)], "cpu"), 2)
+            forward.assert_called_once()
+            self.assertTrue(model.training)
+            forward.side_effect = FloatingPointError
+            with self.assertRaises(FloatingPointError):
+                evaluate(model, [(x, x)], "cpu")
+            self.assertTrue(model.training)
+        model.eval()
+        for data in ([], [masked]):
+            with self.assertRaisesRegex(ValueError, "scored token"):
+                evaluate(model, data, "cpu")
+            self.assertFalse(model.training)
