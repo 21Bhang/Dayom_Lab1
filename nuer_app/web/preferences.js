@@ -25,9 +25,9 @@ export function write(temp,limit,prefs) {
 export const caption = id => "Nuer GPT "+id;
 export const valid = id => ["v4","v5"].includes(id);
 export function populate(select,models) {
-  const supported=models.filter(m=>valid(m.id));
-  if (!supported.length) throw Error("No supported model.");
-  select.replaceChildren(...supported.map(m=>new Option(caption(m.id),m.id)));
+  const ids = [...new Set(models.map(m=>m?.id).filter(valid))];
+  if (!ids.length) throw Error("No supported model.");
+  select.replaceChildren(...ids.map(id=>new Option(caption(id),id)));
 }
 export function bind(dialog,temp,limit,save) {
   dialog.querySelector("form").onsubmit=event=>{
