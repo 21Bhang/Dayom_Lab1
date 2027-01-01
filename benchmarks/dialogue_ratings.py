@@ -6,16 +6,26 @@ import csv
 import json
 from pathlib import Path
 
-from benchmarks.dialogue_review import DIMENSIONS
+from benchmarks.dialogue_review import DIMENSIONS, FIELDS
 from benchmarks.dialogue_screen import cases
 
 
 def load(path, expected):
     with path.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f, strict=True)
+        fields = reader.fieldnames or []
+        if len(fields) != len(FIELDS) or set(fields) != set(FIELDS):
+            raise ValueError("Expected the original rating columns exactly once")
+        rows = list(reader)
+    if any(None in row or None in row.values() for row in rows):
+        raise ValueError("Incorrect column count in rating sheet")
     by_id = {r["id"]: r for r in rows}
     if len(rows) != len(by_id) or set(by_id) != set(expected):
         raise ValueError("Missing, duplicate or unexpected case IDs")
+    if any(r["category"] != expected[uid] for uid, r in by_id.items()):
+        raise ValueError("Case category mismatch")
+    if any(not r["conversation"].strip() for r in rows):
+        raise ValueError("Missing rating transcript")
     return by_id
 
 
@@ -24,6 +34,10 @@ def reconcile(a, b, groups):
     passed = Counter()
     for uid, group in groups.items():
         pair = [a[uid], b[uid]]
+        # Spreadsheet editors can rewrite embedded line endings.
+        left, right = (r.get("conversation", "").splitlines() for r in pair)
+        if left != right:
+            raise ValueError(f"Different conversations for case {uid}")
         if any(r["valid"].strip().lower() == "no" for r in pair):
             invalid.append(uid)
             continue
