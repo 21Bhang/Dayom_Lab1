@@ -99,3 +99,17 @@ class DialogueTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Different conversations"):
                 reconcile(original, changed, groups)
             self.assertEqual(reconcile(original, original, groups)["pending"], ["T"])
+
+    def test_missing_final_replies_are_failures_not_pending_scores(self):
+        for marker in ("[empty]", "[blocked]"):
+            for score in ("", "5"):
+                row = dict(valid="yes", conversation="User: ŋ\nAssistant: " + marker,
+                           **dict.fromkeys(DIMENSIONS, score))
+                sheet = {"T": row}
+                result = reconcile(sheet, sheet, {"T": "everyday"})
+                self.assertEqual(result["unanswered"], ["T"])
+                self.assertTrue(result["complete"])
+                self.assertFalse(result["provisional_passes"])
+                row["valid"] = ""
+                result = reconcile(sheet, sheet, {"T": "everyday"})
+                self.assertEqual(result["pending"], ["T"])

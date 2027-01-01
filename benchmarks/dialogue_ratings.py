@@ -31,6 +31,7 @@ def load(path, expected):
 
 def reconcile(a, b, groups):
     pending, disputed, invalid = [], [], []
+    unanswered = []
     passed = Counter()
     for uid, group in groups.items():
         pair = [a[uid], b[uid]]
@@ -41,10 +42,15 @@ def reconcile(a, b, groups):
         if any(r["valid"].strip().lower() == "no" for r in pair):
             invalid.append(uid)
             continue
+        if any(r["valid"].strip().lower() != "yes" for r in pair):
+            pending.append(uid)
+            continue
+        if left and left[-1].strip() in ("Assistant: [empty]", "Assistant: [blocked]"):
+            unanswered.append(uid)
+            continue
         if any(
-            r["valid"].strip().lower() != "yes"
-            or any(r[d].strip() not in {"1", "2", "3", "4", "5"} for d in DIMENSIONS)
-            for r in pair
+            r[d].strip() not in {"1", "2", "3", "4", "5"}
+            for r in pair for d in DIMENSIONS
         ):
             pending.append(uid)
             continue
@@ -56,6 +62,7 @@ def reconcile(a, b, groups):
         ):
             passed[group] += 1
     return dict(
+        unanswered=unanswered,
         pending=pending,
         disputed=disputed,
         invalid=invalid,

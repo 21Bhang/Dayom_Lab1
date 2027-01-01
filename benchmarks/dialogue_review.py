@@ -39,7 +39,7 @@ def sheets(folder):
                     lines.append("User: " + user)
                     replies = row["replies"]
                     response = (
-                        replies[i]["text"] or "[empty]"
+                        replies[i]["text"].strip() or "[empty]"
                         if i < len(replies)
                         else "[blocked]"
                     )

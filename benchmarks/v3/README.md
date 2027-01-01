@@ -27,6 +27,10 @@ or 5 (fluent and accurate). Note acceptable alternatives, English drift,
 unsupported facts or potential private disclosures. Do not infer dialect
 from orthography alone. Flag malformed cases and explain them. Treat
 missing responses as failures without assigning invented linguistic scores.
+Leave the four scores blank for a missing final response. Once both readers
+confirm prompt validity, the report counts a final [empty] or [blocked]
+marker as an unanswered failure. It cannot pass, even if scores were entered.
+A complete review can include unanswered failures.
 
 After both readers have returned their sheets, use a separate folder with
 the same filenames and run the following command.
