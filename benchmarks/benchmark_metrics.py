@@ -50,12 +50,16 @@ def summarize(rows, seen):
         groups[row["group"]].update(counts)
         totals.update(counts)
         if row["pair"]:
-            pairs[row["pair"]].append(row["output"].strip())
+            pairs[row["pair"]].append(unicodedata.normalize("NFC", row["output"]).strip())
+    if any(len(pair) != 2 for pair in pairs.values()):
+        raise ValueError("Expected two outputs per variation pair")
     return dict(
         total=totals,
         groups=dict(groups),
         pairs=len(pairs),
         identical_pairs=sum(a == b for a, b in pairs.values()),
+        identical_nonempty_pairs=sum(bool(a) and a == b for a, b in pairs.values()),
+        one_empty=sum(bool(a) != bool(b) for a, b in pairs.values()),
         both_empty=sum(not a and not b for a, b in pairs.values()),
     )
 
