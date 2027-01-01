@@ -16,6 +16,13 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def frozen_digest():
+    expected = CASES.with_suffix(".sha256").read_text().split()[0]
+    if digest(CASES) != expected:
+        raise ValueError("Changed challenge set")
+    return expected
+
+
 def read_cases(path=CASES):
     rows = [json.loads(line) for line in path.read_bytes().splitlines()]
     groups = ("everyday", "passage", "spelling", "variation", "followup")

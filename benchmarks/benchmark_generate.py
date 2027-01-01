@@ -6,15 +6,13 @@ from pathlib import Path
 
 import torch
 
-from benchmarks.benchmark_screen import CASES, digest, read_cases, screen
+from benchmarks.benchmark_screen import digest, frozen_digest, read_cases, screen
 from gpt_io import BPE, load_weights, decode_generated
 from nuer_bpe import SPECIAL
 
 
 def generate(folder, expansion, report, out):
-    expected = CASES.with_suffix(".sha256").read_text().split()[0]
-    if digest(CASES) != expected:
-        raise ValueError("Changed challenge set")
+    expected = frozen_digest()
     summary = json.loads(report.read_bytes())
     weights = folder / "best.pt"
     if (
