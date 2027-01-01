@@ -66,3 +66,23 @@ class ConversationTest(unittest.TestCase):
     def test_require_unique_speaker_names_and_places_ignoring_case(self):
         for pool in (NAMES, PLACES):
             self.assertEqual(len(pool), len({v.casefold() for v in pool}))
+
+    def test_standard_frame_never_submits_reference_greetings(self):
+        from benchmarks.v4_compare import standard
+        from benchmarks.dialogue_run import converse
+
+        for split, row in examples():
+            if split != "test":
+                continue
+            users = standard(row)
+            self.assertEqual(len(users), len(shift(row)))
+            self.assertEqual(users, row["turns"][::2])
+            if len(users) == 2:
+                observed = []
+
+                def respond(history):
+                    observed.append(history)
+                    return "generated", False
+
+                converse(users, respond)
+                self.assertEqual(observed, [[users[0]], [users[0], "generated", users[1]]])

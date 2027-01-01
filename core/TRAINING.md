@@ -165,6 +165,10 @@ can favor short answers over conversational ability.
 ## How to read scores.json
 
 - drills compares greedy final answers under NFC with real generated history.
+  Check older private comparison files before reusing scores. If the
+  standard name or recall records contain three user messages, the
+  evaluator included a reference greeting as a user message. Rerun the
+  comparison in a fresh folder. Both tasks should have two user messages.
   Each frame has 24 trials per task. The shift probes change only the
   greeting or delimiter. They reuse the same pairs. Never count them as
   independent conversations or evidence of unseen vocabulary mastery.
