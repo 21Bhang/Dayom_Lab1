@@ -68,3 +68,34 @@ class DialogueTest(unittest.TestCase):
     def test_ensure_conversation_identifiers_are_unique(self):
         ids = [r["id"] for r in cases()]
         self.assertEqual(len(ids), len(set(ids)))
+
+    def test_rating_sheet_schema_and_alignment(self):
+        import csv
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from benchmarks.dialogue_ratings import load, FIELDS
+
+        groups = {"T": "passage"}
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "reader.csv"
+            values = ["T", "passage", "User: ɛ\nAssistant: ŋ"] + [""] * (len(FIELDS) - 3)
+
+            def read(header, row):
+                with path.open("w", newline="", encoding="utf-8-sig") as stream:
+                    csv.writer(stream).writerows([header, row])
+                return load(path, groups)
+
+            original = read(FIELDS, values)
+            for header, row in [
+                (FIELDS[:-1] + ["valid"], values),
+                (FIELDS, values[:-1]),
+                (FIELDS, values + ["extra"]),
+                (FIELDS, [*values[:2], " ", *values[3:]]),
+                (FIELDS, ["T", "spelling", *values[2:]]),
+            ]:
+                with self.assertRaises(ValueError):
+                    read(header, row)
+            changed = read(FIELDS, [*values[:2], "other", *values[3:]])
+            with self.assertRaisesRegex(ValueError, "Different conversations"):
+                reconcile(original, changed, groups)
+            self.assertEqual(reconcile(original, original, groups)["pending"], ["T"])
