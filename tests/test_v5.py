@@ -56,3 +56,23 @@ class SourceTests(unittest.TestCase):
         )
         self.assertNotIn("private-reference", shown)
         self.assertIn("second", shown)
+
+    def test_blocked_followup_remains_visible_on_blind_sheet(self):
+        row = dict(users=["Ɣän", "ŋu?"], outputs=[dict(text=" ")])
+        self.assertEqual(
+            transcript(row), "User > Ɣän\nReply > [empty]\nUser > ŋu?\nReply > [blocked]"
+        )
+        with self.assertRaisesRegex(ValueError, "Missing follow-up"):
+            transcript(dict(row, outputs=[dict(text="ɛ")]))
+
+    def test_mismatched_sources_do_not_leave_partial_sheets(self):
+        from benchmarks.v5_review import prepare
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("v4", "v5"):
+                row = dict(kind="scene", source=name, users=["x"], outputs=[dict(text="a")])
+                (root / (name + ".json")).write_text(json.dumps({"records": [row]}))
+            with self.assertRaisesRegex(ValueError, "Mismatched"):
+                prepare(root, root / "sheets")
+            self.assertFalse((root / "sheets").exists())
