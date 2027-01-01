@@ -42,6 +42,24 @@ def rehearse():
             p.fill("#prompt", "")
 
         check_letters()
+        p.set_viewport_size({"width": 375, "height": 740})
+        p.wait_for_selector("#menu")
+        p.wait_for_selector("#prompt:focus")
+        p.click("#menu")
+        p.wait_for_selector("#closeSide:focus")
+        assert p.get_attribute("#menu", "aria-expanded") == "true"
+        assert p.locator("main").evaluate("node => node.inert")
+        p.keyboard.press("Escape")
+        p.wait_for_selector("#menu:focus")
+        assert p.is_hidden("#panel")
+        assert p.get_attribute("#menu", "aria-expanded") == "false"
+        p.click("#menu")
+        p.click("#new")
+        p.wait_for_selector("#menu:focus")
+        p.click("#menu")
+        p.set_viewport_size({"width": 1100, "height": 820})
+        p.wait_for_selector("main:not([inert])")
+        assert p.get_attribute("#menu", "aria-expanded") == "false"
         p.click("a[href='/pilot']")
 
         def join():
@@ -102,7 +120,7 @@ def rehearse():
                 assert p.locator("#feedback :enabled").count() == 0
                 p.keyboard.press("Escape")
                 assert p.is_visible("#modal")
-                p.wait_for_function("document.querySelector('#save').disabled")
+                p.wait_for_selector("#save:disabled")
                 held[0].fulfill(status=500, json={"error": "Retry save"})
                 p.get_by_text("Retry save", exact=True).wait_for()
                 assert p.input_value("textarea[name=correction]") == "Ɣän"
