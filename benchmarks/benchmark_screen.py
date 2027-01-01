@@ -1,19 +1,22 @@
 """Validate an authored benchmark and check it against private model inputs."""
 
 from collections import Counter
-from hashlib import sha256
+from itertools import chain
 import json
 from pathlib import Path
 
 from core.corpus_guard import Guard, frozen
+from core.prepare_expansion import digest
 from core.prepare_nuer import key, shingles
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "benchmarks/v2/cases.jsonl"
 
 
-def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+def expansion_text(path):
+    with path.open(encoding="utf8") as stream:
+        for line in stream:
+            yield json.loads(line)["text"]
 
 
 def frozen_digest():
@@ -56,9 +59,7 @@ def screen(rows, expansion, metrics):
     if digest(ROOT / "data/nus/splits/manifest.json") != config["manifest"]:
         raise ValueError("Wrong course")
     old = frozen("validation") + frozen("test")
-    corpus = frozen("train") + old
-    with extra.open(encoding="utf8") as f:
-        corpus.extend(json.loads(line)["text"] for line in f)
+    corpus = chain(frozen("train"), old, expansion_text(extra))
     # Index the smaller prompt set. Trigram similarity is symmetric.
     prompts = [r["prompt"] for r in rows]
     guard = Guard([], prompts)

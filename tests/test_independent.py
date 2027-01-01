@@ -82,3 +82,34 @@ class BenchmarkTests(unittest.TestCase):
             with patch("benchmarks.benchmark_screen.digest", return_value="changed"):
                 with self.assertRaisesRegex(ValueError, "Changed challenge"):
                     answers(folder)
+
+    def test_screen_streams_expansion_through_last_row(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from benchmarks.benchmark_screen import ROOT, screen, expansion_text
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            extra = root / "extra.jsonl"
+            manifest = root / "expansion.json"
+            metrics = root / "metrics.json"
+            first = '{"text":"ŋ"}\n'
+            extra.write_text(first + "{", encoding="utf8")
+            from contextlib import closing
+            with closing(expansion_text(extra)) as stream:
+                self.assertEqual(next(stream), "ŋ")
+                with self.assertRaises(json.JSONDecodeError):
+                    next(stream)
+            extra.write_text(first + '{"text":"Ɣän ɛ"}\n', encoding="utf8")
+            manifest.write_text(json.dumps(dict(extra_sha256=digest(extra))))
+            config = dict(expansion=digest(manifest),
+                          manifest=digest(ROOT / "data/nus/splits/manifest.json"))
+            metrics.write_text(json.dumps(dict(config=config)))
+            with patch("benchmarks.benchmark_screen.frozen", return_value=[]):
+                with self.assertRaisesRegex(ValueError, "probe"):
+                    screen([dict(id="probe", prompt="Ɣän ɛ")], root, metrics)
+                extra.write_bytes(b"")
+                with self.assertRaisesRegex(ValueError, "Wrong training expansion"):
+                    screen([], root, metrics)
