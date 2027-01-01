@@ -21,7 +21,10 @@ a plain decoder and also tests its ability to follow unfamiliar formatting.
   Report first-word fidelity and exact output separately.
 - Variation: ten paired elicitation contexts. These are candidate wording
   and writing variants, not validated dialect pairs. Record output changes
-  without assuming that either answer is correct.
+  without assuming that either answer is correct. Compare trimmed NFC
+  text with case and combining marks preserved. The `identical_pairs`
+  total includes pairs with two blank outputs. Use `identical_nonempty_pairs`
+  for matching replies and report `both_empty` and `one_empty` separately.
 - Follow-up: 20 prompts require retaining a named detail across turns.
 
 For factual items report whether the intended standalone word appears

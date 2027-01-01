@@ -44,3 +44,17 @@ class BenchmarkTests(unittest.TestCase):
     def test_check_anchor_recognition_across_nuer_punctuation(self):
         self.assertTrue(flags(row("«Ɣän!»", target="Ɣän"), set())["anchor"])
         self.assertFalse(flags(row("Ɣäna", target="Ɣän"), set())["anchor"])
+
+    def test_pair_identity_respects_nfc_and_distinguishes_missing_answers(self):
+        pairs = [("Ɣa\u0308n", "Ɣän "), ("i", "i̱"), ("", " "), ("", "ŋ")]
+        rows = [
+            row(text, "variation", "", str(i))
+            for i, pair in enumerate(pairs) for text in pair
+        ]
+        result = summarize(rows, set())
+        self.assertEqual(result["identical_pairs"], 2)
+        self.assertEqual(result["identical_nonempty_pairs"], 1)
+        self.assertEqual(result["both_empty"], 1)
+        self.assertEqual(result["one_empty"], 1)
+        with self.assertRaisesRegex(ValueError, "two outputs"):
+            summarize(rows[:-1], set())
