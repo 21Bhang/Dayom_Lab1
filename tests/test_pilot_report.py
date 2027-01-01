@@ -59,3 +59,14 @@ class ReportTests(unittest.TestCase):
                 report([dict(row, **invalid)])
         with self.assertRaises(ValueError):
             report([row, row])
+
+    def test_corrupt_preferences_and_scores_cannot_enter_aggregates(self):
+        base = dict(code="P01", status="rate", order=["v4", "v5"], choice="A",
+                    ratings=[dict.fromkeys(FIELDS, 3)] * 2)
+        for change in (dict(choice="private comment"), dict(choice="v5"),
+                       dict(ratings=[]), dict(ratings=[{}] * 2),
+                       dict(ratings=[dict.fromkeys(FIELDS, True)] * 2),
+                       dict(ratings=[dict.fromkeys(FIELDS, 6)] * 2)):
+            with self.subTest(change=change), self.assertRaises(ValueError) as err:
+                summary([dict(base, **change)])
+            self.assertNotIn("private comment", str(err.exception))

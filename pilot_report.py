@@ -3,14 +3,14 @@
 from collections import Counter
 from statistics import mean
 from pilot_plan import CODES, TASKS, VERSION, validate_assignments
-from studio_feedback import FIELDS
+from studio_feedback import FIELDS, validated_scores
 
 
 def summary(rows):
     rated = [r for r in rows if r["status"] == "rate"]
     choices = Counter(dict.fromkeys(("v4", "v5", "tie", "neither"), 0))
     for row in rated:
-        choice = row["choice"]
+        _, choice = validated_scores(row, 2)
         choices[
             row["order"]["AB".index(choice)] if choice in ("A", "B") else choice
         ] += 1
