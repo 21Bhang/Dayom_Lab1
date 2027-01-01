@@ -12,13 +12,9 @@ DB = ROOT / "runs" / "studio" / "reviews.sqlite3"
 FIELDS = ("meaning", "grammar", "spelling", "naturalness")
 
 
-def validated(chats, data):
-    uid = data.get("id")
-    item = chats.get(uid)
-    if data.get("consent") is not True:
-        raise ValueError("Consent is required.")
+def validated_scores(data, count):
     ratings = data.get("ratings")
-    if not isinstance(ratings, list) or len(ratings) != len(item["order"]):
+    if not isinstance(ratings, list) or len(ratings) != count:
         raise ValueError("Rate every answer.")
     for row in ratings:
         if (
@@ -28,8 +24,17 @@ def validated(chats, data):
         ):
             raise ValueError("Choose a score from 1 to 5 for each question.")
     choice = data.get("choice")
-    if item["mode"] == "blind" and choice not in ("A", "B", "tie", "neither"):
+    if count == 2 and choice not in ("A", "B", "tie", "neither"):
         raise ValueError("Choose a preference.")
+    return ratings, choice
+
+
+def validated(chats, data):
+    uid = data.get("id")
+    item = chats.get(uid)
+    if data.get("consent") is not True:
+        raise ValueError("Consent is required.")
+    ratings, choice = validated_scores(data, len(item["order"]))
     record = dict(
         id=uid,
         **item,
