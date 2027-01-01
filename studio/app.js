@@ -9,7 +9,7 @@ function openChat(chat) {
   mode.value = chat.mode;
   input.value = chat.draft || "";
   el("status").textContent = "";
-  el("panel").classList.remove("open");
+  if (el("panel").classList.contains("open")) setMenu(false);
   render();
 }
 function fresh() {
@@ -53,8 +53,25 @@ function lock(value) {
 }
 mode.onchange = fresh;
 el("new").onclick = fresh;
-el("menu").onclick = () => el("panel").classList.add("open");
-el("closeSide").onclick = () => el("panel").classList.remove("open");
+const mobile = matchMedia("(max-width:760px)");
+function setMenu(open) {
+  el("panel").classList.toggle("open", open);
+  el("menu").setAttribute("aria-expanded", String(open));
+  document.querySelector("main").inert = open;
+  if (open) el("closeSide").focus();
+  else if (mobile.matches) el("menu").focus();
+}
+el("menu").onclick = () => setMenu(true);
+el("closeSide").onclick = () => setMenu(false);
+el("panel").addEventListener("keydown", event => {
+  if (event.key === "Escape" && mobile.matches) setMenu(false);
+});
+mobile.addEventListener("change", () => {
+  const panelFocus = el("panel").contains(document.activeElement);
+  if (mobile.matches && !panelFocus) return;
+  setMenu(false);
+  if (!mobile.matches && panelFocus) input.focus();
+});
 el("clear").onclick = async () => {
   if (!confirm("Clear unsaved chats for all tabs on this local server? Submitted reviews will remain.")) return;
   lock(true);
