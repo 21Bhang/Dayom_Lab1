@@ -15,17 +15,31 @@ def validate(run, inventory):
     ):
         raise ValueError("Corpus size mismatch")
     history = run["history"]
-    if not history or run["best"] != min(history, key=lambda x: x["validation"]):
-        raise ValueError("Unexpected checkpoint selection")
     steps = math.ceil(run["train_rows"] / cfg["batch"])
     total = steps * cfg["epochs"]
+    step = tokens = 0
+    for item in history:
+        if not {"step", "tokens", "validation", "perplexity"}.issubset(item):
+            raise ValueError("Missing training metric")
+        if (type(item["step"]) is not int or type(item["tokens"]) is not int
+                or not step < item["step"] <= total or item["tokens"] <= tokens):
+            raise ValueError("Invalid training step or token progression")
+        step, tokens = item["step"], item["tokens"]
+        for name in ("validation", "perplexity", "train", "lr"):
+            if name in item:
+                value = item[name]
+                if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                    raise ValueError("Invalid training metric")
+        if item["perplexity"] < 1 or not math.isclose(
+            item["validation"], math.log(item["perplexity"]), rel_tol=0, abs_tol=1e-9
+        ):
+            raise ValueError("Perplexity mismatch")
+    if not history or run["best"] != min(history, key=lambda x: x["validation"]):
+        raise ValueError("Unexpected checkpoint selection")
     if run["step"] != total and run["stale"] < cfg["patience"]:
         raise ValueError("Training still in progress")
     if (history[-1]["step"], history[-1]["tokens"]) != (run["step"], run["tokens"]):
         raise ValueError("Inconsistent token accounting")
-    for item in history:
-        if not math.isclose(math.exp(item["validation"]), item["perplexity"]):
-            raise ValueError("Perplexity mismatch")
 
 
 def export(folder, expansion, inventory):

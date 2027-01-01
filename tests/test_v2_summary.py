@@ -38,3 +38,19 @@ class SummaryTests(unittest.TestCase):
     def test_reject_unrecorded_best_validation_scores(self):
         self.run_data["best"] = dict(self.run_data["best"], validation=0.001)
         self.assertRaises(ValueError, validate, self.run_data, self.inventory)
+
+    def test_reject_history_regression_even_with_matching_final_counts(self):
+        for changes in (dict(step=2), dict(step=5), dict(tokens=64), dict(tokens=0)):
+            last = dict(self.run_data["history"][-1], **changes)
+            data = dict(self.run_data, history=[self.run_data["best"], last],
+                        tokens=last["tokens"], step=last["step"], stale=2)
+            with self.assertRaisesRegex(ValueError, "progression"):
+                validate(data, self.inventory)
+
+    def test_invalid_metrics_do_not_overflow_or_escape_as_infinity(self):
+        for changes in (dict(validation=1e6), dict(validation=math.inf, perplexity=math.inf),
+                        dict(train=math.nan), dict(lr=True), dict(perplexity=0)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                last = dict(self.run_data["history"][-1], **changes)
+                data = dict(self.run_data, history=[self.run_data["best"], last])
+                validate(data, self.inventory)
