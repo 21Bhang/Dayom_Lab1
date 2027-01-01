@@ -58,3 +58,27 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["one_empty"], 1)
         with self.assertRaisesRegex(ValueError, "two outputs"):
             summarize(rows[:-1], set())
+
+    def test_scoring_checks_frozen_digest_and_generated_fields(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        from benchmarks.benchmark_metrics import answers
+
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            rows = [dict(r, output="ɛ", capped=False) for r in read_cases()]
+            path = folder / "answers.json"
+            payload = dict(rows=rows, cases=digest(CASES))
+            path.write_text(json.dumps(payload))
+            self.assertEqual(answers(folder), rows)
+            for field, value in [("capped", "false"), ("output", None)]:
+                broken = [dict(rows[0], **{field: value}), *rows[1:]]
+                path.write_text(json.dumps(dict(payload, rows=broken)))
+                with self.assertRaisesRegex(ValueError, "generated output"):
+                    answers(folder)
+            path.write_text(json.dumps(dict(payload, cases="changed")))
+            with patch("benchmarks.benchmark_screen.digest", return_value="changed"):
+                with self.assertRaisesRegex(ValueError, "Changed challenge"):
+                    answers(folder)

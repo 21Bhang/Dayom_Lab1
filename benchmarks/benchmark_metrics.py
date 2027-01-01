@@ -6,7 +6,7 @@ import argparse
 import json
 import unicodedata
 
-from benchmarks.benchmark_screen import CASES, read_cases, digest
+from benchmarks.benchmark_screen import frozen_digest, read_cases
 from core.corpus_guard import frozen
 from core.prepare_nuer import key
 
@@ -68,7 +68,7 @@ def answers(folder):
     data = json.loads((folder / "answers.json").read_bytes())
     actual = data["rows"]
     if (
-        data["cases"] != digest(CASES)
+        data["cases"] != frozen_digest()
         or [
             {k: v for k, v in row.items() if k not in ("output", "capped")}
             for row in actual
@@ -76,6 +76,9 @@ def answers(folder):
         != read_cases()
     ):
         raise ValueError("Answers do not match the frozen cases")
+    for row in actual:
+        if not isinstance(row.get("output"), str) or type(row.get("capped")) is not bool:
+            raise ValueError("Invalid generated output or token cap flag")
     return actual
 
 
