@@ -16,6 +16,11 @@ from benchmarks.v4_score import generate, score
 from benchmarks.v4_shift import shift
 
 
+def standard(row):
+    """Supply only user prompts. Generation fills in every assistant turn."""
+    return row["turns"][::2]
+
+
 def compare(v3, v4, data, original, out):
     torch.set_num_threads(2)
     state = json.loads((v4 / "metrics.json").read_bytes())
@@ -40,7 +45,7 @@ def compare(v3, v4, data, original, out):
         records = []
         stats = {}
         for frame, prompts in (
-            ("standard", lambda r: r["turns"][:-1]),
+            ("standard", standard),
             ("shift", shift),
         ):
             for row in test:
