@@ -80,12 +80,25 @@ class Handler(BaseHTTPRequestHandler):
 
     def complete(self):
         try:
-            data = json.loads(
-                self.rfile.read(size(self.headers)).decode(),
-                object_pairs_hook=unique_object,
-                parse_constant=reject_constant,
-            )
-            result = routes.post(self.server.service, self.path, data)
+            length = size(self.headers)
+            try:
+                body = self.rfile.read(length)
+            except TimeoutError:
+                self.close_connection = True
+                result = 408, routes.error("Request body timed out")
+            except ConnectionResetError:
+                self.close_connection = True
+                return
+            else:
+                if len(body) != length:
+                    self.close_connection = True
+                    raise ValueError("Incomplete request body")
+                data = json.loads(
+                    body.decode(),
+                    object_pairs_hook=unique_object,
+                    parse_constant=reject_constant,
+                )
+                result = routes.post(self.server.service, self.path, data)
         except (UnicodeError, json.JSONDecodeError, RecursionError):
             result = 400, routes.error("Invalid JSON text")
         except ValueError as exc:
