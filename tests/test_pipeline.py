@@ -63,6 +63,12 @@ class PipelineTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(provider.classify(text, "nus")["sentiment"], expected)
 
+    def test_social_noise_cannot_leave_handle_fragments_or_fuse_words(self):
+        text = "ŋ👩🏾‍💻ɛ @ji̱n #Ɣän"
+        self.assertEqual(clean_text(text), "ŋ ɛ Ɣän")
+        self.assertEqual(clean_text(text, remove_emoji=False), "ŋ👩🏾‍💻ɛ Ɣän")
+        self.assertEqual(clean_text("i̱@example.org ❤️ ji̱n"), "i̱@example.org ji̱n")
+
 
 if __name__ == "__main__":
     unittest.main()
