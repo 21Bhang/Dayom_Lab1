@@ -119,6 +119,27 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(output.read_text(), "original")
                 self.assertFalse(list(Path(root).glob("*.tmp")))
 
+    def test_clean_only_omits_raw_values_metadata_and_excluded_rows(self):
+        from core.corpus_source import read_source
+
+        with tempfile.TemporaryDirectory() as root:
+            source, config, output = (Path(root) / name for name in ("in", "cfg", "out.jsonl"))
+            config.write_text('{"filter_terms":["secret"]}')
+            source.write_text(
+                '{"raw_text":"@user ŋ secret","metadata":{"name":"secret"}}\n'
+                '{"text":"🙂"}\n{"text":"Ɣän","english_translation":"secret"}',
+                encoding="utf-8",
+            )
+            for mode, expected in [("mask", ["ŋ [FILTERED]", "Ɣän"]), ("exclude", ["Ɣän"])]:
+                result = run_cli(source, output, "--config", config, "--clean-only",
+                                 "--filter-mode", mode)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = output.read_text(encoding="utf-8").splitlines()
+                self.assertEqual(list(map(json.loads, rows)), [{"text": t} for t in expected])
+                self.assertEqual(list(read_source(output, "text")), expected)
+            result = run_cli(source, output, "--clean-only", "--analyze-sentiment")
+            self.assertEqual(result.returncode, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
