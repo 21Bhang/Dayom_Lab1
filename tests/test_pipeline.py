@@ -101,6 +101,24 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(run_cli(source, output, "--config", config).returncode, 0)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["cleaned_text"], "ŋ")
 
+    def test_bad_records_do_not_replace_output_or_echo_private_text(self):
+        with tempfile.TemporaryDirectory() as root:
+            source, output = Path(root) / "source", Path(root) / "existing"
+            output.write_text("original")
+            for row in [
+                '{}', '{"text":null}', '{"text":[]}', '{"text":"secret","raw_text":1}',
+                '{"text":"secret","text":"x"}', '{"text":"secret","id":NaN}',
+                '{"text":"secret","n":1e999}', r'{"text":"secret\ud800"}', '[' * 1500,
+            ]:
+                source.write_text('{"text":"ŋ"}\n\n' + row, encoding="utf-8-sig")
+                result = run_cli(source, output)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("source:3:", result.stderr)
+                self.assertNotIn("secret", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(output.read_text(), "original")
+                self.assertFalse(list(Path(root).glob("*.tmp")))
+
 
 if __name__ == "__main__":
     unittest.main()

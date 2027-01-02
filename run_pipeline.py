@@ -18,20 +18,24 @@ from core.sentiment_analyzer import LexiconSentimentProvider, analyze_sentiment
 
 def load_jsonl(path: Path):
     """Yield JSON objects from a UTF-8 JSON Lines file with line-aware errors."""
-    with path.open(encoding="utf-8") as stream:
+    with path.open("rb") as stream:
         for line_number, line in enumerate(stream, 1):
-            if not line.strip():
-                continue
             try:
-                row = json.loads(line)
-            except json.JSONDecodeError as exc:
-                raise ValueError(
-                    f"{path}:{line_number}: invalid JSON: {exc.msg}"
-                ) from exc
+                encoding = "utf-8-sig" if line_number == 1 else "utf-8"
+                decoded = line.decode(encoding)
+                if not decoded.strip():
+                    continue
+                row = json.loads(decoded, object_pairs_hook=unique_fields)
+                # Reject non-finite numbers and unpaired surrogates before export.
+                json.dumps(row, ensure_ascii=False, allow_nan=False).encode("utf-8")
+            except (ValueError, RecursionError) as exc:
+                raise ValueError(f"{path}:{line_number}: invalid JSON record") from exc
             if not isinstance(row, dict):
                 raise ValueError(
                     f"{path}:{line_number}: each JSONL row must be an object"
                 )
+            if not isinstance(row.get("raw_text", row.get("text")), str):
+                raise ValueError(f"{path}:{line_number}: expected raw_text or text string")
             yield row
 
 
