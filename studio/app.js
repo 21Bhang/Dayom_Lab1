@@ -15,14 +15,20 @@ function openChat(chat) {
 function fresh() {
   openChat({mode:mode.value, turns:[]});
 }
-function render() {
+function renderRecent() {
   el("recent").replaceChildren();
   for (const chat of chats) {
-    const button = node("button", chat.turns[0].text, chat === active ? "active" : "");
+    const title = chat.turns[0]?.text ?? ("Draft (" + chat.mode + ") " + chat.draft);
+    const button = node("button", title, chat === active ? "active" : "");
+    button.disabled = busy;
+    if (chat === active) button.setAttribute("aria-current", "true");
     button.title = chat.mode;
     button.onclick = () => openChat(chat);
     el("recent").append(button);
   }
+}
+function render() {
+  renderRecent();
   el("intro").hidden = active.turns.length > 0;
   el("guide").textContent = active.mode === "blind"
     ? "Ask in Nuer and compare two anonymous replies."
@@ -85,7 +91,18 @@ el("clear").onclick = async () => {
     el("status").textContent = err.message;
   }
 };
-input.oninput = () => { active.draft = input.value; };
+input.oninput = () => {
+  active.draft = input.value;
+  if (active.turns.length) return;
+  // Keep first-message drafts in this tab only, just like sent chats.
+  const index = chats.indexOf(active);
+  if (active.draft.trim()) {
+    if (index < 0) chats.unshift(active);
+  } else if (index >= 0) {
+    chats.splice(index, 1);
+  }
+  renderRecent();
+};
 installLetters(input);
 for (const button of document.querySelectorAll("#ideas button")) {
   button.onclick = () => {
@@ -109,7 +126,7 @@ el("composer").onsubmit = async event => {
   try {
     const result = await post("/chat", {text, mode:active.mode, parent:active.turns.at(-1)?.id});
     const labels = active.mode === "blind" ? ["Reply A", "Reply B"] : ["Nuer GPT " + active.mode];
-    if (!active.turns.length) chats.unshift(active);
+    if (!chats.includes(active)) chats.unshift(active);
     active.turns.push({...result, text, labels});
     input.value = active.draft = "";
     el("status").textContent = "";

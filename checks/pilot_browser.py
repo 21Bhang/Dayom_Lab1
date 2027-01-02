@@ -60,6 +60,31 @@ def rehearse():
         p.set_viewport_size({"width": 1100, "height": 820})
         p.wait_for_selector("main:not([inert])")
         assert p.get_attribute("#menu", "aria-expanded") == "false"
+
+        # Switching modes before a first send must not discard marked text.
+        recent = p.locator("#recent button")
+        p.select_option("#mode", "v4")
+        p.fill("#prompt", "Malɛ! Ji̱n puɔl?")
+        p.select_option("#mode", "v5")
+        assert p.input_value("#prompt") == ""
+        p.fill("#prompt", "Ɣän")
+        p.click("#new")
+        assert recent.count() == 2
+        recent.filter(has_text="Ji̱n").click()
+        assert p.input_value("#mode") == "v4"
+        assert p.input_value("#prompt") == "Malɛ! Ji̱n puɔl?"
+        p.click("#send")
+        p.wait_for_selector("article")
+        assert recent.count() == 2
+        assert recent.filter(has_text="Draft").count() == 1
+        recent.filter(has_text="Ɣän").click()
+        assert p.input_value("#prompt") == "Ɣän"
+        p.fill("#prompt", "")
+        assert recent.count() == 1
+        p.fill("#prompt", "ɛ̱")
+        p.click("#clear")
+        p.wait_for_selector("#recent button", state="detached")
+        assert not p.input_value("#prompt")
         p.click("a[href='/pilot']")
 
         def join():
