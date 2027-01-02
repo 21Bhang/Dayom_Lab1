@@ -91,3 +91,33 @@ class Tests(unittest.TestCase):
                 Handler.complete(handler)
                 self.assertIs(handler.close_connection, True)
             handler.respond.assert_called_once()
+
+    def test_incomplete_upload_never_starts_generation(self):
+        from io import BytesIO
+        from unittest.mock import Mock
+
+        body = '{"messages":[{"role":"user","content":"ŋ"}]}'.encode()
+        for failure, code in [(None, 400), (TimeoutError, 408), (ConnectionResetError, None)]:
+            handler = Mock(path=routes.CHAT, rfile=BytesIO(body))
+            handler.headers = {"Content-Length": str(len(body) + 1)}
+            if failure:
+                handler.rfile = Mock()
+                handler.rfile.read.side_effect = failure
+            Handler.complete(handler)
+            handler.server.service.complete.assert_not_called()
+            self.assertIs(handler.close_connection, True)
+            if code:
+                handler.respond.assert_called_once()
+                self.assertEqual(handler.respond.call_args.args[0], code)
+            else:
+                handler.respond.assert_not_called()
+
+    def test_generation_timeout_is_not_an_upload_timeout(self):
+        from io import BytesIO
+        from unittest.mock import Mock
+
+        handler = Mock(path=routes.CHAT, rfile=BytesIO(b"{}"))
+        handler.headers = {"Content-Length": "2"}
+        handler.server.service.complete.side_effect = TimeoutError
+        Handler.complete(handler)
+        handler.respond.assert_called_once_with(500, routes.error("Generation failed"))
