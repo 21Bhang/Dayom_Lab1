@@ -2,8 +2,14 @@
 
 from __future__ import annotations
 
-import re
+import unicodedata
 from typing import Protocol
+
+from core.ingestion_pipeline import word_char
+
+
+def fold(text: str) -> str:
+    return unicodedata.normalize("NFC", text.casefold())
 
 
 class SentimentProvider(Protocol):
@@ -40,8 +46,8 @@ class LexiconSentimentProvider:
                     f"negative sentiment terms for {language} must be an array of strings"
                 )
             self._lexicons[language] = (
-                {word.strip().casefold() for word in positive if word.strip()},
-                {word.strip().casefold() for word in negative if word.strip()},
+                {fold(word.strip()) for word in positive if word.strip()},
+                {fold(word.strip()) for word in negative if word.strip()},
             )
 
     def classify(self, text: str, language_code: str) -> dict[str, object]:
@@ -49,7 +55,7 @@ class LexiconSentimentProvider:
         if not lexicon:
             return {"sentiment": None, "toxicity_score": None, "is_hate_speech": None}
         positive, negative = lexicon
-        tokens = re.findall(r"\w+", text.casefold(), flags=re.UNICODE)
+        tokens = "".join(ch if word_char(ch) else " " for ch in fold(text)).split()
         positive_hits = sum(token in positive for token in tokens)
         negative_hits = sum(token in negative for token in tokens)
         total_hits = positive_hits + negative_hits
