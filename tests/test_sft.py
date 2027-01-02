@@ -1,9 +1,10 @@
 import unittest
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from nuer_bpe import Tokenizer, SPECIAL
 from sft_format import encode
-from core.sft_sources import quoted
+from core.sft_sources import phrasebook, quoted, read_pairs
 from core.sft_tasks import spelling
 from core.prepare_sft import partition
 
@@ -68,3 +69,28 @@ class SFTTests(unittest.TestCase):
         expected = [SPECIAL["user"], 97, SPECIAL["end"], SPECIAL["assistant"]]
         self.assertEqual(encode(self.tok, ["a"], 4, True), expected)
         self.assertRaises(ValueError, encode, self.tok, ["a"], 3, True)
+
+    def test_reject_ambiguous_or_malformed_pairs(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "pairs.json"
+            for data in ('[null]', '[{"english":"x","nus":"a","nus":"b"}]'):
+                path.write_text(data)
+                with self.assertRaises(ValueError):
+                    read_pairs(path)
+
+    def test_phrasebook_reports_malformed_turn_without_echoing_it(self):
+        with self.assertRaisesRegex(ValueError, "edition"):
+            list(phrasebook([]))
+        rows = [dict(english="", nus="A: Ɣän") for _ in range(2542)]
+        for i, anchor in [(16, "Hello! How are you?"), (1661, "Shopkeeper"),
+                          (1966, "Could you repeat"), (1981, "I don't know"),
+                          (2520, "What do you want?"), (2541, "He is our teacher")]:
+            rows[i]["english"] = anchor
+        for bad in ("private", "A:   ", ": private"):
+            rows[1663]["nus"] = bad
+            with self.assertRaisesRegex(ValueError, "book:1663$") as error:
+                list(phrasebook(rows))
+            self.assertNotIn("private", str(error.exception))
+        rows[1663]["nus"] = "B: Ŋ: ɛ"
+        shop = next(r for r in phrasebook(rows) if r["kind"] == "shop")
+        self.assertEqual(shop["turns"][1], "Ŋ: ɛ")
