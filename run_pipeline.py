@@ -107,7 +107,13 @@ def main() -> int:
         action="store_true",
         help="Use the configured lexicon; no labels are produced if it is empty",
     )
+    parser.add_argument(
+        "--clean-only", action="store_true",
+        help="Write only nonempty cleaned text, omitting audit fields and excluded rows",
+    )
     args = parser.parse_args()
+    if args.clean_only and args.analyze_sentiment:
+        parser.error("--clean-only cannot export sentiment annotations")
 
     if same_file(args.input, args.output):
         parser.error("--input and --output must refer to different files")
@@ -138,7 +144,7 @@ def main() -> int:
         return 2
 
     temporary_path: Path | None = None
-    count = excluded = 0
+    count = written = excluded = 0
     try:
         # Write beside the destination, then atomically replace it only after all
         # input rows have been read successfully. Existing output survives errors.
@@ -169,8 +175,13 @@ def main() -> int:
                         if record["annotations"].get(key) is None:
                             record["annotations"][key] = value
                 excluded += int(record["excluded"])
-                out.write(json.dumps(record, ensure_ascii=False) + "\n")
                 count += 1
+                if args.clean_only:
+                    if record["excluded"] or not record["cleaned_text"]:
+                        continue
+                    record = {"text": record["cleaned_text"]}
+                out.write(json.dumps(record, ensure_ascii=False) + "\n")
+                written += 1
         os.replace(temporary_path, args.output)
         temporary_path = None
     except (OSError, ValueError) as exc:
@@ -182,6 +193,9 @@ def main() -> int:
                 temporary_path.unlink(missing_ok=True)
             except OSError:
                 pass
+    if args.clean_only:
+        print(f"Wrote {written} cleaned rows from {count} records -> {args.output}")
+        return 0
     print(f"Processed {count} records ({excluded} excluded) -> {args.output}")
     return 0
 

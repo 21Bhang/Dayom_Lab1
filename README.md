@@ -85,7 +85,17 @@ Term matching is case-insensitive and whole-term based. `mask` replaces matching
 
 ## Output schema
 
-Every JSONL output row contains the common fields `id`, `language_code`, `raw_text`, `cleaned_text`, `english_translation`, `annotations`, `metadata`, `filter_matches`, and `excluded`. Unknown translation and annotation values remain `null`. `filter_matches` contains the configured lexicon terms that matched; consider whether that metadata is appropriate before distributing data.
+By default, every JSONL output row contains the common fields `id`, `language_code`, `raw_text`, `cleaned_text`, `english_translation`, `annotations`, `metadata`, `filter_matches`, and `excluded`. Unknown translation and annotation values remain `null`. `filter_matches` contains the configured lexicon terms that matched; consider whether that metadata is appropriate before distributing data.
+
+### Export cleaned text for local training
+
+The default audit file retains raw text even when you mask or exclude matches.
+For a smaller local export, add `--clean-only` to the command above. This skips
+excluded and empty rows and writes one field per retained row, such as
+`{"text":"Ɣän"}`. Use `--column text` when reading this file with
+`core.prepare_expansion`. Keep the file private. Names or sensitive details
+can remain in the text, especially with `--filter-mode keep`. Run sentiment
+analysis separately if you need annotated audit records.
 
 ## Add a language
 
