@@ -1,8 +1,22 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from core.ingestion_pipeline import apply_filter_terms, clean_text, make_record
 from core.sentiment_analyzer import LexiconSentimentProvider, analyze_sentiment
 from core.translation_engine import translate_text
+
+
+def run_cli(source, output, *options):
+    script = Path(__file__).resolve().parents[1] / "run_pipeline.py"
+    return subprocess.run(
+        [sys.executable, script, "--lang", "nus", "--input", source,
+         "--output", output, *options],
+        cwd=source.parent, capture_output=True, text=True, encoding="utf-8",
+    )
 
 
 class PipelineTests(unittest.TestCase):
@@ -68,6 +82,24 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(clean_text(text), "ŋ ɛ Ɣän")
         self.assertEqual(clean_text(text, remove_emoji=False), "ŋ👩🏾‍💻ɛ Ɣän")
         self.assertEqual(clean_text("i̱@example.org ❤️ ji̱n"), "i̱@example.org ji̱n")
+
+    def test_explicit_config_must_be_readable_and_separate_from_output(self):
+        with tempfile.TemporaryDirectory() as root:
+            source, config, output = (Path(root) / name for name in ("in", "cfg", "out"))
+            source.write_text('{"text":"ŋ"}', encoding="utf-8")
+            output.write_text("original")
+            for bad in (None, '{"filter_mode":[]}', '{"filter_terms":[],"filter_terms":[]}'):
+                if bad:
+                    config.write_text(bad)
+                result = run_cli(source, output, "--config", config)
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(output.read_text(), "original")
+            config.write_text("{}", encoding="utf-8-sig")
+            self.assertEqual(run_cli(source, config, "--config", config).returncode, 2)
+            self.assertEqual(config.read_text(encoding="utf-8-sig"), "{}")
+            self.assertEqual(run_cli(source, output, "--config", config).returncode, 0)
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["cleaned_text"], "ŋ")
 
 
 if __name__ == "__main__":
