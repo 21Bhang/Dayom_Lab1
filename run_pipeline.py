@@ -11,6 +11,7 @@ import sys
 import tempfile
 from typing import Any
 
+from core.corpus_source import unique_fields
 from core.ingestion_pipeline import make_record
 from core.sentiment_analyzer import LexiconSentimentProvider, analyze_sentiment
 
@@ -44,16 +45,16 @@ def same_file(path_a: Path, path_b: Path) -> bool:
         return False
 
 
-def read_config(path: Path, requested_language: str) -> dict[str, Any]:
-    if not path.exists():
+def read_config(path: Path, requested_language: str, *, optional=False) -> dict[str, Any]:
+    if optional and not path.exists():
         return {
             "language_code": requested_language,
             "filter_terms": [],
             "filter_mode": "mask",
         }
     try:
-        config = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        config = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
+    except (OSError, ValueError, RecursionError) as exc:
         raise ValueError(f"could not read config {path}: {exc}") from exc
     if not isinstance(config, dict):
         raise ValueError(f"config {path} must contain a JSON object")
@@ -62,10 +63,10 @@ def read_config(path: Path, requested_language: str) -> dict[str, Any]:
         raise ValueError(
             f"config language_code {configured_language!r} does not match --lang {requested_language!r}"
         )
-    terms = config.get("filter_terms", [])
+    terms = config.setdefault("filter_terms", [])
     if not isinstance(terms, list) or not all(isinstance(term, str) for term in terms):
         raise ValueError("config field filter_terms must be an array of strings")
-    if config.get("filter_mode", "mask") not in {"mask", "exclude", "keep"}:
+    if config.get("filter_mode", "mask") not in ("mask", "exclude", "keep"):
         raise ValueError("config filter_mode must be mask, exclude, or keep")
     return config
 
@@ -108,8 +109,10 @@ def main() -> int:
         parser.error("--input and --output must refer to different files")
 
     config_path = args.config or Path("configs") / f"{args.lang}.json"
+    if same_file(config_path, args.output):
+        parser.error("--output must differ from the language config")
     try:
-        config = read_config(config_path, args.lang)
+        config = read_config(config_path, args.lang, optional=args.config is None)
     except ValueError as exc:
         parser.error(str(exc))
     terms = config["filter_terms"]
