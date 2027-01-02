@@ -1,7 +1,7 @@
 import unittest
 
 from core.ingestion_pipeline import apply_filter_terms, clean_text, make_record
-from core.sentiment_analyzer import analyze_sentiment
+from core.sentiment_analyzer import LexiconSentimentProvider, analyze_sentiment
 from core.translation_engine import translate_text
 
 
@@ -51,6 +51,17 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result.text, "[FILTERED]")
         self.assertEqual(result.matches, ("x y", "y z"))
         self.assertEqual(apply_filter_terms("ŋ ŋ ŋ", ["ŋ ŋ"]).text, "[FILTERED]")
+
+    def test_sentiment_preserves_marked_words(self):
+        provider = LexiconSentimentProvider(
+            {"nus": {"positive": ["i̱", "Ɣa\u0308n"], "negative": ["i"]}}
+        )
+        for text, expected in [
+            ("I̱!", "positive"), ("i", "negative"), ("ƔÄN", "positive"),
+            ("ji̱n", None), ("i̱, i", "neutral"), ("i i̱ I̱", "positive"),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(provider.classify(text, "nus")["sentiment"], expected)
 
 
 if __name__ == "__main__":
