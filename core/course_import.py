@@ -10,6 +10,7 @@ FIELDS = "topic_id category lesson_title item_number english nuer".split()
 
 def read_course(path):
     seen = set()
+    lessons = {}
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         if reader.fieldnames != FIELDS:
@@ -22,8 +23,16 @@ def read_course(path):
             ):
                 raise ValueError(f"Malformed row at line {reader.line_num}")
             key = row["topic_id"], row["item_number"]
-            if key in seen or not all(s.isdecimal() for s in key):
-                raise ValueError(f"Invalid or duplicate item {key}")
+            # IDs become record keys and group items by topic. Do not let
+            # padded or alternate decimal spellings create a second identity.
+            if key in seen or any(
+                not s.isascii() or not s.isdecimal() or (len(s) > 1 and s.startswith("0"))
+                for s in key
+            ):
+                raise ValueError(f"Invalid or duplicate item at line {reader.line_num}")
+            lesson = row["category"].strip(), row["lesson_title"].strip()
+            if lessons.setdefault(row["topic_id"], lesson) != lesson:
+                raise ValueError(f"Inconsistent topic at line {reader.line_num}")
             seen.add(key)
             if not row["nuer"].strip() and not row["lesson_title"].strip().endswith(
                 ("- Exercise", "– Exercise")

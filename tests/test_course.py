@@ -69,3 +69,17 @@ class CourseTests(unittest.TestCase):
         rows = [r for r in read_course(CSV) if not r["nuer"]]
         self.assertEqual(len(rows), 47)
         self.assertTrue(all("Exercise" in r["lesson_title"] for r in rows))
+
+    def test_ambiguous_course_ids_stop_export_before_writing(self):
+        header = "topic_id,category,lesson_title,item_number,english,nuer\n"
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "course.csv"
+            dest = Path(folder) / "output"
+            for other in ("01,A,B,1", "1,A,B,01", "1,A,B,١", "1,C,B,2", "1,A,C,2"):
+                with self.subTest(other=other):
+                    source.write_text(
+                        header + "1,A,B,1,I,Ɣän\n" + other + ",I,Ɣän\n", encoding="utf-8"
+                    )
+                    with self.assertRaisesRegex(ValueError, "line 3"):
+                        export_course(source, dest)
+                    self.assertFalse(dest.exists())
