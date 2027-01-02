@@ -35,6 +35,11 @@ def clean_text(text: str, *, remove_emoji: bool = True) -> str:
     return WHITESPACE_RE.sub(" ", text).strip()
 
 
+def word_char(ch: str) -> bool:
+    """Include combining marks that Python's regex word class omits."""
+    return ch.isalnum() or ch == "_" or unicodedata.category(ch).startswith("M")
+
+
 def apply_filter_terms(
     text: str, terms: Iterable[str], mode: str = "mask"
 ) -> FilterResult:
@@ -46,20 +51,35 @@ def apply_filter_terms(
     """
     if mode not in {"mask", "exclude", "keep"}:
         raise ValueError("mode must be one of: mask, exclude, keep")
-    normalized_terms = sorted(
-        {str(t).strip() for t in terms if str(t).strip()}, key=len, reverse=True
-    )
-    matches: list[str] = []
+    canonical = unicodedata.normalize("NFC", text)
+    names = {}
+    for raw in terms:
+        term = unicodedata.normalize("NFC", str(raw).strip())
+        if term:
+            names.setdefault(term.lower(), term)
+    spans = []
+    for term in names.values():
+        # Look ahead so a repeated phrase can overlap itself.
+        for match in re.finditer(f"(?=({re.escape(term)}))", canonical, re.IGNORECASE):
+            start, end = match.span(1)
+            if start and word_char(canonical[start - 1]):
+                continue
+            if end < len(canonical) and word_char(canonical[end]):
+                continue
+            spans.append((start, end, term))
+    spans.sort(key=lambda hit: (hit[0], -hit[1]))
+    matches = [term for _, _, term in spans]
     output = text
-    for term in normalized_terms:
-        pattern = re.compile(
-            rf"(?<!\w){re.escape(term)}(?!\w)", re.IGNORECASE | re.UNICODE
-        )
-        found = list(pattern.finditer(output if mode != "mask" else text))
-        if found:
-            matches.extend([term] * len(found))
-            if mode == "mask":
-                output = pattern.sub("[FILTERED]", output)
+    if mode == "mask" and spans:
+        # Mask the union once. Never scan replacement labels for new hits.
+        pieces = []
+        cursor = 0
+        for start, end, _ in spans:
+            if start >= cursor:
+                pieces.extend((canonical[cursor:start], "[FILTERED]"))
+            cursor = max(cursor, end)
+        pieces.append(canonical[cursor:])
+        output = "".join(pieces)
     if mode == "exclude" and matches:
         output = ""
     return FilterResult(text=output, matches=tuple(matches))

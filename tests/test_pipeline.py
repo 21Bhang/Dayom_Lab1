@@ -38,6 +38,20 @@ class PipelineTests(unittest.TestCase):
     def test_preserve_nuer_letters_through_text_cleanup(self):
         self.assertEqual(clean_text("  Ɣän   i̱ ŋɛ ɔ  "), "Ɣän i̱ ŋɛ ɔ")
 
+    def test_marked_words_have_distinct_boundaries(self):
+        text = "i̱ ji̱n i Ɣa\u0308n"
+        result = apply_filter_terms(text, ["i", "n", "ƔÄN", "Ɣän"])
+        self.assertEqual(result.text, "i̱ ji̱n [FILTERED] [FILTERED]")
+        self.assertEqual(result.matches, ("i", "ƔÄN"))
+        self.assertEqual(apply_filter_terms(text, ["Ɣän"], "keep").text, text)
+        self.assertEqual(apply_filter_terms("i̱", ["i"], "exclude").text, "i̱")
+
+    def test_overlap_masks_all_covered_text_only_once(self):
+        result = apply_filter_terms("x y z", ["x y", "y z", "FILTERED"])
+        self.assertEqual(result.text, "[FILTERED]")
+        self.assertEqual(result.matches, ("x y", "y z"))
+        self.assertEqual(apply_filter_terms("ŋ ŋ ŋ", ["ŋ ŋ"]).text, "[FILTERED]")
+
 
 if __name__ == "__main__":
     unittest.main()
